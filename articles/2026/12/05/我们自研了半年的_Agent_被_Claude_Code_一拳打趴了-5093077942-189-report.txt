@@ -1,0 +1,437 @@
+Timestamp: 2026-12-05T09:51:31+08:00
+Title: 我们自研了半年的 Agent，被 Claude Code 一拳打趴了
+Status: success
+
+### PART 1. Author's Map
+
+#### 1. Core Thesis
+随着大模型能力的快速演进，为 Agent 预定义固定业务操作（Action）的传统架构会成为模型能力的上限瓶颈；应用软件应当转向“状态优先于操作（State over Action）”的 Agent-Native 架构，即向通用 Coding Agent 暴露应用程序的状态与安全环境，由 Agent 自主编写状态转换代码，从而让软件能力自动随模型升级而进化。
+
+#### 2. Evidentiary Base
+* **团队项目实败案例（亲身经历/感性事实）**：自研视频剪辑 Agent 在升级最新模型后，表现依旧落后于直接使用 Claude Code/Codex；复盘发现自研 Agent 因未预定义“调色 Action”而无法调色，而 Claude Code 能自主编写 Python 脚本完成调色。
+* **行业文献与架构理论（专家观点与模式）**：
+  * Dan Shipper (Every, 2026) 提出的 Agent-Native 架构原则：“人在 UI 上能做的事，Agent 也应该能做到”以及“能力涌现（Emergence to Capability）”。
+  * Builder.io 提出的工程思路：“一个业务操作，多种交互入口（One Action, Multiple Surfaces）”（UI、MCP、CLI 共享同一套底层逻辑）。
+* **数学/概念抽象（ intuition pump）**：将 Action 抽象为预定义的状态转换函数 $NewState = f(CurrentState)$。
+
+#### 3. Logical Warrant
+* **逻辑 move（归纳与推理）**：
+  * **前提 1**：专用 Agent 的能力上限受限于开发者提前定义的 Action 边界。
+  * **前提 2**：通用 Coding Agent 具备读取状态、理解规则并自主编写/执行代码的能力。
+  * **推论**：若开发者仅提供“状态定义+校验/隔离环境”，让 Agent 自行生成状态转换逻辑（$f$），则系统能力不再受开发者认知预设的限制，且能直接享受模型通用代码能力升级带来的红利。
+
+#### 4. Stated Scope
+* **适用范围**：面向人机协同、包含复杂状态运行态的 GUI 业务软件（如视频编辑器、办公软件等）。
+* **显式排除/边界**：非完全无秩序的修改。确定性的代码（权限控制、事务隔离、状态校验、撤销撤回机制）依然必须由底层确定性代码来保证。
+
+#### 5. Implicit Opponent
+* **隐式对手**：
+  1. 试图在模型厂商上层重新发明通用 Agent 框架/Harness 的开发者（“跟模型厂商比赛谁能做出更好的通用 Agent”）。
+  2. 仅仅在传统软件上套壳 Chatbot，或死板依赖穷举 API/MCP 工具列表的传统软件架构。
+
+#### 6. Intended Takeaway
+开发者应放弃在专用 Agent 智能层面上与大厂硬碰硬，转而重构软件底层架构——将软件抽象为“可读写的运行态 + 可安全的执行环境”，让通用 Coding Agent 成为软件的底层基础设施。
+
+---
+
+### PART 2. Hostile-But-Very-Fair REVIEW
+
+#### 1. Steelman
+作者极其敏锐地抓住了专用 Agent 开发者的核心痛点：模型厂商进化速度远超上层应用抽象速度。预定义 API（Action）确实会成为模型发挥能力的“上限天花板”。将 Agent 的操作降维为“对应用状态的直接代码重写（State over Action）”，不仅解耦了开发者维护庞大 API 列表的负担，还充分利用了通用 Coding Agent 最强悍的代码生成与沙箱运行能力，实现了真正意义上的软件能力随大模型“无缝进化”。
+
+#### 2. Weakest Link
+> **负载核心声明**：“开发者定义状态规则安全边界，Agent 自己决定怎么样从一个状态做到另外一个状态……让 Agent 自己写这个函数。”
+
+* **崩溃路径**：该假设建立在“软件状态可以被轻松结构化、且任意状态修改都能通过轻量脚本无副作用完成”的基础上。在真实的高性能复杂软件（如 Adobe Premiere、Blender 或大型 ERP）中，软件状态并非简单的 JSON 文本，而是涉及极其庞大的内存指针、GPU 纹理缓存、并发锁与底层 C++ 引擎。如果完全依赖 Agent 生成代码去“直接修改状态”，其性能开销（解释执行代码）、内存安全风险以及对破坏性修改的校验成本将高到无法接受。当状态过于复杂时，Agent 自主写代码改状态的失败率会远高于调用预优化过的 Action API。
+
+#### 3. Evidence Audit
+* **样本偏差（Cherry-picked）**：作者仅举了“Claude Code 写 Python 脚本调色”这一个简单脚本级样例，便推导出整个软件架构应全面摒弃预定义 Action。但在视频剪辑中，除了调色（容易用 Python 操作 Pillow/OpenCV 解决），还包含复杂的音频多轨混音、硬解码时间轴对齐等，这些操作如果不提供底层 C/C++ 的预定义高效率 Action，单纯靠 Coding Agent 现场写 Python 跑解释执行，在性能与实时渲染上毫无可行性。
+* **缺失的反例**：未提及代码执行的延迟（Latency）与确定性（Determinism）代价。在 UI 交互中，用户要求毫秒级响应，而 Coding Agent 动态写代码、跑沙箱、校验状态的闭环往往需要数秒甚至数分钟。
+
+#### 4. Hidden Premises
+1. **假设一**：通用 Coding Agent 能够精准理解软件系统的隐式状态约束和复杂的业务领域逻辑，而不会引入静默的数据损坏（Data Corruption）。
+   * *避不开的质疑*：当状态校验规则极其复杂时，编写“校验 Agent 代码正确性”的确定性代码，难度是否已经等同于直接编写 Action 本身？
+2. **假设二**：模型厂商的通用 Coding Agent 接口会持续开放且低成本，允许软件深度的状态暴露与源码读取。
+
+#### 5. The Blind Side
+* **安全与事务隔离边界的虚设**：如果允许 Agent 看到源码并自主运行程序修改状态，防范恶意代码注入（Prompt Injection）和越权状态修改的难度将呈指数级上升。
+* **性能与工程实效**：频繁的“读取状态 $\rightarrow$ 生成代码 $\rightarrow$ 沙箱运行 $\rightarrow$ 校验状态”循环，在执行效率上远落后于经过编译优化的直接 API 调用（Action）。预定义 Action 不仅是能力边界，更是**高性能执行与安全隔离的边界**。
+
+#### 6. One Hit Kill
+如果软件的状态空间极其庞大且包含硬件强绑定的二进制数据（如 GPU 帧缓冲区），在不提供高效率预定义 API（Action）的前提下，通用 Coding Agent 如何仅凭“读取状态与写代码”在毫秒级内完成实时渲染交互？
+
+#### 7. What Would Settle It
+在一个中等以上复杂度的真实工程（例如包含 50 个以上复合轨道的非线性视频剪辑项目）中，进行严格的对比测试：
+* **组 A（State over Action）**：仅暴露 JSON/State 与 Python 环境，由 Agent 现场写代码进行复杂剪辑与渲染。
+* **组 B（Action-Native API）**：暴露完整优化的底层 Actions/MCP 接口。
+对比两组在**复杂任务成功率、响应延时（Latency）、算力/Token 成本、状态损坏率**上的真实 Benchmark。
+
+---
+
+### PART 3. Mermaid Conceptual Map
+
+<Mermaid_Diagram>
+graph TD
+    %% Base Title / Core Concept
+    A["💡 架构抉择: 从 Action-Native 到 State over Action"] --> B["核心冲突: 自研专用 Agent vs 通用 Coding Agent 模型进化"];
+
+    %% Subgraph 1: Stage 1 & 2 - Classical Action Based Architecture
+    subgraph SG1["🔴 第一/二阶段：Action 驱动架构及其困局 (Action-Centric)"]
+        direction TB
+        S1_Design["设计思路: 开发者预定义 Actions (API/MCP)"]
+        S1_Logic["状态转换逻辑: NewState = f(CurrentState) (f 由开发者硬编码)"]
+        S1_Principle["Agent Native 原则: One Action, Multiple Surfaces (UI/CLI/MCP 共享逻辑)"]
+        S1_Limitation["致命瓶颈: 预定义 Action 成为模型智能的上限 (如: 缺乏调色 Action 则 Agent 瘫痪)"]
+        S1_Outcome["结局: 模型一升级，精心搭建的 Agent 架构直接沦为技术债"]
+    end
+
+    B -- "传统演进路径" --> S1_Design;
+    S1_Design -- "定义" --> S1_Logic;
+    S1_Design -- "升级为" --> S1_Principle;
+    S1_Principle -- "暴露问题" --> S1_Limitation;
+    S1_Limitation -- "导向" --> S1_Outcome;
+
+    %% Subgraph 2: Stage 3 - Proposed Solution State over Action
+    subgraph SG2["🟢 第三阶段：作者主张 - 状态优先架构 (State over Action)"]
+        direction TB
+        S2_Core["核心主张: 开发者定义状态边界，Agent 自主生成转换代码 f"]
+        S2_Mechanism["双循环机制: 模型升级带来能力增强 + 高频代码固化为 Action 优化效率"]
+        S2_Env["必需基础设施: 状态暴露接口 + 源码授权 + 安全沙箱/校验环境"]
+        S2_Advantage["优势: 软件智能随大模型免费升级，无需频繁改动 Harness/Actions"]
+    end
+
+    S1_Outcome -- "打不过就加入: 转向" --> S2_Core;
+    S2_Core -- "依赖" --> S2_Env;
+    S2_Core -- "形成" --> S2_Mechanism;
+    S2_Mechanism -- "最终实现" --> S2_Advantage;
+
+    %% Subgraph 3: Hostile-But-Very-Fair Review
+    subgraph SG3["🚩 批判性审视 (Hostile-But-Very-Fair Review)"]
+        direction TB
+        HR_WeakLink["最薄弱环节: 复杂软件状态难以单纯用轻量脚本安全修改"]
+        HR_WeakLink_Detail["非文本/硬件关联状态 (如 GPU 缓存) 无法离开高效 Action"]
+        HR_EvidenceAudit["证据审查: Cherry-picked 调色样例，忽略性能与确定性代价"]
+        HR_HiddenPremises["未说明假设: 假定 Agent 不会损坏状态且校验成本低于写 Action"]
+        HR_OneHitKill["一击致命质疑: 高并发/实时交互下，动态写代码跑沙箱的延迟如何解决？"]
+    end
+
+    B -- "批判指向" --> HR_WeakLink;
+    S2_Core -- "逻辑漏洞" --> HR_EvidenceAudit;
+    S2_Env -- "潜在风险" --> HR_HiddenPremises;
+    S2_Advantage -- "工程质疑" --> HR_OneHitKill;
+
+    HR_WeakLink --> HR_WeakLink_Detail;
+
+    %% Node Styles Definition
+    classDef mainClaim fill:#FFFACD,stroke:#FFD700,stroke-width:3px,color:#333
+    classDef stageNode fill:#E0F7FA,stroke:#00ACC1,stroke-width:2px,color:#006064
+    classDef stageOutcome fill:#FFCDD2,stroke:#EF5350,stroke-width:1.5px,color:#C62828
+    classDef stateNode fill:#E8F5E9,stroke:#66BB6A,stroke-width:2px,color:#1B5E20
+    classDef reviewNode fill:#FFCDD2,stroke:#D32F2F,stroke-width:2.5px,color:#B71C1C
+    classDef reviewDetailNode fill:#FFEBEE,stroke:#EF9A9A,stroke-width:1px,color:#C62828
+
+    class A,B mainClaim
+
+    class S1_Design,S1_Logic,S1_Principle stageNode
+    class S1_Limitation,S1_Outcome stageOutcome
+
+    class S2_Core,S2_Mechanism,S2_Env,S2_Advantage stateNode
+
+    class HR_WeakLink,HR_EvidenceAudit,HR_HiddenPremises,HR_OneHitKill reviewNode
+    class HR_WeakLink_Detail reviewDetailNode
+
+    %% Subgraph Styling
+    style SG1 fill:#FFF8E1,stroke:#FFB300,stroke-width:2px,color:#E65100
+    style SG2 fill:#E8F5E9,stroke:#4CAF50,stroke-width:2px,color:#1B5E20
+    style SG3 fill:#FFEBEE,stroke:#EF5350,stroke-width:2.5px,color:#C62828
+</Mermaid_Diagram>
+
+---
+
+### PART 4. Compact Conceptual Map
+
+<Diagram_JSON>
+{
+  "groups": [
+    {"id": "g1", "label": "传统 Action 驱动架构"},
+    {"id": "g2", "label": "State over Action 架构"},
+    {"id": "g3", "label": "工程批判与挑战"}
+  ],
+  "nodes": [
+    {"id": "n1", "label": "预定义业务操作(Actions)", "group_id": "g1"},
+    {"id": "n2", "label": "限制模型智能上限", "group_id": "g1"},
+    {"id": "n3", "label": "状态与代码环境暴露", "group_id": "g2"},
+    {"id": "n4", "label": "Agent自主生成代码修改状态", "group_id": "g2"},
+    {"id": "n5", "label": "能力随模型升级自然进化", "group_id": "g2"},
+    {"id": "n6", "label": "复杂运行态难以用脚本修改", "group_id": "g3"},
+    {"id": "n7", "label": "动态代码执行延迟与安全风险", "group_id": "g3"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n2", "label": "硬编码逻辑形成天花板"},
+    {"from": "n2", "to": "n3", "label": "倒逼架构转型"},
+    {"from": "n3", "to": "n4", "label": "提供执行基础"},
+    {"from": "n4", "to": "n5", "label": "突破预定义边界"},
+    {"from": "n4", "to": "n6", "label": "面临工程阻碍"},
+    {"from": "n4", "to": "n7", "label": "引发性能/安全质疑"}
+  ]
+}
+</Diagram_JSON>
+
+Content:
+我们花了很长时间做了一个视频剪剧Agent
+结果发现OPOS 5.5出来之后
+还步入直接用高的扣的剪视频
+最离谱的是
+即使我们自己的Agent也接入了最新的模型
+在同一个任务下
+他的表现依然比靠的过得差
+那到底问题出在哪了呢
+哈喽大家好
+这里是数字黑魔法
+好久没有跟达了
+我们在Agent开发中踩过的坑了
+首先我承认一件事情
+在同有Agent这一块
+扣的Agent已经赢了
+至少我是被扣的Agent和扣的大幅了
+自己新星苦苦搭了一套东西
+结果模型一升级
+就显得非常尴尬
+用也不是不用也不是
+可能大家也有过同样的精神力
+就是你新星苦苦搭了一套Agent架构
+拿给同时用
+同时看了一眼说
+那你给我一个scope就行了吗
+我直接在扣的扣的或者扣的Agent里面用就可以了
+更残酷的是有的时候
+可能连scope都不用写
+原来一个负杂的任务
+你做了一整套Agent设计
+把任务的成功率从60%到70%
+结果模型一升级
+直接给干倒了90%
+原来是一个Agent
+现在就是一次API扣
+当然Harnis依旧很重要
+全线杀向状态管理
+这些问题依旧存在
+我们也需要学习和了解
+但是好像没有必要再直接跟模型厂商比赛
+比谁能做出更好的同有Agent
+所以我的解法就是打不过就加入
+有没有什么办法
+能直接把诗面上这些已经搭建好的coating agent拿过来
+作为我们软件几书设施的一部分
+假设你现在有一个业务软件
+想在里面接个Agent
+你会发现其实codex或者codecode
+并没有那么容易的直接接进去
+原因在于软件在运行的时候其实有两个东西
+一个是代码
+另一个是状态
+代码是规则
+状态是这些规则运行之后的数据
+比如说你打开一个视频编辑器
+时间轴上有哪些偏断
+偏断之前有什么关系哪些地方有字幕
+这些东西都不是代码
+而是编辑器运行的状态
+coding agent天然擅长的是对文件系统的操作
+他可以修改代码
+可以把程序跑起来
+从而产生一些状态
+但是他最初还是为文件系统服务的
+你会发现你的软件跑起来之后
+想把coding agent接进去
+好像没有那么直接
+因为你的软件跑起来之后
+它就不是文件系统了
+所以它缺少了一个操作软件内部的路径
+怎么解决
+答应做桥
+不管是mcp
+sla stk还是rpc
+本质上都是暴露一组接口
+让 agent能够读取和修改软件内部的状态
+看起来问题是解决了
+两年前大家就是这样解决这个问题
+后来慢慢发现
+虽然搭了这样一座桥
+但是整个软件的代码架构
+还是给人设计的
+不是给 agent去设计的
+比如说在视频边界系里面
+我们移动一个片段
+人是直接在网页上脱动
+那对于 agent来说呢
+它到底是应该模拟人数标的脱动
+还是通过后端直接去修改数据
+其实两种方法都可以
+这就暴露出来了一个问题
+对于同一种业务操作
+我们到底是写两套不同的逻辑
+还是写一套逻辑
+有这样的证问
+有提醒我们
+我们可能需要重新去调整软件的架构
+其实行业里面已经有人在系统性的
+讨论这样的一个问题了
+2026年的年初
+Every的单试一盘写了一篇关于
+agent native架构的文章
+里面提出了一个原则
+人在 UI 上能够做到的事情
+agent 也应该能够做到
+后来 Builder.io 又给出了一套更加工程化的思路
+不管是 UI, MCP 还是 CLI
+背后都应该共享同一套业务的操作
+比如说移动片段这样的操作
+我们在业务层面之前一次
+不管用户是通过 UI 移动
+片段还是 agent 通过 MCP 移动片段
+最终调用都是同样一个含书
+也就是 one action, multiple surface
+一个业务操作多种交互入口
+这也是今年我们在设计面向人
+和 AI agent 的软件是一个重要的架构思路
+很多时候我们看别人在聊 agent native
+这个其实就是所谓的 agent native
+它不是简单的给软件加一个聊天封口
+而是在设计整个软件架构的时候
+我们已经考虑到了 agent 的需求
+这套架构听起来很合理
+我当时也是这么想的
+直到 cloud code 的模型升级
+把我们打败了
+当时我们仔细地去复盘
+为什么用的同一个模型
+cloud code 声称的视频更好
+我们发现
+我们给视频编辑器定义了很多业务操作
+也就是 actions
+比如剪切移动重新排列时间走
+但是有一个操作我们没有定义调色
+我们的软件其实有调色的能力
+但是我们没有给 agent 提供对应的 action
+所以当 agent 需要调色的时候
+它找不到可以使用的工具
+而 cloud code 它不管那么多
+直接写了一个 python 程序
+就把颜色给挑了
+同样一个模型
+一个能做一个不能做
+这个区别到底在哪呢
+cloud code 可以自己创造解决问题的工具
+而我们的 agent 只能使用我们预先定义好的工具
+这个时候你就会发现一件很反制觉得的事情
+我们精心设计的 action 抽象层
+反而成了模型制能的上限
+当然你说我加一个调色的 action 是不是就行了
+可以
+但下次的模型升级呢
+调色是一个比较容易发现的问题
+会不会有一些其他的问题
+我们很难发现
+但是它却限制了模型的能力
+比如说审美
+你怎么知道模型有没有发挥出它最好的审美能力
+到底是因为它不够聪明
+还是因为我们没有给它足够多的工具
+如果我们的软件始终需要不停的通过
+添加新的 action 来追赶模型的能力
+那是否其实我们并没有享受到模型升级带来的红力
+所以当我们回头去看
+Dance Reaper在文章里面提到的另外一个概念
+叫做 Immersion to Capability
+也就是用线能力的时候
+它说到 agent可以通过组合工具
+产生开发者没有预料到的能力
+我其实想把这个思路在往前推移
+如果 agent不仅能够组合工具
+还能够自己编写工具呢
+我们是否真的需要提前定义所有的 action
+我们对于软件行为的抽象
+到底应该做到哪一步
+其实仔细想一想
+action 的本质是什么
+它其实就是一个预定意的状态转换罕述
+new state 等于 f current state
+简浅是一个固定的 f 罕述
+移动是一个固定的罕述
+重新排列时间轴又是一个固定的罕述
+以前这些罕述都有开发者提前写好
+但是现在 agent 已经会写代码
+我们能不能让 agent 自己来写这个罕述
+比如说用户提出了一个非常复杂的简级需求
+agent 读取当前项目的状态
+理解数据结构和业务代码
+调用一有的处理能力
+然后自己写转程序
+声称一个新的项目状态
+只要这个状态符合我们软件的规则
+能够教验能够正常选项
+我们为什么要一定提前定义
+它中间的每一步操作呢
+或者说我们可以定义一些操作
+但没有必要限制
+AI一定要使用这些操作
+我们真正要做的
+就是给 agent 提供一个能够自主编写
+能够执行状态转换的环境
+我把这种思路叫做 state over action
+开发者定义状态
+规则安全编解
+agent 自己决定怎么样从一个状态做到另外一个状态
+当然这不是说 agent 可以随便修改数据库
+全线事物隔离状态教验
+撤销这些东西
+都应该还是有确定性的代码来保证
+那 action 还有没有价值
+我觉得它是有的
+比如说我们可以通过用户数据的观察
+发现 agent 是否在反复编写的同一个罕数
+这个时候我们就可以把它固化下来
+减少透坑的消耗机构制行的效率
+所以这个地方最核心的一个概念就是
+action 不应该成为能力的编解
+而是应该成为优化的结果
+那聊到这个里
+我其实有一个比较大胆的预测
+就是未来软件里面的 agent
+很有可能就是一个通用的coding agent
+它能够看到经过授权的圆码
+能够了解业务
+同样它能够读写
+应用程序现在运行的状态
+这样这个软件就获得了两个循环
+一个循环是当模型不停升级的时候
+软件也会变得更强
+第二个循环
+用户不断的使用软件
+agent 能够把九销的逻辑给沉淀下来
+然后后面的任务变得高效
+这样我们就不需要在每一次模型升级的时候
+去修改haronies
+也不需要在每次软件升级的时候
+去添加 actions
+我们的开发量反而可以变得很小
+那回到最开头的问题
+我依然觉得在智能进化的速度上
+我们真的很难拼过模型厂商
+他们也很卷
+一群很聪明的人在一起卷
+既然拼不过就不要把自己放进这场比赛里面
+我们也不需要嘴硬
+我们做的东西一定比他们东西好
+让模型厂商负责智能的进化
+我们负责让自己的软件能够接触这些进化
+就已经很错了
+千万不要让今天设计出来的软件价购
+变成明天的技术债
+以上就是本期视频的全部内容
+如果您觉得我们的视频做太不错的话
+欢迎点赞,收藏,转发,订阅评论我们的频道
+这对我们来说非常重要
+感谢您的收看
+祝你学习顺利
