@@ -1,0 +1,558 @@
+Timestamp: 2026-12-06T10:26:05+08:00
+Title: 馬斯克Grok4.8 rust換成C/C++ 真男人自己管內存
+Status: success
+
+### PART 1. Author's Map
+
+#### 1. Core Thesis
+马斯克宣布将 Grok 的强化学习（RL）与推理系统全栈改用 C/C++ 重写，其底层工程逻辑在于：在算法成熟期，为了追求极致性能与降低架构复杂度，必须消除 Python 调度层与 Rust/C++ 跨语言绑定（FFI）带来的抽象开销，实现全栈一套语言直接管理内存与硬件。
+
+#### 2. Evidentiary Base
+*   **马斯克的公开表态**（社交媒体声明）：Grok 早期训练/推理系统基于 Python/Rust 及 SGLang 搭建，现宣布强化学习与推理栈全面改用 C/C++ 重写，并称模型评估成绩上升。调侃“真男人要自己管理内存”、“Rust 开发者容易被触怒”。
+*   **底层架构事实**：AI 核心底层库 LibTorch 原生由 C++ 编写；目前主流推理框架（如 SGLang）路由调度依赖 Python；Python 在高频访问 KV Cache 等底层显存数据时性能比 C++/Rust 慢上百倍。
+*   **作者自制对比实验**：分别用 C++ (PyBind11 + LibTorch) 和 Rust (tch-rs + PyO3) 编写 SGLang 钩子（Hook），挂载至第 63 层 Attention 提取 KV Cache。
+*   **编译与高频调用测试**：低频调用下 C++ 与 Rust 性能差异微乎其微；高频调用下，Rust 因跨语言调用封装及 Rust 编译器无法对 C++ 代码做跨边界优化，性能开销开始显现。
+
+#### 3. Logical Warrant
+*   **演进阶段论**：早期实验阶段需快速验证想法 $\rightarrow$ 使用 Python/Rust 现成框架更快；成熟部署阶段算法稳定 $\rightarrow$ 需要极致优化性能。
+*   **封装与访问层级推论**：LibTorch 底层是 C++ $\rightarrow$ C++ 可直接原生访问 $\rightarrow$ Rust 必须通过第三方库（如 `tch-rs`）二次分装 $\rightarrow$ 多一层 FFI/抽象调用必带来额外性能损耗与架构复杂度。
+*   **端到端一致性推论**：Python 框架（如 SGLang）做调度必然在关键路径上引入 Python-C++ 交互开销 $\rightarrow$ 只有用 C/C++ 一套语言写到底，才能做到无缝衔接与最高精度的编译器编译优化。
+
+#### 4. Stated Scope
+*   适用领域：大模型（LLM）的高频推理调度、强化学习（RL）训练栈、KV Cache 高频数据访问与显存操作。
+*   排除/局限：不否定 Python 在早期实验、快速原型验证中的优势；不否认 Rust 在常规低频调用或独立模块开发中拥有与 C++ 相近的优秀性能。
+
+#### 5. Implicit Opponent
+*   **技术派系**：提倡“Rust Is the Future”、“内存安全高于一切”的现代系统编程阵营。
+*   **工程范式**：依赖 Python 胶水层（如 SGLang、vLLM）外挂 C++ 算子的主流 AI 工程架构范式。
+
+#### 6. Intended Takeaway
+让读者理解大模型工程从“快速迭代”走向“性能极限”时放弃 Rust/Python 的底层技术必然性，并引导有志于 AI 基础设施开发的程序员学习 C++ AI 大模型工程技术。
+
+---
+
+### PART 2. Hostile-But-Very-Fair REVIEW
+
+#### 1. Steelman
+在 LLM 推理吞吐与延迟决定计算成本的工业级场景下，瓶颈已从“算法迭代速度”转移至“硬件算力榨取”。由于 AI 物理底层（CUDA、LibTorch 内核）几乎全由 C/C++ 构筑，任何中间胶水层（Python GIL/SGLang 路由）或跨语言接口（Rust PyO3/tch-rs 绑定）都会在每秒数千次的 Decode 循环中引入不可忽略的寄存器上下文切换、指针解引用开销以及跨编译单元（LLVM vs GCC/Clang）的优化阻断。全栈 C/C++ 重写能够打通编译器的全局优化（LTO），提供极致的内存与显存控制权。
+
+#### 2. Weakest Link
+> **归因错误与实验偏见**：“RUST 编译器不能很好地去识别 C++ 代码……在边缘优化部分，C++ 肯定是做得更好的，因为都在 C 和 C++ 在一起。”
+
+*   **失效分析**：作者将“Rust 调用 C++ 库（tch-rs）存在开销”归咎为“Rust 语言本身的性能劣势”。然而，这一开销的本质是 **FFI（跨语言调用边界）** 阻断了内联（Inlining），而非 Rust 语言本身。如果马斯克团队选择纯 Rust 写原生 GPU 内核（如不依赖 LibTorch 的原生引擎），Rust 的 Zero-Cost Abstractions 完全能达到与 C++ 相同的性能。作者用“Rust 调 C++ 库”对比“C++ 调 C++ 库”，在实验设计上就预先给 Rust 设定了封装惩罚，由此得出“Rust 性能不行所以被弃用”的结论在逻辑上是站不住脚的。
+
+#### 3. Evidence Audit
+*   **选择性对比**：测试仅对比了 `tch-rs`（Rust 对 LibTorch 的 C-API 包装）与原生 C++ 的微基准测试，忽略了纯 Rust 硬件驱动或原生推理库（如 Candle、Burn）在去除 C++ 依赖后的真实表现。
+*   **忽略关键反例**：未讨论纯 C/C++ 重写导致的代码安全性崩溃风险（如段错误、内存泄漏、悬垂指针），这些在分布式强化学习训练（包含大量复杂并行环境）中可能带来灾难性的调试成本。
+*   **公关话术硬解释**：将马斯克推特上的口水战（“Real men manage memory”）直接上升为严肃的架构决策论据，忽略了 Musk 团队选型中可能包含的团队人员结构、历史代码包袱清除等非纯技术因素。
+
+#### 4. Hidden Premises
+*   **假设 1**：AI 推理基础设施的底层必然且永久绑死在 C++ 实现的 LibTorch 上，因此其他语言只能充当“包装者”。（*质疑：为何不能直接用 Rust 编写 GPU 调度引擎与 CUDA Kernel？*）
+*   **假设 2**：Rust 的内存安全机制（如 Rust 借用检查器）在运行时构成了负重。（*质疑：Rust 的安全检查绝大多数发生在编译期，运行时几乎零开销，何来的“安全机制成为负重”？*）
+
+#### 5. The Blind Side
+作者忽视了**开发效率与复杂业务逻辑的平衡**。强化学习（RL）不仅包含底层的 Tensor 计算，还包含大量的环境交互、奖励机制计算、策略采样等高层逻辑。用纯 C/C++ 编写全套 RL 栈不仅极其冗长，且极易引入内存安全隐患。实际工程中，绝大多数团队选择“C++ 算子 + 高级语言调度”并非不懂性能，而是在工程可靠性、团队协同与开发效率上做出的最优化权衡。
+
+#### 6. One Hit Kill
+如果 performance 损失的根本原因在于 **SGLang 框架中 Python 层的路由调度** 和 **Rust 调 C++ 发生的跨语言 FFI 边界**，那么只要去除 Python 胶水层并采用纯 Rust 或纯 C++ 独立引擎均可解决——**这究竟证明了“Rust 语言本身不适合大模型”，还是仅仅证明了“不要在 C++ 库外面套一层 Rust 胶水”？**
+
+#### 7. What Would Settle It
+在完全脱离 LibTorch/Python 的前提下，构建两个完全等价的原生推理引擎：一个采用 **纯 CUDA Kernel + C++ 原生调度器**，另一个采用 **纯 CUDA Kernel + Rust 原生调度器**。在相同的硬件（如 8x H100）与相同模型（Grok 级别参数）下测试大并发吞吐量率与 Decode 延迟。如果 Rust 版本的性能落后超过 1%，则支持作者的“Rust 抽象开销论”；若两者性能在误差范围内一致，则证明 C++ 的胜出仅仅是生态位惯性而非语言本身的胜利。
+
+---
+
+### PART 3. Mermaid Diagram
+
+<Mermaid_Diagram>
+graph TD
+    %% Define Styles
+    classDef coreNode fill:#FFF9C4,stroke:#FBC02D,stroke-width:3px,color:#333;
+    classDef techNode fill:#E3F2FD,stroke:#1E88E5,stroke-width:1.5px,color:#0D47A1;
+    classDef expNode fill:#E8F5E9,stroke:#43A047,stroke-width:1.5px,color:#1B5E20;
+    classDef reviewNode fill:#FFEBEE,stroke:#E53935,stroke-width:2px,color:#B71C1C;
+    classDef reviewDetail fill:#FFF8E1,stroke:#FFA000,stroke-width:1px,color:#8D6E63;
+
+    %% Core Thesis
+    subgraph SG_Core["💡 核心主张 (Core Thesis)"]
+        direction TB
+        A["<b>Musk / Grok 架构转向</b><br/>放弃 Python/Rust/SGLang<br/>全栈 C/C++ 重写 RL 与推理栈"]:::coreNode
+        A_Goal["<b>工程目标</b><br/>消除 FFI 封装开销<br/>实现极致性能与一套语言写到底"]:::coreNode
+        A --> A_Goal
+    end
+
+    %% Tech Analysis
+    subgraph SG_Tech["⚙️ 原作者的技术解释 (Author's Rationale)"]
+        direction TB
+        B1["<b>演进阶段差异</b><br/>早期：快速原型验证(Python)<br/>成熟期：性能极致优化"]:::techNode
+        B2["<b>底层库属性</b><br/>LibTorch 底层为 C/C++<br/>C++ 可无缝直接访问"]:::techNode
+        B3["<b>Python/SGLang 瓶颈</b><br/>路由调度走 Python<br/>访问 KV Cache 比 C++ 慢百倍"]:::techNode
+        B4["<b>Rust 抽象负重</b><br/>需通过 PyO3/tch-rs 二次封装<br/>多层绑定产生开销与复杂架构"]:::techNode
+
+        B1 & B2 & B3 & B4 --> B5["<b>结论：全栈 C/C++ 是必然选择</b>"]:::techNode
+    end
+
+    %% Experiment
+    subgraph SG_Exp["🧪 作者的对比实验 (Author's Benchmark Experiment)"]
+        direction TB
+        C1["<b>实验设计</b><br/>SGLang 第63层 Hook 提取 KV Cache"]:::expNode
+        C2["<b>C++ 实现</b><br/>PyBind11 + LibTorch 原生访问"]:::expNode
+        C3["<b>Rust 实现</b><br/>PyO3 + tch-rs 封装访问"]:::expNode
+        C4["<b>实验结果</b><br/>低频：Rust 与 C++ 性能相当<br/>高频：Rust 跨语言封装与优化隔离引发开销"]:::expNode
+
+        C1 --> C2 & C3 --> C4
+    end
+
+    %% Critical Review
+    subgraph SG_Review["🚩 批判性审视 (Hostile-But-Very-Fair Review)"]
+        direction TB
+        D_WeakLink["<b>致命弱点 (Weakest Link)</b><br/>混淆了 'Rust 语言性能' 与 'Rust 调 C++ 的 FFI 损耗'"]:::reviewNode
+        D_Audit["<b>证据审查 (Evidence Audit)</b><br/>使用 tch-rs 封装打分属于预设偏见；<br/>忽略纯 Rust 原生 GPU 引擎的可能性"]:::reviewNode
+        D_Premise["<b>隐性假设 (Hidden Premises)</b><br/>误以为 Rust 运行时有安全负重；<br/>假设底层必须绑定 C++ LibTorch"]:::reviewNode
+        D_Kill["<b>一击必杀 (One Hit Kill)</b><br/>若问题出在 Python 路由与 C++ 接口封装，<br/>纯 Rust 原生引擎为何不能解决？"]:::reviewNode
+
+        D_WeakLink --> D_WeakLink_Detail["开销源于跨语言边界阻断编译器内联，而非 Rust 语言本身"]:::reviewDetail
+        D_Audit --> D_Audit_Detail["忽视 C/C++ 重写全栈带来的段错误与调试成本骤升"]:::reviewDetail
+    end
+
+    %% Wiring
+    SG_Core --> SG_Tech
+    SG_Tech --> SG_Exp
+    SG_Exp -- "引发质疑" --> SG_Review
+
+    %% Connect Review to Specific Nodes
+    B4 -.- D_WeakLink
+    C4 -.- D_Audit
+    B2 -.- D_Premise
+
+    %% Subgraph Styling
+    style SG_Core fill:#FFFDE7,stroke:#FFD700,stroke-width:2px;
+    style SG_Tech fill:#E3F2FD,stroke:#2196F3,stroke-width:1.5px;
+    style SG_Exp fill:#E8F5E9,stroke:#4CAF50,stroke-width:1.5px;
+    style SG_Review fill:#FFEBEE,stroke:#F44336,stroke-width:2px;
+</Mermaid_Diagram>
+
+---
+
+### PART 4. Compact Conceptual Map
+
+<Diagram_JSON>
+{
+  "groups": [
+    {"id": "g1", "label": "重写动因与逻辑"},
+    {"id": "g2", "label": "对比实验与发现"},
+    {"id": "g3", "label": "批判性审视"}
+  ],
+  "nodes": [
+    {"id": "n1", "label": "Grok 栈重写为 C/C++", "group_id": "g1"},
+    {"id": "n2", "label": "Python/SGLang 存在性能瓶颈", "group_id": "g1"},
+    {"id": "n3", "label": "Rust 调 C++ 库存在 FFI 封装开销", "group_id": "g1"},
+    {"id": "n4", "label": "C++ 原生对接 LibTorch 与显存", "group_id": "g1"},
+    {"id": "n5", "label": "实验：C++ 与 Rust 钩子性能对比", "group_id": "g2"},
+    {"id": "n6", "label": "高频跨界调用导致 Rust 优化受限", "group_id": "g2"},
+    {"id": "n7", "label": "实验混淆了语言性能与 FFI 损耗", "group_id": "g3"},
+    {"id": "n8", "label": "忽视纯 C/C++ 的开发与安全风险", "group_id": "g3"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n2", "label": "消除"},
+    {"from": "n1", "to": "n3", "label": "替代"},
+    {"from": "n1", "to": "n4", "label": "实现"},
+    {"from": "n3", "to": "n5", "label": "验证"},
+    {"from": "n4", "to": "n5", "label": "验证"},
+    {"from": "n5", "to": "n6", "label": "得出"},
+    {"from": "n6", "to": "n7", "label": "反驳"},
+    {"from": "n1", "to": "n8", "label": "代价"}
+  ]
+}
+</Diagram_JSON>
+
+Content:
+马斯克的狗狗开发为什么会从Python Racer的换回C和C加加
+狗狗思点妈将会用C和C加重写
+它将会和4.7的版本完全不同
+最近是马斯克在X掌宣布的
+它气用的GX就是宣布模型和SG囊做推理的
+用C和C加重新写了整个的强化学习和推理战
+并且称他们模型的评则成绩在上升
+有人给他留言质疑为什么不用Racer的重写
+马斯克回应说是真男人要自己管的一寸
+并且调感而说Racer的成员特别容易被记录
+那狗狗狗可以以前用的什么呢
+初代狗狗发布的时候
+他就公开说过
+他们用Racer和GX搭建的训练和推理系统
+后来他们的开源的编程智能体
+狗狗Bu的
+怨形时的中安界面也是用了Racer的
+那为什么要花时间重显呢
+我的理解是早期做实验
+今天要改模型
+明天要换训练方法
+用线程的框架肯定是更快的验证想法
+但现在不管是训练还是推理算法
+已经成熟
+那就需要极致的优化性能
+Racer的安全机制有可能成为负带
+并且底层用的AI库Touch是基于CDR寫的
+那CDR是可以直接访问的
+Racer呢
+他需要通过三方库区访问
+多了一层
+不仅性能可能下降
+那架锅呢
+肯定也会更复杂的
+待会我们会做这样的一个实验
+我们再来看一下
+他准备启用的SG NAS什么
+他其实是目前很多企业
+在用的推理框架
+他的模型的執行和调度
+的大部分是用Python做的
+即便算是有CDR库大实现
+他的推理路有性Racer的做的
+比如他可以把Perfield 预填充
+也就是分析提示值的这部分
+和底扣的深层
+分发给不同的设备处理
+我们待会就把这个SG NAS
+来演示一下
+这样你可以分析一下
+就是他所带来的复杂
+都是会在哪里
+模型用千万三点八
+27B的FB
+我们待会用SG NAS跑一次
+真实的问答
+然后我们插入一个CDR和Racer的
+做的一个扩载
+我们就读取推理过程当中的KVCASH
+也就是记忆的缓存
+我们看一下他的实现方式
+并且我们分析一下
+CDR和Racer在处理
+这些任务他的性能差别
+这样就可以看到CDR Racer的
+Passen之间的交互成本
+你就明白他的复杂性和性能开销问题
+那你说为什么不直接用Passen鞋
+很多业务的处理
+设计到便利数据
+比如访问KVCASH
+在这方面Passen的性能和CDR Racer之间
+他是有百倍的差距的
+但是基于SG NAS
+你要做这个差距
+又是Raw不开Passen的
+需要注册给Passen来调用
+这估计也是马斯克想要一套语言写到底的原因
+C和CDR之间是无奋显解的
+下面我们开始演示
+另外想要学习我的CDR
+您技术刀工程课程和我们的AI大课的同学
+可以看一下评论区
+我们先写CDR
+代码主要是为了演示模块的交互
+功能不追求完整
+我们直接看代码
+代码我已经尽量做了经济
+第一行是用到的Nive Touch库
+是基于CDR底层的推理框架
+待会Raster也需要去调用
+PyBiner就是绑定CDR和Passen
+这个在PyTouch里面是直接安装了
+所以待会我们直接去使用
+我们准备了一个CDR罕述
+越来计
+去读取推理时
+就是负责记忆的KVCASH
+幻存中的数据
+我们直接打印
+这个只是为了测试
+让您看到调用
+打印的话
+其实会严重影响的推理的速度
+打印这里我们用的是Iostream
+因为Touch里面从载了这个操作府
+但是我们如果用Print
+它再伤没有知识
+先看这个罕述
+它提供了三个参数
+这三个参数是由Python来调用
+来传给我们的CDR的
+所以像第一个参数
+是Python的模块对象
+也就是说哪一个模块调用我们的
+第二个就是我们比较关键
+我们待会从第二个参数里面拿到数据
+拿到这个类部的显存当中的KVCASH
+第三个是反回的对象
+第一步呢
+我们先拿到整个退宁过程
+前向传播里面的P次数据
+从中取出第63层的数据
+然后我们通过下标凝取出K值
+那一个就是V值
+我们从这个K的相量当中取出前
+四个值
+因为这个值都是存在显卡当中的
+我们要从GPU 复制到CPU存在V当中
+然后把它打印出来
+但是我们测试过程当中
+就是看这个打印的输出
+最后一步还需要把C家寒速
+注册给Python
+推理的时候
+处理数据的时候
+会调用我们这个模块当中的寒速
+下面我们把这个代码编异测试一下
+我们C家是用CMac进行构建
+因为要把接受Python的数据
+和把数据传给Python
+所以这里面我们要先把Python的库
+给它找到
+然后下一个呢
+就是要有一个torch的路径呢
+我们直接用SGNOW
+它使用的这个Python去库
+所以这里面待会
+我们从外部传进来
+因为每个人的环境
+可能不太一样
+然后下面就是
+我们定义成一个动态库
+这个动态库的名字
+就叫read the tensor
+因为待会它会去找这个动态库的文件名
+然后在这里面
+就是我们在Ninux当中
+正常的话
+编一层动态库
+它会自动往前面加一个liver文件
+所以我们这边
+把这个前锥给它去掉
+然后后锥的名称
+也明确是点SO
+然后输输路径
+我们就放到当前路径下面
+就当前跟我们代码在一个路径
+这样我们待会好测试一点
+然后下面是引入对应的投文件
+然后把库关联起来
+好在这里面
+我们在做了一件事情
+就是因为运行时
+它要去动态加在一些动态库
+我们直接把动态库的绝对路径
+给它编辑取
+这样就不需要去设定
+这个库的掉用路径
+我们各间测试一下
+我们指定一下路径
+这个根据你自己的环境来定义
+声称一下
+然后我们够建议一下
+可以看一下
+在当前路径下面
+我们就声称的这个点SO文件
+下面我们来运行sg
+我们来看一下这个命令
+这里面
+我们运行这个sg
+当的时候
+第一个指定了
+动态库加在的路径
+然后还有一些就是错误的
+输出我应该去到这个不设置
+也没有问题
+然后下面是执行我们sg
+然后这里面的模型
+我准备了27pfp8的模型
+然后针对模型的参数
+我们放在这个配置文件当中
+重点是下面这一块
+这里面我们指的是
+针对注意力层
+其实是在推理当中一直
+它推理的过程
+其实它是一层层的数据访问的
+访问我们的模型的参数
+所以我们把它注册
+在63层注意力层
+这一层然后对应的内容
+就是我们的这个库
+rader tensor
+然后对应的里面的方法
+这个设定完之后
+相当于在推理的63层
+这个注意力层的时候
+它就会掉用
+我们这个韩素
+我们把它秘密
+放在这里支行一下
+我这里面是两个显卡
+然后它把整个权重
+分配在两个显卡当中取
+可以看到
+这边我们存用的注册的一个钩子
+那下面
+我们来做一次推理
+因为它是直接支持
+opn AI的这个推理协议的
+所以说我们直接用CY
+这个命令就可以直接来进行对话
+我把命令复制开出来
+对应的
+我们是一个本地的一个端口
+然后我们有对应的使用的模型
+然后提示词
+角色是用户
+在那这里
+我们把这个思考模式给的关掉
+也限定了它的最大偷跟数量
+然后我们来执行一下
+可以看一下这个数数过程
+在执行的过程当中
+我们相当于已经发起推理
+可以发现发现推理之后
+以上来我们的CY就已经被掉用了
+回复深层的一千多个偷肯
+这是CY部分
+我们再来看RUST
+我们就做同样的方式
+RUST的同样需要和PICEN交互
+所以这里面用的PY
+O3这里面跟CY不同的
+就是它不能直接掉用LipTouch
+因为LipTouch里面很多是CY内
+所以说它需要一个三方库来适配
+所以它这里面用的就是TCH
+这个库
+这个库就是为了实现RUST去掉用
+CY的PICTouch
+基本趁点去看这里面
+就像把CY代码分装一层C
+然后再用OnSafe的方法
+掉用这个CHan素
+有些情况
+你还需要把RUST的函数给CY掉用
+所以说它在这里面
+又将RUST的函数
+设置成CHan素给CY回掉方位
+从理论上讲
+这一定会产生开销
+待会我们再来分析
+我们回到代码
+前面都是从PICEN或去参数
+这一步和CY没有什么区别
+到这一步为止
+它就是开始掉用的是TCH的分装了
+代码上看不出来
+这一部分CY是直接访问
+这里面访问的Gate函数
+GateItem函数
+其实都是它分装了一层去掉用
+CY内部的成员函数
+包括从GPU 复制到CPU
+都是使用的TCH分装
+最后把它复制到RUST的一个VALUE当中
+然后下面打印也是一样的
+还有就是下面它对应的
+要把RUST的函数注册给PICEN
+也是一样的
+这里面我们换了一个
+模块的名称
+就是叫RedTensorRUST
+这样已是区分
+然后在打印输出里面
+这里面我们加了一个RUST
+能看出来是掉用了RUST的模块
+我们先把之前的SG当停掉
+然后它的构件是用CARGO
+然后我们同样要给它指定一下
+一些酷的露镜
+然后用CARGO的话
+去对它进行设定
+然后把这个输出的文件
+编异完之后
+我们是把它复制过来
+就是RedTensorRUST
+编异完成
+我们再启动SG当
+它有区别就是我们待会SG当
+传递的这个后可就不一样了
+我们把SG当的命令还复制过来
+这里面设置的模块
+我们就换成了RedTensorRUST
+含书名称是一致的
+我们还用CUI来测试
+同样的问题
+可以看到这里面已经收到了RUST的推鸟
+就这个程序来说
+RUST的和CCR性能开销是相差不大的
+并且经过分装RUST
+其实也看不出来它倒了CCR含书
+但是如果涉及到算法优化
+或者是你要平凡地去掉用DECO
+那差距就出来了
+我写的一个高屏掉用Tensor的带毛
+我们测试了一下
+其实在我前面还写的一个
+就是正常掉用
+没测了一下速度
+发现
+基本上是CCR和RUST的是一致的
+有时候RUST的还快一点
+然后我去看了
+分析了它的反汇一边
+就是说我之前是用GCCBN
+我发现RUST的
+它在一些地方的优化
+它做的比GCC好
+我不确定用可谈
+或者是MSVC会有没有更好
+但是这里面差距是可以忽略不记的
+但是因为涉及到高屏掉用
+那差距就出来了
+那其实差距出来其实是两个原因的
+一个肯定是你多一层分装
+肯定会产生成本
+这里面你其实很难做到
+凌开销分装
+特别是你要用RUST的你去访问
+CCR的成员含书的时候
+还有一个问题是什么呢
+就是在高屏掉用当中
+比较做我们做种病发处理
+编异器会做指令优化的
+就是刚才在不高屏的时候
+指令要化
+RUST的做得蛮好的
+但高屏掉用
+那RUST的指令优化能做好吗
+因为RUST
+你要去掉用CCR的代码
+CCR的成员
+你跟CCR之间是有格力的
+其实RUST的编异器
+它
+不能很好地去识别CDR代码
+所以你CDR在这里面
+就是它在边缘优化部分
+我也看
+看来它的会缘
+它的缘缘优化部分其实是
+做的肯定是更好吗
+你都在C和CDR在一起吗
+最后我们再来说一下我的看法
+我这边其实基本上是基于CDR站来做
+全套的就是AR推你和训练的
+然后部分训练我们用Python做吗
+就是测试简单
+但是我做了一些产品性的训练
+就是签入到我们一些
+设备当中说我们基本用CDR来做
+那后面我也是在尝试一些右功能
+用Rust来做的看
+后面我们再来去分享
+感谢大家最后记得点赞关注
+想要课程同学
+可以看一下评论区
