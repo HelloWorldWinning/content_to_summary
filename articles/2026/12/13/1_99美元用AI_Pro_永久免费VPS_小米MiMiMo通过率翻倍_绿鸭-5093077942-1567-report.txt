@@ -1,0 +1,324 @@
+Timestamp: 2026-12-13T13:52:25+08:00
+Title: 1.99美元用AI Pro+永久免费VPS！小米MiMiMo通过率翻倍 | 绿鸭AI日报1213
+Status: success
+
+### PART 1. Author's Map
+
+#### 1. Core Thesis（核心主张）
+全球 AI 产业正呈现“云厂商零门槛补贴锁定生态、开源与架构创新大幅降低推理算力成本、应用工具链向深层次协同演进”的提效趋势；与此同时，以 OpenAI 为代表的头部大厂正遭遇企业级变现不及预期与消费级硬件发布延期的商业化阵痛。
+
+#### 2. Evidentiary Base（论据基础）
+* **硬核算力与生态补贴数据**：Google 开放 1GB 内存/40GB 硬盘/200GB 流量的永久免费 VPS 设施及 300 美元新客额度，推出每月 4.99 美元起的 AI 订阅梯度（包含 Gemini 4/5TB 存储等）。
+* **架构与算法创新案例**：小米推出 7000 亿参数的循环语言模型架构（仅增 0.74% 参数即提升测试通过率至 44.0%，显存占用减少 11%~36%）；Zenky Machine Lab 开源 261B 参数的预训练基础模型 Inkling 2 Minibase；AC Music 开源轻量级音频生成模型 AC Music One Flash（RTX 5090 下 4.4 秒出声）。
+* **本地化算力部署测算**：硬件玩家利用 EXO 组网两台 M5 Ultra（成本约 1.1 万美元），本地运行 Qwen-2.5 架构模型实现总吞吐 888 Token/s（支持 8 人同时在线，无需 API 费用）。
+* **巨头商业化与硬件动向**：OpenAI 与 Jony Ive 合作的硬件推迟至 2027 年发布；财报显示 OpenAI 11 月企业产品销售额低于预期 42%，年化营收增长放缓，正寄希望于新模型以冲刺 2027 年 IPO。
+* **开发工具与交互迭代**：Anthropic 推出“教学模式”代码生成交互（拒绝直接代劳，保留 TODO）；Google NotebookLM 接入新 Gemini 模型降低 93% 幻觉；Dify/Geropoint 3.0 推出即时通讯插件与企业微信/飞书/钉钉官方连接器。
+
+#### 3. Logical Warrant（逻辑推论）
+* **因果推论（生态锁死）**：云厂商将基础资源获客成本降至零 $\rightarrow$ 开发者生态留在其云平台上 $\rightarrow$ 缺乏核心技术壁垒、单纯按人头收费（如 20 美元/月）的中间层套壳工具将被大厂免费服务大规模替代。
+* **归纳推论（算力平权）**：循环架构模型减少 KV Cache 占用 + 本地 Mac 组网技术突破 $\rightarrow$ 企业与开发者个人部署高性能模型的边际成本急剧下降。
+* **逆向推理（商业压力）**：早期模型降价 + 新模型表现平淡 $\rightarrow$ 导致 OpenAI 头部企业客户支出下滑与营收欠达标 $\rightarrow$ 倒逼其调整硬件路线图并加快下一代旗舰模型发布步伐。
+
+#### 4. Stated Scope（适用范围）
+明确覆盖开发者、中小企业技术团队、独立研究员及个人 AI 订阅用户；适用场景包含云端 AI 开发部署、本地私有化算力搭建、模型架构研究与团队协同工作流整合。
+
+#### 5. Implicit Opponent（暗指对立面）
+* **中间层“套壳”SaaS 工具**：功能单一、缺乏自主模型能力，却按高单价收费的中间代理层服务商。
+* **盲目高价买 API 的中小企业**：尚未意识到本地微型算力集群（如 Mac 组网）或开源循环模型能显著降低边际成本的企业决策层。
+* **过分乐观的 AI 商业化泡沫预期**：认为大模型企业级变现可以无休止高速增长的资本市场观点。
+
+#### 6. Intended Takeaway（预期行动/观点）
+* **普通用户/开发者**：应及时领用云厂商免费资源，关注 Anthropic / Google 新工具链带来的效率红利，探索本地部署以省去 API 费用。
+* **行业观察者**：理性看待大厂商业化阵痛，关注模型架构创新（如 Mamba/循环架构）对推理成本的重构。
+
+---
+
+### PART 2. Hostile-But-Very-Fair REVIEW
+
+#### 1. Steelman（强力重述）
+本篇资讯精准捕捉到了 AI 行业正从“粗放的参数与模型军备竞赛”全面转入“基础设施零成本获客、推理工程极致提效与工具链深水区竞争”的新阶段。云厂商降维打击套壳层、本地硬件组网替代高昂 API、循环架构大幅降低显存占用，三者共同构成了“AI 算力成本平权”的清晰路线图；而 OpenAI 的收入瓶颈与硬件延期，则客观揭示了依靠单一模型 API 订阅支撑千亿美元估值的商业模式困局。
+
+#### 2. Weakest Link（最薄弱环节）
+> “云厂商把获客成本降到0，是为了把开发者留在生态里，受冲击的是按人头收20美元、功能还没大厂免费版全的中层工具”
+
+**失效分析**：该断言忽略了企业级客户对**数据合规、隐私隔离与多云避险**的刚性需求。大厂免费版 VPS 及基础 AI 服务通常附带严苛的数据使用条款或潜在的生态锁死（Lock-in）风险。中层付费工具的核心价值往往不在于模型本身，而在于提供合规的数据清洗、工作流编排与跨云适配能力。若云厂商免费服务因数据合规争议或服务质量抖动导致企业不敢接入，则“中层工具必遭毁灭”的核心逻辑即宣告破裂。
+
+#### 3. Evidence Audit（证据审查）
+* **文本转写音译错漏与术语混淆**：
+  * 原文“密碼某”疑为 Mamba / Recurrent 架构的误译；“Hasbus 2”疑为 Hawk/Hyena 等新架构名称；“DipSavage”疑为 DeepSeek 或特定 Benchmark 的误读。
+  * 原文“Zenky Machine Slap”与“AdooCooking”、“Geropoint”均为语音识别错字（分别对应 Anthropic Claude Code、Dify / Geekpoint 等平台）。
+* **财务数据量级疑点**：
+  * 原文提及 OpenAI “年化营收停留在约 500 亿美元”，这显著偏离了真实市场公开数据（通常在 37亿~50 亿美元区间），属于口播或转写单位量级错误（混淆了美元与人民币或数额扩大了 10 倍）。
+
+#### 4. Hidden Premises（隐性预设）
+* **预设一**：假设个人与小团队具备运维本地硬件集群（如 1.1 万美元 Mac Studio 部署 EXO）的专业能力，忽略了硬件故障、模型部署运维及电力等隐性人工成本。
+* **预设二**：预设开发者对云厂商免费生态的“免费陷阱”缺乏警惕，会毫不犹豫地将核心应用迁移至大厂免费基础设施上。
+
+#### 5. The Blind Side（盲区视野）
+* **云厂商免费策略的隐形对价**：大厂提供的“免费额度”通常伴随着用户数据被二次用于模型训练或遥测的风险，且后期算力提价与流量出站费（Egress Fees）极高。
+* **教学式 AI 编程的生产力悖论**：Anthropic 推出的“拒绝代劳、留出 TODO”模式虽然有利于教学，但在高强度的企业工程交付中可能会降低纯粹的开发吞吐效率。
+
+#### 6. One Hit Kill（致命一击）
+**如果 OpenAI 营收未达标的主要矛盾是企业客户转向了更廉价的开源模型自建（如 DeepSeek/Qwen 部署），而非大厂间的市场份额争夺，那么 Google 增加 AI Pro/Ultra 订阅与云额度，是否同样无法从根本上解决大模型底层变现 ROI 过低的系统性危机？**
+
+#### 7. What Would Settle It（验证条件）
+* **数据验证**：未来 6-12 个月内，观察中层 AI 工具（如 Dify、Cursor 等类似产品）的 ARR（年度可重复收入）是否出现实质性萎缩，或反而因企业私有化部署需求增加而逆势增长。
+* **成本验证**：对比小团队长期维护“本地 Mac 集群（含运维成本）”与“直接调用云端 API”在 2 年周期内的实际 TCO（总拥有成本）。
+
+---
+
+### PART 3. Mermaid Conceptual Map
+
+<Mermaid_Diagram>
+graph TD
+    subgraph SG_Core["💡 核心主张 Core Thesis"]
+        Core["<b>AI产业三维演进格局</b><br/>云巨头零成本锁生态 vs 架构/本地算力平权提效<br/>对比 头部大厂变现阵痛与硬件延期"]
+    end
+
+    subgraph SG_CloudEcosystem["🟢 维度一：基础设施与云生态竞争"]
+        direction TB
+        CloudFree["<b>Google 零成本获客策略</b><br/>永久免费VPS + $300额度 + 多级AI订阅"] -- "目的" --> CloudLockIn["生态锁死开发者"]
+        CloudLockIn -- "冲击" --> MidLayerImpact["按人头收费的中层套壳工具受重创"]
+        NotebookUpgrade["<b>NotebookLM 升级 Gemini 模型</b><br/>幻觉率下降 93% / 响应速度提升"] -- "赋能" --> UserEfficiency["普通用户与开发者直接省钱提效"]
+    end
+
+    subgraph SG_ModelArch["🔵 维度二：模型架构创新与本地算力平权"]
+        direction TB
+        XiaomiArch["<b>小米 7000亿循环架构模型</b><br/>仅增 0.74% 参数，提升 DeepSeek 表现<br/>显存节省 11%-36%"] -- "驱动" --> InferenceCostDown["推理算力成本大幅降低"]
+        MacCluster["<b>Mac Studio + EXO 本地组网</b><br/>1.1万美金部署 Qwen-2.5<br/>吞吐达 888 Token/s (免API费)"] -- "验证" --> LocalDeployment["小团队本地私有部署可行性"]
+        BaseModelOpen["<b>Inkling 2 / AC Music 开源</b><br/>261B基础模型 + 4.4秒轻量音乐模型"] -- "拓宽" --> OpenSourceEcosystem["开源基础设施与性格对齐研究"]
+    end
+
+    subgraph SG_CommercialPain["🟠 维度三：头部大厂商业化阵痛与工具进化"]
+        direction TB
+        OpenAIPain["<b>OpenAI 变现受阻与硬件延期</b><br/>11月企业销售额低于预期42%<br/>与Jony Ive合作硬件推迟至2027"] -- "倒逼" --> StrategicShift["寄希望于 GPT-4.3 Extra 与 2027 IPO"]
+        ClaudeCode["<b>Anthropic 教学式编程交互</b><br/>拒绝直接代劳 / 留出TODO确认"] -- "革新" --> WorkflowDesign["人机协作工作流设计"]
+        DifyConnectors["<b>Dify/Geropoint 3.0 插件生态</b><br/>连接企业微信/飞书/钉钉/QQ/TG"] -- "加速" --> EnterpriseWorkflow["企业智能体工作流落地"]
+    end
+
+    subgraph SG_Review["🚩 批判性审视 (Hostile-But-Very-Fair Review)"]
+        direction TB
+        R_WeakLink["<b>最薄弱环节: 中层工具必死论</b><br/>忽视了数据合规、隐私隔离与多云避险的刚性需求"]
+        R_Audit["<b>证据审查: 术语与财务数据误读</b><br/>转写包含大量错字(如密碼某/Hasbus/Geropoint)<br/>OpenAI营收单位有误"]
+        R_Hidden["<b>隐性预设: 忽视本地部署TCO</b><br/>硬件购置仅仅是开始，运维/电力/技术门槛被低估"]
+        R_Kill["<b>致命一击: 系统性ROI危机</b><br/>若客户转向开源自建，云厂商补贴能否根本解决变现困境？"]
+    end
+
+    %% Wiring Core to Subgraphs
+    Core --> SG_CloudEcosystem
+    Core --> SG_ModelArch
+    Core --> SG_CommercialPain
+
+    %% Wiring Reviews
+    MidLayerImpact -.- R_WeakLink
+    XiaomiArch -.- R_Audit
+    MacCluster -.- R_Hidden
+    OpenAIPain -.- R_Kill
+
+    %% Style Definitions
+    classDef mainNode fill:#FFF9C4,stroke:#FBC02D,stroke-width:3px,color:#333333,font-weight:bold;
+    classDef cloudNode fill:#E8F5E9,stroke:#43A047,stroke-width:1.5px,color:#1B5E20;
+    classDef modelNode fill:#E3F2FD,stroke:#1E88E5,stroke-width:1.5px,color:#0D47A1;
+    classDef commercialNode fill:#FFF3E0,stroke:#FB8C00,stroke-width:1.5px,color:#E65100;
+    classDef reviewNode fill:#FFEBEE,stroke:#E53935,stroke-width:2px,color:#B71C1C,font-weight:bold;
+
+    class Core mainNode;
+    class CloudFree,CloudLockIn,MidLayerImpact,NotebookUpgrade,UserEfficiency cloudNode;
+    class XiaomiArch,InferenceCostDown,MacCluster,LocalDeployment,BaseModelOpen,OpenSourceEcosystem modelNode;
+    class OpenAIPain,StrategicShift,ClaudeCode,WorkflowDesign,DifyConnectors,EnterpriseWorkflow commercialNode;
+    class R_WeakLink,R_Audit,R_Hidden,R_Kill reviewNode;
+
+    %% Subgraph Styles
+    style SG_Core fill:#FFFDE7,stroke:#FBC02D,stroke-width:2px;
+    style SG_CloudEcosystem fill:#F1F8E9,stroke:#689F38,stroke-width:1.5px;
+    style SG_ModelArch fill:#E3F2FD,stroke:#1E88E5,stroke-width:1.5px;
+    style SG_CommercialPain fill:#FFF8E1,stroke:#FFA000,stroke-width:1.5px;
+    style SG_Review fill:#FFEBEE,stroke:#EF5350,stroke-width:2px;
+</Mermaid_Diagram>
+
+---
+
+### PART 4. Compact Conceptual Map
+
+<Diagram_JSON>
+{
+  "groups": [
+    {"id": "g1", "label": "云生态与基础设施补贴"},
+    {"id": "g2", "label": "架构创新与本地算力平权"},
+    {"id": "g3", "label": "商业困境与工具链重构"}
+  ],
+  "nodes": [
+    {"id": "n1", "label": "AI产业三维演进与变现博弈", "group_id": null},
+    {"id": "n2", "label": "Google云免费额度与订阅", "group_id": "g1"},
+    {"id": "n3", "label": "中间层套壳工具受冲击", "group_id": "g1"},
+    {"id": "n4", "label": "小米循环架构模型提效", "group_id": "g2"},
+    {"id": "n5", "label": "Mac Studio本地集群组网", "group_id": "g2"},
+    {"id": "n6", "label": "OpenAI营收欠佳与硬件延期", "group_id": "g3"},
+    {"id": "n7", "label": "Agent与教学式工具链升级", "group_id": "g3"},
+    {"id": "n8", "label": "批判：忽视合规刚需与本地TCO", "group_id": null}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n2", "label": "驱动生态锁定"},
+    {"from": "n2", "to": "n3", "label": "挤压生存空间"},
+    {"from": "n1", "to": "n4", "label": "推动算力降本"},
+    {"from": "n4", "to": "n5", "label": "验证本地部署可行性"},
+    {"from": "n1", "to": "n6", "label": "暴露商业化瓶颈"},
+    {"from": "n6", "to": "n7", "label": "倒逼工具与模型迭代"},
+    {"from": "n3", "to": "n8", "label": "存在合规逻辑盲区"},
+    {"from": "n5", "to": "n8", "label": "低估运维隐性成本"}
+  ]
+}
+</Diagram_JSON>
+
+Content:
+大家好 今天是12月13日
+今天是12月13日
+歡迎收看立亞AI日報
+螢幕上是今天的主要內容
+接下來請看詳細報導
+配備1Gb內存
+持續CPU25%
+40G硬盤及每月200G免費出戰流量
+官網還同步開放20多款永久免費存產品
+涵蓋Compute Engine
+Cloud Run 與Big Query
+新客戶可貨300美元適用的度
+訂閱當位上
+Google AI Pro 含GEMNINE 4 Neon
+與5TB存儲
+常規Google AI Plus為每月4.99美元
+含GEMNINE 4 hydrogen
+與400Gb存儲
+Google AI Ultra為每月99.99美元起
+雲廠商把貨課成本達到0
+是為了把開發者留在生態裡
+受衝擊的是按人頭收20美元
+功能還沒大廠免費版權的中層工具
+普通用戶和開發者都能直接省錢
+點個關注
+每天三分鐘
+帶你追緊AI全徵動盡
+小米正式推出手隔路
+模型架構密碼某
+把循環語言模型擴展到了7000億參數
+對比測試中
+它僅增加0.74%參數
+就在DipSavage上
+把通過率從23.0%
+提到44.0%
+迫可用量還減少11%到36%
+它既於Hasbus 2架構將第二至23層進行循環
+只供享路由專家
+保持注意力與歸一化層獨立
+最新論文顯示
+在重複8次的微調中
+其驗證損失降低11%
+用全中共享緩解了過你和問題
+Zenky Machine Slap開源發布基礎模型
+Inkling 2 Minibase
+這是Inkling 2 Minibase
+未經對華微調的預訓練記作
+與直接回答問題的助手不同
+基礎模型只做紋本序寫
+方便研究者底層本探索模型性格
+與對其規律
+但模型已在Hugging Face上線
+參數量為261
+採用Appache 2.0開源協議
+開發者也可在聽可平台直接釋跑
+據財富雜誌報導
+OPEN AI與前蘋果設計師
+強納森愛維合作的手款消費機硬件
+將推遲至2027年公佈
+而特曼在記者會上
+為透露具體推遲原因
+但肯定媒體不要跟進爆料
+希望大家留住這份驚喜
+報導指出
+推遲或授予蘋果商業秘密訴訟
+及供應鏈影響
+它外型酷似冰球音箱
+將對標Meta起架299美元的MuseCharm
+據Expo主分享
+Next Studio
+正被玩家用來搭建本地AI服務器
+有人花1.1萬美元
+買了兩台M5 Ultra機型
+現場演示通過EXO
+組建基群運行Q-1-3.8
+FlashNext
+總吞吐達到888TokenSash
+這套方案支持8人同時使用
+每人生成速度達111TokenSash
+無需支付API費用且沒有額度限制
+足夠小公司內部部署
+至於華爾街日報與TechCrunch報導
+OPEN AI在11月為能達成多數營收目標
+企業產品銷售額比預期低了42%
+其年化營收停留在約500億美元
+消費業務還比競爭6%
+Github等核心大客戶的支出
+也大幅下滑
+報導認為早期降價
+與Gipti-6.2表現平淡是主因
+OPEN AI正指望新發布的
+Gipti-6.3 Extra牛轉增長
+並人瞄準2027年上半年IPO
+Google將Geminine notebook
+對話升級至Geminine 4模型
+官方數據顯示
+整體換決減少93%
+進九成評測結果升過前代
+速度上常見問答提速13%
+複雜查詢快了33%
+首次想因延遲預計縮短40%
+目前該升級正面向Google AI
+訂閱用戶推送
+而對話中關閉網頁搜索的新開關
+以向所有用戶免費開放
+Anceropic的AdooCooking
+掩飾了可口的學習輸出風格
+他在關鍵代碼處拒絕帶牢
+而是流出TOD等你接手
+開啟後
+可要推先處理基礎工作
+給出上下文和任務執行後暫停
+等你寫完並確認
+在點評間結後繼續
+官方文檔列出了四種內置輸出樣式
+開發者只要在V2.1.269
+及以上版本輸入血槓指令即可切換體驗
+Dipsy Connace
+發布Geropoint 3.0
+首個候選版本
+新增代碼神月業面及非書
+企業微信
+丁丁等官方連接器
+新版還加入即時通訊插件
+支持QQ Telegram
+非書和Lug
+掌碼綁定後
+就能在群療裡直接向智能體派火
+項目主打一切接插件
+插件市場現一支持
+直接接入私有Geropoint
+用戶還可以導入
+以登錄Dipsyq張號中的歷史對話
+先接原有工作流
+AC Music開援了本地音樂聲稱模型
+AC Music One Flash
+綜合評分與出聲速度
+在開援對比中表現突出
+它基於Q1 3.5 2B改造為循環架構
+RTX 1590僅4.4秒出聲
+最低8GB顯存的筆記本顯卡
+也能流程運行
+目前Github倉庫以開放代碼
+支持聲稱最長4分鐘
+30種語言的高清歌曲
+還能先寫ABC曲譜在修改
+Google永久免費VPS和1.99美元的訂閱
+你準備零哪一個
+今天的資訊就到這裡
+覺得有用記得點贊關注
+我們明天見
