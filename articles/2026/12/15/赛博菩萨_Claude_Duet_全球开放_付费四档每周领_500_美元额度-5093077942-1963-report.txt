@@ -1,0 +1,318 @@
+Timestamp: 2026-12-15T21:47:40+08:00
+Title: 赛博菩萨！Claude Duet 全球开放，付费四档每周领 500 美元额度
+Status: success
+
+### PART 1. Author's Map
+
+#### 1. Core Thesis
+本文档整合了近期主要 AI 厂商（Anthropic、Google、OpenRouter）的订阅补贴政策、API 计费隐藏陷阱以及本地大模型硬件运行效能情报，核心主张是：**使用者在享受 AI 平台额度补贴与本地优化红利的同时，必须严格核对账户归属地、防范 API 动态别名的自动溢价风险，并理性看待硬件升级。**
+
+#### 2. Evidentiary Base
+*   **官方公告/博客数据（硬数据/官方确证）**：
+    *   Anthropic（文中误拼为 cloth）：Duo/Duet 结束越南测试，可用国家扩至 150+；付费用户免排队；美洲合格用户可领 500 美元促销额度（非现金）；额度与 Claude Code 共享配额。
+    *   Google：Pro 与 Ultra（两档）订阅用户每月赠送 Gemini API 额度（最高 100 美元），额度可追溯叠加；需在 AI Studio 用主账号预付 5 美元激活。
+    *   OpenRouter（文中误拼为 Open Rotor）：`DeepSeek Pro latest` 最新输出标价（输入 $0.1386 / M tokens，输出 $0.458 / M tokens）；明确指出动态别名计费随新模型自动变动且暂不支持 EU 路由。
+*   **第三方/博主爆料与监测（专家/行业爆料）**：
+    *   Coinbase 活动赠送 Google AI Pro；第三方监测显示 OpenRouter 的某个动态别名（如 K-Me）单价一度跳价至 10 美元/百万 tokens。
+*   **社区测试反馈（经验/性能实测）**：
+    *   RTX 3060 12G 矿卡可本地运行 Qwen 4.35B/3B 量化模型（Q4_K_M）。
+    *   RTX 4090 经过调优后，使用 Strata 框架比 `llama.cpp` 快近 1.5 倍，输出速率达 350~400 tokens/s（仅限本地 GGUF）。
+    *   RTX 5090 架构传闻（显存尚跑在未合并总线之上）。
+
+#### 3. Logical Warrant
+主要采用**归纳推理与规则推导**：
+*   *前提 A*：各 AI 平台虽然在发放高额 API 额度或优惠，但普遍设置了严苛的前提条件（如账户所在国限制、预付款门槛、共享额度）。
+*   *前提 B*：第三方 API 路由与动态别名存在价格联动变动机制，可能导致数十倍的成本差价。
+*   *前提 C*：本地部署通过软件优化（如 Strata）已有显著提升，盲目跟风买新显卡（如 5090）收益有限。
+*   *结论*：用户在使用/购买前必须仔细核对官方规则、写死特定模型型号、理性选择本地部署方案。
+
+#### 4. Stated Scope
+*   **地域与资格限制**：500 美元额度仅限美洲及符合资格的付费用户；欧洲经济区（EU）、英国、瑞士政策另行规定；OpenRouter 动态别名暂不支持 EU 区内路由。
+*   **使用条件限制**：补贴额度为“促销额度而非现金”；Google API 额度需先预付 5 美元才能领取。
+*   **适用场景限制**：4090 效能提升数据“仅适用于本地 GGUF 自编译/特定框架”。
+
+#### 5. Implicit Opponent
+本文反对的是**盲目消费与缺乏精细化运营的 AI 使用者/开发者**：
+*   以为充值/订阅就能无条件享受全量额度的用户；
+*   在使用第三方 API 时直接挂载默认/动态别名（`latest` 别名）导致被高额扣费的开发者；
+*   一味追求高价新显卡（如 5090）而忽视软件框架调优（如 Strata vs llama.cpp）的硬件党。
+
+#### 6. Intended Takeaway
+提醒读者在操作前进行**风险隔离与成本核算**：打开相应平台前务必看清条款，在代码中写死具体的 API 模型版本，并在决定更换硬件前充分利用软件调优。
+
+---
+
+### PART 2. Hostile-But-Very-Fair REVIEW
+
+#### 1. Steelman
+该情报汇总具有极高的实用价值和敏锐度。它敏锐地揭露了当前 AI 生态中“平台名义给福利、暗中设门槛”的复杂规则，尤其是准确指出了 OpenRouter 等中转平台中“动态别名（`latest`）自动升级导致计费暴涨”这一极易被开发者忽视的昂贵陷阱，同时提供了本地硬件性能优化的具体参考基准。
+
+#### 2. Weakest Link
+> “选错服务商爆价能差好几倍，标用前记得写死具体型号并核对单价”
+
+**失效机制**：这一核心防坑建议建立在“用户有能力识别并手动管理每一个 API 别名与底层模型”的前提下。如果平台方强制推行版本自动迁移，或者第三方中间件/框架硬编码了动态别名，用户即便“写死型号”也可能面临废弃（Deprecated）无服务可用的情况。此外，将爆料、社区未证实实测与官方公告混在一起，降低了信息整体的可信度基石。
+
+#### 3. Evidence Audit
+*   **选择性信息与未验证爆料**：文中提到“Coinbase 送 Google AI Pro”、“5090 内存跑在未合并总线之上”，均属于未经官方确认的社区传闻或短期营销活动，时效性极短且极易失效。
+*   **基准测试缺乏变量控制**：声称“Strata 比 llama.cpp 快 1.5 倍（350-400 t/s）”，但未标注测试使用的 Prompt 长度、Context 窗口大小、硬件功耗限制以及精度损失情况。在长文本输入下，该速度结论极有可能翻车。
+
+#### 4. Hidden Premises
+*   **隐藏假设 1**：假设用户可以通过跨区（如修改账单国家）来套取美洲的 500 美元额度。
+    *   *质问*：这种行为是否违反了 Anthropic 的服务条款（ToS）？是否会导致整个开发账户被封禁？
+*   **隐藏假设 2**：假设动态别名的价格暴涨是服务商的“彩坑”而非合理的市场供需浮动。
+    *   *质问*：如果最新模型能力呈指数级提升，其算力成本增长导致单价提高，这难道不是合理的市场定价吗？
+
+#### 5. The Blind Side
+*   **风控与合规盲区**：频繁变更账户国家/地区、使用预付卡套取 Google API 额度或 Anthropic 补贴，极易触发 AI 厂商日益严格的防欺诈风控机制（Risk Control），导致 API Key 被封、预付款沉没。
+*   **软件框架的生态兼容性**：虽然 Strata 框架在特定卡（4090）上跑 GGUF 较快，但 llama.cpp 的核心优势在于跨平台兼容性与极佳的社区生态支持。单纯对比输出 Token 速度忽视了部署复杂度与稳定性。
+
+#### 6. One Hit Kill
+**如果用户为了领取 500 美元促销额度而通过修改账单国家或使用代理节点登录，导致主账号因违规（ToS Avoidance）被 Anthropic 永久封禁，损失的业务价值与数据是否远超这 500 美元？**
+
+#### 7. What Would Settle It
+开展一项标准化的复现实验：
+1.  在统一的测试集（包含短文本对话与 32k 长文本推理）下，对比 Strata 与 llama.cpp 在 RTX 4090 上的端到端延迟（TTFT）与吞吐量；
+2.  统计过去 30 天内使用 OpenRouter 动态别名 vs 静态型号的实际账单波动率，以确定“溢价风险”的真实发生概率。
+
+---
+
+### PART 3. Mermaid Conceptual Map
+
+<Mermaid_Diagram>
+graph TD
+    A["💡 核心主张: AI资源利用与避坑指南"] --> B["平台订阅与 API 额度福利"];
+    A --> C["API 动态计费陷阱与风控"];
+    A --> D["本地硬件部署与性能调优"];
+
+    subgraph SG1["🟢 平台订阅与 API 额度 (Subscript & Credits)"]
+        direction TB
+        S1_Anthropic["Anthropic (Duet/Pro)"]
+        S1_Anthropic_Detail["可用国家扩至 150+<br/>美洲合格用户领 $500 额度<br/>(非现金/需看账单国家/与Code共享)"]
+        S1_Google["Google (Gemini API)"]
+        S1_Google_Detail["Pro/Ultra 订阅每月带最高 $100 额度<br/>额度可回溯叠加<br/>需在 AI Studio 预付 $5 激活"]
+        
+        S1_Anthropic --> S1_Anthropic_Detail
+        S1_Google --> S1_Google_Detail
+    end
+
+    subgraph SG2["🟠 动态计费陷阱 (Pricing Risks & Rules)"]
+        direction TB
+        S2_OpenRouter["OpenRouter 计费机制"]
+        S2_Risk["核心风险: 动态别名 (latest) 自动换价"]
+        S2_Case["案例: K-Me 别名跳价至 $10/M tokens<br/>DeepSeek Pro latest 价格按最新计费"]
+        S2_Solution["防踩坑方案: 代码中写死具体型号<br/>使用前核对单价并设消费上限"]
+        
+        S2_OpenRouter --> S2_Risk
+        S2_Risk --> S2_Case
+        S2_Case --> S2_Solution
+    end
+
+    subgraph SG3["🟣 本地硬件与推理性能 (Local Hardware & LLM)"]
+        direction TB
+        S3_Cards["硬件算力实测"]
+        S3_3060["RTX 3060 12G: 可跑 Qwen 4.35B/3B Q4"]
+        S3_4090["RTX 4090: Strata 框架比 llama.cpp 快 1.5 倍<br/>(吞吐 350-400 t/s, 仅限 GGUF)"]
+        S3_5090["RTX 5090 传闻: 显存架构未合并"]
+        S3_Advice["建议: 软件调优优先，切勿盲目换卡"]
+
+        S3_Cards --> S3_3060 & S3_4090 & S3_5090
+        S3_4090 & S3_5090 --> S3_Advice
+    end
+
+    B --> SG1
+    C --> SG2
+    D --> SG3
+
+    subgraph SG4["🚩 批判性审视 (Hostile-But-Very-Fair Review)"]
+        direction TB
+        HR_WeakLink["最薄弱环节: 依赖碎片化爆料与动态规则"]
+        HR_WeakLink_Detail["平台政策随时修改，过分依赖跨区/预付易失效"]
+        HR_HiddenRisk["隐藏风险: 跨区领额度存在封号风险 (ToS)"]
+        HR_Audit["数据审计: 4090 性能测试缺少 Context 变量控制"]
+        HR_Kill["一击必杀: 账单套利导致主号被封是否得不偿失？"]
+    end
+
+    A -- "审视与反思" --> SG4
+    SG1 -. "引发封号疑虑" .-> HR_HiddenRisk
+    SG2 -. "规则变动风险" .-> HR_WeakLink
+    SG3 -. "测试严谨性" .-> HR_Audit
+    HR_HiddenRisk --> HR_Kill
+
+    %% --- Node Styles ---
+    classDef mainClaim fill:#FFFACD,stroke:#FFD700,stroke-width:3px,color:#333
+    classDef subMain fill:#E0F7FA,stroke:#00ACC1,stroke-width:2px,color:#006064
+    classDef nodeDetail fill:#F1F8E9,stroke:#689F38,stroke-width:1.5px,color:#33691E
+    classDef riskNode fill:#FFF8E1,stroke:#FFB300,stroke-width:1.5px,color:#E65100
+    classDef reviewNode fill:#FFCDD2,stroke:#D32F2F,stroke-width:2.5px,color:#B71C1C
+    classDef reviewDetail fill:#FFEBEE,stroke:#EF9A9A,stroke-width:1px,color:#C62828
+
+    class A mainClaim
+    class B,C,D subMain
+    class S1_Anthropic_Detail,S1_Google_Detail,S3_3060,S3_4090,S3_Advice nodeDetail
+    class S2_Risk,S2_Case,S2_Solution riskNode
+    class HR_WeakLink,HR_HiddenRisk,HR_Audit,HR_Kill reviewNode
+    class HR_WeakLink_Detail reviewDetail
+
+    %% --- Subgraph Background Styles ---
+    style SG1 fill:#E8F5E9,stroke:#4CAF50,stroke-width:2px,color:#1B5E20
+    style SG2 fill:#FFF3E0,stroke:#FF9800,stroke-width:2px,color:#E65100
+    style SG3 fill:#F3E5F5,stroke:#9C27B0,stroke-width:2px,color:#4A148C
+    style SG4 fill:#FFEBEE,stroke:#EF5350,stroke-width:2.5px,color:#C62828
+</Mermaid_Diagram>
+
+---
+
+### PART 4. Compact Conceptual Map (JSON)
+
+<Diagram_JSON>
+{
+  "groups": [
+    {
+      "id": "g1",
+      "label": "平台订阅与补贴规则"
+    },
+    {
+      "id": "g2",
+      "label": "API 动态计费与避坑"
+    },
+    {
+      "id": "g3",
+      "label": "本地部署与硬件优化"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "n1",
+      "label": "AI 资源与效能避坑指南",
+      "group_id": null
+    },
+    {
+      "id": "n2",
+      "label": "Anthropic/Google API 补贴",
+      "group_id": "g1"
+    },
+    {
+      "id": "n3",
+      "label": "地域与预付激活门槛",
+      "group_id": "g1"
+    },
+    {
+      "id": "n4",
+      "label": "OpenRouter 动态别名自动跳价",
+      "group_id": "g2"
+    },
+    {
+      "id": "n5",
+      "label": "写死模型型号并设消费上限",
+      "group_id": "g2"
+    },
+    {
+      "id": "n6",
+      "label": "Strata 框架提升 4090 吞吐",
+      "group_id": "g3"
+    },
+    {
+      "id": "n7",
+      "label": "软件调优优先，切勿盲目换卡",
+      "group_id": "g3"
+    },
+    {
+      "id": "n8",
+      "label": "批判：跨区套利存在风控封号风险",
+      "group_id": null
+    }
+  ],
+  "edges": [
+    {
+      "from": "n1",
+      "to": "n2",
+      "label": "汇总福利"
+    },
+    {
+      "from": "n2",
+      "to": "n3",
+      "label": "附带限制"
+    },
+    {
+      "from": "n1",
+      "to": "n4",
+      "label": "揭示陷阱"
+    },
+    {
+      "from": "n4",
+      "to": "n5",
+      "label": "应对策略"
+    },
+    {
+      "from": "n1",
+      "to": "n6",
+      "label": "性能实测"
+    },
+    {
+      "from": "n6",
+      "to": "n7",
+      "label": "得出结论"
+    },
+    {
+      "from": "n1",
+      "to": "n8",
+      "label": "审视反思"
+    }
+  ]
+}
+</Diagram_JSON>
+
+Content:
+安斯伯克官方 cloth duet 4黨付費
+美洲領500美元额度
+官方公告稱 cloth duet結束研究越南
+可用國家從5個 擴到150多個
+4黨付費用戶都不用排隊
+到明年1月8日為止
+符合資格的付費用戶
+美洲能領500美元促銷額度
+打開 duet 就自動生效
+但它是額度不是現金
+資格還要看賬當國家
+歐洲經濟區 英國和瑞士贊美開放
+duet 幹的活 也和cloth code供用套餐餡額
+谷歌官方確認
+Pro與兩黨 Ultra 訂閱
+每月自帶 Gemina API 額度
+最高一百美元
+網越額度還能回溯跌加
+但要用主張號在 AIS Studio
+先從五美元預付款才能領
+博主爆料
+Coinbase1E4 送 Google AI Pro
+官網博克明卻警告街兩黨年伏
+地區看賬戶
+Open Rotor 官方模型業顯示
+Dipsick Pro latest 輸出標價
+Nay百萬 tokens 0.458美元
+輸入Nay百萬 tokens 0.13
+8.6美元
+latest 顏名按加足最新模型現價機費
+不是固定價
+該別名贊不支持EU區內路由
+標用前核對單價並是消費上限
+第三方監測顯示
+Open Rotor 的K-Me 別名一次調價
+Nay百萬輸出10美元
+它會跟隨新型號自動換價
+選錯服務商爆價能差好幾倍
+標用前記得寫死具體型號
+並核對單價
+別流默認別名彩坑
+社區網友返快
+306012級礦卡
+也能本地跑起庫恩435BA3B的Q4.6花板
+更關鍵的是4090實錯
+喬佑後
+Strata 比LNAM8.CPP快近1.5倍
+每秒數出350到400個偷懇
+單數據只是用於本地GGUF字件
+5090內足還跑在未合兵分之上
+換卡別找答
+今天的情報就到這裡
+記得先核對官方頁面再上車
