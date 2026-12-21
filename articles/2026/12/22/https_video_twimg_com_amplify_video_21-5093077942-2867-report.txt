@@ -1,0 +1,2280 @@
+Timestamp: 2026-12-22T05:49:11+08:00
+Title: https://video.twimg.com/amplify_video/2134749744513650689/vid/avc1/480x270/L0TNaxmZgUfFFubb.mp4
+Status: success
+
+### PART 1. Author's Map（作者论证地图）
+
+#### 1. Core Thesis（核心论点）
+软件工程已不可逆转地跨入“Agentic AI（智能体AI）”时代；随着大模型能力按“苦涩的教训（The Bitter Lesson）”演进，编写代码的底层工作已被AI完全接管，软件开发的本质演变为高层意图表达、系统不变性（Invariants）设计与多智能体拓扑（Multi-Agent Topologies）调度，这将彻底平民化软件创作并带来类似印刷术革命的文明爆发。
+
+#### 2. Evidentiary Base（论据支撑体系）
+*   **内部工程实践数据（Hard Data / Empirical Experience）**：Anthropic 内部 Cloud Code 团队的代码已实现 100% 由 Claude 自动生成并持续运行一年；Rust 语言重构底座使 CPU 占用降低 70%、内存降低 80%、延迟降低 20%；单个工程师的产出效率提升了 10 至 100 倍。
+*   **历史技术演进类比（Historical Precedent / Analogy）**：
+    *   从织布机穿孔卡片 $\rightarrow$ 硬件电路 $\rightarrow$ 汇编语言 $\rightarrow$ 高级语言（Fortran/Cobol） $\rightarrow$ AI Agent。
+    *   古腾堡印刷术（50年内图书出版量爆发出过去千年的总和，引发文艺复兴与工业革命）。
+*   **现场与生活案例（Anecdote / Case Study）**：
+    *   Boris Cherny 通过语音向 Claude 咕哝需求，自动完成智能灯泡 App 开发并自动发布 TestFlight 给妻子使用。
+    *   Anthropic 内部黑客松获胜者从专业程序员转变为医生、电工、木匠等非技术人员。
+    *   Claude 自动捕捉 DM 和日历信息，端到端完成预订机票、酒店、行程规划。
+*   **安全与评估机制（Expert Testimony / Infrastructure Data）**：
+    *   GraceOne 红队测试与 30 万美元悬赏测试中，通过对齐、神经元探测（Mechanistic Interpretability）和 Auto Mode 构建的防御体系将提示词注入（Prompt Injection）成功率降低至接近于零。
+
+#### 3. Logical Warrant（逻辑推论桥梁）
+*   **归纳与演进逻辑**：回顾70年编程史，每一次抽象层级（Abstraction Level）的提升（如汇编到高级语言、手动内存管理到 GC），都伴随着“远离底层硬件”的阵痛与“效率爆发出成百上千倍”的现实。AI Agent 只是这一历史必然规律的最新抽象层。
+*   **“苦涩的教训”推论**：通用计算与通用模型终将击败人工设计的特定脚手架（Scaffolding）。因此，随着模型变强，复杂的 Prompt、特定的 Agent 角色定义及多余的工具链都将被简化或删除（如 Opus 5 删除了系统提示词的80%）。
+*   **多智能体拓扑逻辑**：复杂问题的求解不依赖单一上下文，而是通过独立上下文窗口（Context Windows）的分工与协作（如执行者、评估者、顾问），用更多的 Token 换取更高的并行度与求解能力。
+
+#### 4. Stated Scope（论证边界）
+*   **适用范围**：产品开发、软件维护、代码重构、性能优化、安全审查及日常自动化任务。
+*   **显式排除/限制**：
+    *   对于复杂的分布式系统（如 Cloud Platform 底层网络）、极端的边缘性能瓶颈及未在训练集中出现的全新前沿难题，仍需具备深厚领域经验的顶级工程师进行意图引导与问题提炼。
+    *   AI 目前在“提出全新创造性功能”上依然弱于“执行与求解”。
+
+#### 5. Implicit Opponent（隐式对立面）
+*   **传统代码手艺人主义（Code Artisans）**：执念于逐行手写代码、将 IDE 视为不可或缺的工具、认为放弃手写代码即丧失编程灵魂的程序员。
+*   **悲观主义悲哀论者**：担心 AI 导致程序员失业、软件工程灭亡的消极视角。
+*   **过度工程化脚手架主义者**：企图通过极其复杂的规则、Prompt 提示词工程和特定角色硬编码来约束 AI 的开发人员。
+
+#### 6. Intended Takeaway（期望行动与认知转变）
+*   **工程师**：应放下对逐行手写代码的执念，主动拥抱 Agent 工作流，将注意力转移到提炼正确问题、设计系统边界与约束条件（Invariants）上。
+*   **普通人**：意识到每个人都即将拥有个性化软件创作能力，准备迎来软件大平民化时代。
+
+---
+
+### PART 2. Hostile-But-Very-Fair REVIEW（苛刻但客观的审查）
+
+#### 1. Steelman（最强形式重述）
+Anthropic 工程团队展现了一个极为清晰的未来范式：代码不再是人类思想的终点，而是 AI 实现人类意图的中间编译产物。通过将模型作为自主执行体（Autonomous Agents）并辅以自动化验证、安全探测与多智能体拓扑，工程团队不仅将个人生产力放大百倍，更证明了“苦涩的教训”在软件工具链上的胜利——即模型越强，外部胶水代码越少。这一转变最终将突破软件供给的经济学瓶颈，开启全民个性化软件爆发的新时代。
+
+#### 2. Weakest Link（最薄弱环节）
+*   **负载核心断裂点**：文章依赖的基本假设是**“非程序员通过自然语言构建的软件，其长期的架构腐化、隐性依赖风险与维护成本可以被模型自动、无痛地永续治理”**。
+*   **关键引文**：*“I think the people that will write the most software very soon are not going to be engineers... The code is not breaking everything; it's actually just kind of working.”*
+*   **失效推演**：自然语言存在天然模糊性。当数以亿计的非工程师不断生成“刚好能运行”的个性化软件时，缺乏统一架构设计与隐式逻辑约束的代码库将迅速积累极度复杂的“AI技术债”。一旦底层 API、环境依赖或边缘逻辑发生漂移，非技术人员将完全丧失 Debug 和确定系统状态的能力，导致灾难性的软件垃圾蔓延与安全隐患。
+
+#### 3. Evidence Audit（证据审查）
+*   **幸存者偏差与精英陷阱**：Boris Cherny 提到的“100% 自动写码且事故率下降”建立在 Anthropic 拥有一流基础设施、严格的自动化 CI/CD 拦截网、顶尖安全系统与极其优秀的高级工程师（如 Jared、Lena 等）之上。这种环境无法推广至缺乏此类设施的广大中小企业或非技术普通人。
+*   **选择性忽略经济成本**：提及“抛出成百上千个 Agent 去并行解决复杂问题”，完全忽略了极高的 Token 算力消耗、网络 API 费用及推理能耗成本。在经济学上，这种“Brute-force Token（暴力耗费Token）”的方法对绝大多数非巨头公司极不划算。
+*   **黑客松样本偏差**：拿“医生、木匠赢得黑客松”作为非程序员全面接管软件开发的证据，忽略了黑客松项目多为 Demo 级应用，与工业级高并发、高可用、高安全的系统有天壤之别。
+
+#### 4. Hidden Premises（未明示前提）
+*   **前提 1：系统可验证性（Verifiability）假设**。假设所有软件行为都可以通过自动化测试或更高级的 AI 完美验证。
+    *   *质问*：对于包含复杂业务逻辑、跨系统副作用、人性博弈与法律合规的软件，如果人类自身都无法写出精确的验证约束，AI 如何确保它没有产生隐蔽的逻辑毒素？
+*   **前提 2：安全拦截的完全性**。假设“神经元探测 + Auto Mode”能彻底封堵提示词注入与越狱。
+    *   *质问*：在图灵完备的复杂 Agent 系统中，数据流与指令流天然混杂，在理论上是否存在被高级同态/隐写注入规避的绝对死角？
+*   **前提 3：记忆与上下文的无损压缩**。假设通过简单的文本文件与 grep 搜索即可解决 Agent 的长期记忆与系统上下文理解。
+    *   *质问*：大型遗留系统中的隐式业务规则往往存在于老员工的口头默契中，只看代码文本的 Agent 如何避免破坏未被形式化的业务逻辑？
+
+#### 5. The Blind Side（盲区与被忽略的现实）
+*   **能力断层与能力退化危机**：当新一代工程师不再经历调试低级 Bug、手写算法、掌控内存的“苦难训练”，他们将失去建立底层确定性心理模型的能力。一旦 AI 模型在某个边缘场景遭遇瓶颈（Hitting the edge），人类将没有任何人能够接管并解决问题。
+*   **生态垄断与平台依附**：如果软件开发完全依赖于少量的巨头模型 API（如 Anthropic、OpenAI、Google），那么全球软件生态的命脉将彻底被这几家公司垄断，个性化软件的繁荣本质上是建在沙滩上的城堡。
+
+#### 6. One Hit Kill（致命一击）
+> **如果一个由上千个 AI Agent 历经数月自主演进、互相重构且无任何人类阅读过代码的分布式系统，在生产环境中引发了偶发性的数据静默腐败（Silent Data Corruption），且该 Bug 无法被自动化的 CI/CD 捕获，人类团队在既不了解代码实现细节、又失去了底层调试直觉的情况下，将如何定位并拯救这个系统？**
+
+#### 7. What Would Settle It（判定性实验/检验标准）
+*   **长期工业级对照实验**：设立两个平行研发团队（A组：顶尖程序员+传统开发；B组：非程序员/初级程序员+100% Claude Agent），在两年内共同维护与迭代一个高并发、高安全的公有云核心模块。
+*   **衡量指标**：判定胜负标准不在于前3个月的 Demo 交付速度，而在于第24个月时的 **MTTR（平均故障恢复时间）**、**千行安全漏洞密度**、**架构重构履约率** 以及 **算力成本/人力成本的综合 ROI**。
+
+---
+
+### PART 3. Conceptual Map (Mermaid Diagram)
+
+<Mermaid_Diagram>
+graph TD
+    %% Base Node Definitions
+    A["💡 核心主张: Agentic AI 彻底重塑软件工程与文明进程"] 
+
+    subgraph SG1["🟢 阶段一：编程范式转移 (Paradigm Shift)"]
+        direction TB
+        S1_Hist["历史抽象层演进<br/>(织布机卡片 ➔ 汇编 ➔ 高级语言 ➔ AI Agent)"]
+        S1_Workflow["工作流变革<br/>(从 IDE 逐行手写 ➔ 语音咕哝 / Tag / 项目制)"]
+        S1_Leverage["工程师杠杆率爆破<br/>(单人产出提升 10x-100x / 100% AI 自动写码)"]
+        S1_Democratization["软件开发平民化<br/>(医生/木匠赢黑客松 / 个性化 App 自愈生成)"]
+    end
+
+    A --> SG1
+
+    subgraph SG2["🟠 阶段二：系统架构与苦涩的教训 (Architecture & Bitter Lesson)"]
+        direction TB
+        S2_Bitter["'苦涩的教训' (The Bitter Lesson)<br/>(算力与通用模型胜出 ➔ 不断删除 Prompt/脚手架)"]
+        S2_Topology["多智能体拓扑 (Agent Topologies)<br/>(独立 Context Window ➔ Token分工: 执行/评估/顾问)"]
+        S2_Harness["Harness (鞍座/脚手架) 极简化<br/>(文本文件+Grep记忆 / 智能验证/安全防御)"]
+        S2_Security["多层深度防御 (Defense-in-Depth)<br/>(模型对齐 ➔ 神经元探针 ➔ 沙箱限制 ➔ 熔断开关)"]
+    end
+
+    SG1 --> SG2
+
+    subgraph SG3["🟣 阶段三：未来展望与古腾堡效应 (Future Vision)"]
+        direction TB
+        S3_Role["人类角色再定义<br/>(不再看代码 ➔ 提炼问题/设计系统不变性 Invariants)"]
+        S3_Gutenberg["古腾堡印刷术类比<br/>(50年出版量翻倍 ➔ 引发文艺复兴与工业革命)"]
+        S3_Renaissance["新软件文艺复兴<br/>(经济效率趋近100% / 探索深空与多样性)"]
+    end
+
+    SG2 --> SG3
+
+    subgraph SG4["🚩 苛刻但客观审查 (Hostile-But-Very-Fair Review)"]
+        direction TB
+        HR_WeakLink["💥 致命弱点: '非程序员软件无痛维护' 假设破产"]
+        HR_WeakLink_Detail["自然语言模糊性 ➔ 产生无人类可读心理模型的 'AI技术债黑盒'"]
+        
+        HR_Audit["🔍 证据审查漏洞"]
+        HR_Audit_Detail["① 幸存者偏差: 依赖顶尖基础设施与高素质工程师<br/>② 忽略暴力 Token 调度的巨额算力经济成本"]
+        
+        HR_Premise["❓ 未明示前提质疑"]
+        HR_Premise_Detail["① 软件可验证性假设 (复杂业务逻辑难以形式化验证)<br/>② 同态注入攻击在图灵完备系统中的绝对死角"]
+
+        HR_Kill["⚡ 致命一击 (One Hit Kill)"]
+        HR_Kill_Detail["偶发性数据静默腐败发生时，无底层直觉的人类如何拯救无人类阅读过的系统？"]
+    end
+
+    A -.- HR_WeakLink
+    S1_Democratization -.- HR_WeakLink_Detail
+    S2_Topology -.- HR_Audit_Detail
+    S2_Security -.- HR_Premise_Detail
+    S3_Role -.- HR_Kill_Detail
+
+    HR_WeakLink --> HR_WeakLink_Detail
+    HR_Audit --> HR_Audit_Detail
+    HR_Premise --> HR_Premise_Detail
+    HR_Kill --> HR_Kill_Detail
+
+    %% --- Node Styles ---
+    classDef mainClaim fill:#FFFACD,stroke:#FFD700,stroke-width:3px,color:#333
+    classDef stageNode fill:#E0F7FA,stroke:#00ACC1,stroke-width:2px,color:#006064
+    classDef stageOutcome fill:#FFECB3,stroke:#FFB300,stroke-width:1.5px,color:#E65100
+    classDef stageValue fill:#C8E6C9,stroke:#81C784,stroke-width:1.5px,color:#2E7D32
+    classDef reviewNode fill:#FFCDD2,stroke:#D32F2F,stroke-width:2.5px,color:#B71C1C
+    classDef reviewDetailNode fill:#FFEBEE,stroke:#EF9A9A,stroke-width:1px,color:#C62828
+
+    class A mainClaim
+    class S1_Hist,S1_Workflow,S1_Leverage,S1_Democratization stageNode
+    class S2_Bitter,S2_Topology,S2_Harness,S2_Security stageNode
+    class S3_Role,S3_Gutenberg,S3_Renaissance stageValue
+
+    class HR_WeakLink,HR_Audit,HR_Premise,HR_Kill reviewNode
+    class HR_WeakLink_Detail,HR_Audit_Detail,HR_Premise_Detail,HR_Kill_Detail reviewDetailNode
+
+    %% --- Subgraph Background Styles ---
+    style SG1 fill:#F1F8E9,stroke:#689F38,stroke-width:2px,color:#33691E
+    style SG2 fill:#FFF8E1,stroke:#FFB300,stroke-width:2px,color:#E65100
+    style SG3 fill:#E3F2FD,stroke:#42A5F5,stroke-width:2px,color:#1976D2
+    style SG4 fill:#FFEBEE,stroke:#EF5350,stroke-width:2.5px,color:#C62828
+</Mermaid_Diagram>
+
+---
+
+### PART 4. Compact Diagram JSON
+
+<Diagram_JSON>
+{
+  "groups": [
+    {"id": "g1", "label": "范式转移与实践 (Paradigm & Practice)"},
+    {"id": "g2", "label": "系统法则与演进 (Rules & Evolution)"},
+    {"id": "g3", "label": "批判性审查 (Critical Review)"}
+  ],
+  "nodes": [
+    {"id": "n1", "label": "Agentic AI 彻底重塑软件工程", "group_id": "g1"},
+    {"id": "n2", "label": "编程抽象层升级与100% AI写码", "group_id": "g1"},
+    {"id": "n3", "label": "全民个性化软件爆发", "group_id": "g1"},
+    {"id": "n4", "label": "苦涩的教训: 算力与通用模型胜出", "group_id": "g2"},
+    {"id": "n5", "label": "多智能体拓扑与极简 Harness", "group_id": "g2"},
+    {"id": "n6", "label": "古腾堡效应与新文艺复兴", "group_id": "g2"},
+    {"id": "n7", "label": "AI技术债黑盒与维护破产", "group_id": "g3"},
+    {"id": "n8", "label": "人类调试直觉丧失与安全隐患", "group_id": "g3"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n2", "label": "驱动"},
+    {"from": "n2", "to": "n3", "label": "导致"},
+    {"from": "n2", "to": "n4", "label": "遵循"},
+    {"from": "n4", "to": "n5", "label": "推导"},
+    {"from": "n3", "to": "n6", "label": "引发"},
+    {"from": "n3", "to": "n7", "label": "隐患"},
+    {"from": "n5", "to": "n8", "label": "盲区"}
+  ]
+}
+</Diagram_JSON>
+
+Content:
+The following is a conversation with Boris Cherny and Katelyn Les, two of the leading engineers behind Cloud Code and Cloud Platform Engineering at Anthropic.
+Throughout its history, Anthropic has created several AI systems that fundamentally transformed the entire industry, including, especially with Cloud Open 4.5 in November 2025, that launched the Agentic AI era and changed programming forever.
+There are a lot of great AI models and AI companies from Anthropic's own Opus and Fable to Open AI's Astra to Google's Gemini Neon and many, many more.
+The competition is intense, and it's hard to know who wins, who's winning at any one time.
+And while it's fun to track the winners of the week as many on X and write it love to do, and I do have to admit I get tempted into doing as well on occasion, I'm most interested in simply celebrating the engineers who are building these systems, no matter the company.
+Boris and Katelyn and many of their colleagues are all world-class engineers who deserve to be celebrated.
+Allow me to perhaps zoom out a bit and make a quick comment about this very podcast that I host on occasion.
+Matters often these days, sadly, I've been doing some soul-searching, traveling about the country, and motorcycle, chatting with people from all walks of life, especially in rural parts of America.
+Hopefully, I eventually will publish some videos celebrating the humanity, the kindness, the wisdom of those folks that I've met along the way.
+Anyway, about the podcast, you may have noticed that I talk to a wide range of humans.
+And if I've learned anything, it's that we are all much more alike than we're different. And at least in my opinion, I think we're all fucking fascinating.
+Sometimes I do talk to CEOs and world leaders. I do think it's important to understand their worldview, and to, of course, interrogate it and analyze it with rigor and backbone, with extensive research beforehand.
+But, without the dogmatic bias certainty that too often dominates public discourse these days, if history teaches us anything, it's that dogmatic certainty often leads us astray.
+But many of my favorite conversations are with engineers, like Boris and Caitlin, with people who actually build stuff, who build cool shit, who build solutions in a world full of problems.
+So this conversation is an ode to engineering, to programming, to building.
+Great models will come and go, but behind each one is a story of great engineers.
+That human story is the thing I'm after. The thing that is important to me, the thing that is timeless. Sorry for ramping.
+I love you all. This is the Lex Reapment podcast. The supported, please check out our sponsors in the description, where you can also find links to contact me, ask questions, get feedback, and so on.
+And now, dear friends, here's Boris' journey, and Caitlin less.
+Boris, you lead Cloud Code, Caitlin, you lead Cloud Platform Engineering. I got to ask, which team is more AGI-pilled? Boris, what would you say? What's the, which team is more AGI-pilled?
+I think we're both pretty AGI-pilled. I think Anthropics elects for that. But I think we do work on pretty different kinds of code.
+So there's probably different kinds of things that we're able to do. So for the models of today, with the Cloud Code product of today, we're able to automate most of product development, most of product maintenance.
+I think for Platform, it's probably getting there, but the systems are much more complex. You know, like distributed systems are just much harder.
+So the distributed systems you're referring to is Cloud Platform, which is the layer that makes all the magic happen of the huge number of different requests from all different kinds of directions that come through that actually talks to the Cloud model.
+Yeah, so all Clouds tokens run through the platform, and kind of the core choke point in there is the messages API, and running the API requires to, to what Boris was kind of saying, relatively complex distributed system.
+We're doing auth, we're doing MCP, we're doing a whole bunch of other things that are running at any given moment in order to serve those requests across all the clouds in many regions, things like this.
+So it's a pretty complex system that is serving Cloud. Okay, Boris, in October, it's hard to keep with days because so much has happened here, but in October, I saw statement that Cloud writes about 90% of Cloud codes code.
+Where's the stand today and which parts defined our amenable automation and which part need the human love? It's actually been 100% for about a year.
+We were just trying to attribute that last 10%, so we could say it accurately.
+So fundamentally, all of the actual code writing on Cloud code is done by AI.
+There's this thing that happened in late 2025. This was Opus 4.5.
+And at the time, I was still using an IDE for most of my coding, and an IDE is just a fancy text editor.
+And the state of the art at the time was, the thing that most people were using is you press tab and the model completes the next line.
+I remember those days, and it was amazing. It was so cool at the time. I remember using it for the first time, and it was like magic.
+I didn't know. I pressed tab, and it just reared my mind.
+Yes, yes. And it got smarter and smarter. It started with one line, and he was able to do multiple lines.
+And at the end of last year, there was this moment where I realized I hadn't opened my IDE in about a month, because I was just using Quad for all the code.
+And I was actually kind of a late adopter. So even on the Quad code team, I was using an IDE longer than I think most people.
+Maybe than anyone else, like a lot of people had switched over to Quad, but I really care about the code.
+And so I just didn't trust Quad to fully write all of it. And my workflow back then was Cloud would write maybe 90% and then the last 10%
+I would go into an IDE and I would hand to the code, because I wanted to be well crafted. I had an IDE in my head, and I wanted that idea to be in the code.
+And I realized that Quad was just writing on the code, and it was about as good as what I would have written, so I just went to write the code.
+And then I looked around and different people on the team already had similar workflows to that.
+And over the last year, what's happened is the code that Quad produces has gotten better and better and better to the point where for pretty much anything it writes, it's better than what I would have written.
+That happened maybe February of this year or something.
+To take a little bit of attention on a human side of things, how does that make you feel?
+So, you know, you're reading about TypeScript, you see the beauty in code, you appreciate your programmer, somebody who appreciates clean code, beautiful code.
+How does it feel to let go of that?
+That art form of writing code, not to romanticize things too much, but you know.
+When you talk to programmers, I think you're going to hear from a lot of programmers about this beauty part of it.
+I think that's a lot of, that's something that actually people outside of the field don't appreciate often.
+There is a beauty to it that's totally right.
+Like, before Quad, I remember spending so many nights dreaming about, here's a problem I'm solving, here's, you know, this dream about debugging this program, or, you know, a more beautiful way to write it.
+I remember rewriting a program over and over and over and over again.
+So, it's beautiful. Like, you know, my poetry and my watercolor, it's not very good.
+But to me, code is a way to express myself.
+That's the way that it's always been.
+And so, I really do think that there's this beauty to code.
+Kind of like the risk to pros, or, you know, to other kinds of art.
+But it was interesting how, as we moved away from writing code by hand,
+I didn't miss writing code by hand. I thought I would, but I didn't.
+And I think it might be because I'm just having so much fun.
+Now, I have an idea and I build it.
+And the thing that I'm bottlenecked on is how many ideas I can come up with.
+But before the thing that I was bottlenecked on was how fast I could type.
+And I still type with two fingers, so it's not very fast.
+So now I can just do more.
+You know, there's this other thing that maybe that helps a bit.
+At least for me, like, if you zoom out and think about programming at this kind of 10,000 foot view.
+What is programming?
+Programming is the idea that.
+You can type these incantations and encode them into software you load into a computer's memory
+and then the computer can process it and they can do things for you and this itself is a pretty
+new idea because before there was software there was other stuff you know we had a computer
+as before software we had these mechanical switches that people programmed and you know that's
+like what Turing used to crack the Enigma machine there was many many forms of this and back then
+the way that it worked is you took programs and you encode them in the circuits so if you wanted
+a new kind of program you had to build a new machine physically these machines were very big
+they cost millions of dollars they sometimes took up entire rooms it took entire teams of people
+many years to build the stuff and at some point someone had the idea that hey
+this one piece of the this this wiring that we're doing the circuitry that we're doing
+we're tending to repeat it over and over and then this other part tends to be new it tends
+to be novel for every program so what if what we do is we take the part that changes and we figure
+out a way to encode it such that we don't have to rebuild the circuits every time and this was punch
+cards and this is you know in this this was one my grandpa programmed in the Soviet and the key
+key program punch cards and it was literally this paper card and you would punch holes corresponding to
+ones and zeros the the machine code and my mom would tell me stories about when she was a little girl
+he would come home and there's these big stacks of punch cards and she would have her crayons and
+she would draw all over the punch cards and it was this very physical thing it's very different
+than software of today but it was a big it was a big leap and actually I went to the computer
+history museum recently and I learned that these punch cards it actually came from textile manufacturing
+this was like in the late 1800s people used punch cards to program looms so you would program kind
+of the pattern of the thing that you want to weave into these punch cards and at some point computer
+scientists repurposed it because they realize actually this technology can be generalized to software
+it has nothing to do with textiles and so we went from this hardware then we went to punch cards
+and then at some point we came up with software and this is even in the you know like the early days of
+you know the apple one apple to the stuff that laws was working on in his autobiography he was writing
+about it was amazing book I highly recommend it it was called I was and he was writing about how
+he wanted a more elegant chipset and in fact if you look at the apple one it was this thing was
+carved into wood and they had these chips and they're just beautifully laid out and you could tell
+someone puts so much craft and attention into this and he just wanted more beautiful wiring and the
+thing that he did is he just encoded more things into software so he could fit more things on the
+board with less chips and so the wires are a little bit more beautiful and at the time moving
+the program into software was controversial because it wasn't efficient right you put it in the hardware
+it's way more efficient you put in the software now the CPU has to process it and it's like really
+inefficient and the and again it was the same story once we started once we invented languages
+because as soon as stuff moved into software now we gained the ability to abstract it it wasn't
+ones and zeros anymore we came up with machine code and then we came up with assembly as ways to
+kind of map this so instead of saying you know one zero zero one zero zero whatever you have the
+assembly instruction let's say move so you can move a bit of information between CPU registers and so
+as programmers we've always been abstract and we've always been automating that's always a thing that
+that's the essential thing that we do in our field and you just kept getting more abstracted and I think
+every time there was the same worry that we're moving away from the machine and it was this discomfort
+every every time and it was the same and actually it was true we were moving away from the machine
+and it was also true that the program was becoming less efficient because the thing after assembly
+was the high level language it was it was for trans it was cold ball it was these languages that
+you know to us nowadays they're kind of old languages but back then these were high level languages and
+you needed a compiler and so you wrote the code and something that mapped more closely to human
+language than to machine language and then you had a special program called the compiler which would
+translate it from that human-ish language to to these ones and zeros and the criticism was hey
+this compiler is inefficient if I just write the code by hand it's going to be way more efficient it's
+going to use the hardware more efficiently and yes this was true but at the same time the thing
+that compiler enabled was moving up a layer so we could produce way more software do way more useful
+work and open up the field to way more people and this is the process that's been continuing for like 70
+years and I actually had Claude write the same computer program it did it I think it wrote a calculator
+program and then wrote a few games using like 30 different languages from over the years
+because I was curious have these languages as they've gotten more sophisticated you know from
+Cobal and Fortran to Java and JavaScript Python and Haskell kind of all these languages do we end
+up with shorter programs so has the abstraction actually been increasing what was interesting is actually
+not really every language it catches new kinds of issues and it catches mistakes the programmers
+tend to make but actually the length of programs is about the same so there was I think a century three
+leaps over the years there was assembly and machine language then we got to source code in these
+high level languages and that's the stuff that every program in the world wrote you know for a long
+for a long time and programs and in those languages were about half as long as machine code
+and then we made the leap to agents and a prompt is much much shorter in five ten ten shorter
+and I think this is the biggest leap that we've made in programming in a while and the thing that
+excites me is programming has always been changing it's always been this kind of journey and programmers
+have always been doing the same thing we've always been automating we've always been looking for
+how to go up a level and so we're we're just on that journey and we get to see this and with every leap
+you change but also open up the number of people that are able to do the quote-unquote programming
+of that era but in the individual experience of a human like your grandfather with the with the punch
+cards it feels like you're losing some of the the beauty of the process the artistry the skill of
+the process of that era of what programming stood for and there's a sadness to it that you're losing
+some of the magic it's a real feeling and I think there's there's room to grieve and also
+room to be excited and both things are true at the same time and you know we see this on the quad
+code team also we have engineers on both sides of it we have engineers that are lamenting the old
+way of doing things you know we had an engineer on the team Lena and she was a before before
+this she was writing a lot of C++ code and for a long time she was still writing C++ on the weekends
+by hand just to write code because she felt so connected to it and at the same time we had another
+engineer on the team Daisy and she worked on C++ itself so she was part of the kind of the group that
+designed the language and she just leaned all the way in and she built agents warms and she was
+she's just on the frontier of our the experiments that our team does so I think there's room for
+all the stuff but the thing that gives me some consolation is that we're all in it together
+as a programming community and the thing that gives me excitement is that we are the ones that
+are opening this up to the world everyone is getting to do this and this is the thing that really
+excites me but you're saying offline of both the you how like you have some books in your bookshelf
+that have some you know the canonical thing that a real program should have is some programming books
+on their bookshelf so do you ever like on a late Friday night just look at that bookshelf and like
+as a tier slowly it was done because you know you're never going to open one of those books again
+it's funny because I don't feel this feeling as much because it's so exciting and because this is
+just it feels like I have a jetpack suddenly I can I can just do anything the feeling is incredible
+so I actually don't really lament it although people do and I think that's a fine thing to feel
+but for me personally the feeling is excitement more than anything
+I now we're turning to something you've said as part of laying out beautifully the history
+of computing and programming you said that you still type with two fingers
+so we're talking one finger on each hand this kind of thing well now I use voice
+but it's a voice to type yeah so the voice mode is your primary way of interacting with
+the quad yeah okay I actually speak to both you how you interact what's your favorite way of
+interacting with quad if you look at the distribution of hours you spend interacting with quad so for
+my coding probably 90% I do in projects so this is a quad code projects it's like you go to the
+desktop app code tab projects that's most of my code it's really good because it's quad that fans
+out work to other clouds so I don't have to manage my parallel sessions
+And it's quite good at it.
+My other 10% of code is tag.
+So I just write it in Slack.
+And it's funny until projects came out,
+tag was probably 100% of my code.
+So tag, so in case people don't know,
+it's just tagging, clawed, in Slack,
+just making requests.
+That's how that's it.
+It's funny, it's like the form factor
+makes you feel the model completely differently.
+Because when I talk to call this way in Slack,
+it feels like a coworker.
+It feels proactive, it has memory,
+it has all the right tools,
+it's able to just kind of do things
+the way a coworker would.
+This feels very different than you think
+what in the terminal.
+Probably the last thing that I do
+is I use DuWet just all the time.
+And whenever I'm working from home,
+I'm just kind of like walking around with my phone,
+like this like mumbling into my phone all the time.
+And DuWet's just kind of doing stuff for me.
+You should try AirPods.
+So mostly voice, mostly voice maybe
+because I'm not very good at typing.
+What is the etiquette in public about talking to AI?
+I was thinking about this the other day.
+I had to run an errand and I was in San Francisco
+and I was walking.
+And it's like whisper.
+Well, for the first time, I found myself realizing
+I had AirPods in and I was having conversation with Claude.
+And I realized if I were to walk past somebody,
+they would just think I was on the phone.
+So I just had my walk talk to Claude, who's totally fine.
+And I didn't feel that weird about etiquette
+or what people would think
+because they would definitely just assume I was on the phone.
+Yeah, but the nature of the conversation
+of somebody's listening in,
+it's a little bit more technical, a little bit more.
+Yeah.
+I think they're fundamentally different
+than the way I talk to humans.
+Also, Claude is able to figure out a lot of the context.
+You don't have to lay it out as much.
+That's been a big change over, you know,
+like the biggest problem in our industry
+is the exponential.
+Just the model keeps getting smarter and smarter
+and smarter.
+This is what makes it really hard to build product.
+But also, this has just completely changed the way
+that I prompt.
+Like my promise used to be fix this test.
+Yeah.
+And now my promise are things like keep the code based healthy
+and keep doing it forever.
+And Claude, I think I need to fix the test
+and I need to optimize CI and I need to do all this stuff.
+I think they're going back to the idea
+of interacting with Claude in primary ways of doing this.
+Something that's hit me lately is,
+I think maybe almost more of the time now
+than I'm interacting with Claude,
+it's me reacting to a proactive Claude
+that wants my attention on something.
+If that makes sense, and that feels like
+one of the biggest shifts over the past quality year,
+where we went from, you used to think about this
+as I'm a person, I'm using Claude,
+I'm talking to Claude in any given mechanism,
+I'm firing off agents to go do things.
+But now I think because we've built so many persistent agents
+that are doing a job or trying to get something done,
+and then they find a moment when they need human input,
+it's often not my own Claude that is asking me for something.
+It might be Boris' Claude is trying to get something done
+and is blocked on me needing to answer something
+or prove something or whatever it might be.
+And so I think a lot of my interactions these days
+are just reacting to the Claude's
+that are coming to me to get their work done.
+Yeah, because so much stuff is done autonomously
+that I have the same thing where it surfaces
+a set of questions that are important,
+and I'll get a text message if it's an urgent one.
+So I've been riding a motorcycle across country,
+so most of them offline.
+So if there's an urgent situation,
+I'll get either a telegram or text message.
+I've also been using this Claude device
+for what is completely offline.
+It's records audio, express a button,
+and I can also, so this is the motorcycle helmet.
+And I just have like a magnet in here.
+And I just keep it in here.
+That's awesome.
+And it just, speaking of mumbling, it's madness.
+Just in the, you're riding and all kinds of thoughts come up
+because there's no internet connectivity.
+I'm just riding offline prompts for Claude
+to be later when it gets internet
+that Claude device syncs automatically, it's just audio.
+And then that audio gets transcribed and submitted
+to be added to an existing session
+or to create a new session, depending
+and automatically figures it out.
+At first, I thought I'd have to explicitly specify
+which session this goes to, and then I realized
+Claude is able to figure out,
+pretty easily, is this a new project,
+or is this a continued thing?
+And so basically all I have to do at this point
+is just say stuff and it figures out the rest.
+And when it's broken, I get a text.
+It's funny, the way we used to do this
+was we give it a really specific instruction,
+and it gets it wrong, and then you have to try again
+and still misunderstand something.
+You have to try again, we spend all this time planning
+and making these really detailed specs up front.
+And now this is all gone.
+I don't do planning with Claude,
+I just tell it broad way to do stuff.
+The way that I got here today is I told Claude,
+I think like late last week, hey, we have this,
+this taping, can you figure it out?
+Can you get some tickets?
+Yeah.
+And it found our Slack DMs where we were talking about this.
+It found the calendar invite, and then it booked the flight
+for me, it booked the hotel for me.
+It figured out the hotel that Caitlin was staying at.
+It was like all this booked the same one,
+and they just added everything to the calendar
+and it was done, it was one prompt.
+Do you find that your skill of being human gets at your feed?
+Like you might over time forget how to book flights
+or how to schedule things
+or is all that just the mundane fluff of human existence
+where the actual valuable stuff is like this,
+like talking to each other.
+You know, I think about this a lot.
+Did you ever read Excel Rondo by Stross?
+I'm a really big sci-fi reader.
+This is Excel Rondo's one of my favorites.
+It's this kind of dystopian sci-fi
+and it talks about takeoff happening.
+It happens in kind of the first 50 years of takeoff.
+In the opening scene, as this guy,
+he's writing a hoverboard around
+and he has this fanny pack that that's
+where his like neural compute is happening
+and he has this neural link kind of thing
+where it's connected to his brain.
+And there's a plot point also where he loses this fanny pack
+and how disorienting that feels
+because that's essentially part of his brain.
+And as he's writing around on a summer board,
+he's offloading ideas.
+He's like, hey agent, I have this idea.
+Can you go like start a LLC for me and just do it?
+And then the agent goes off, it starts
+they'll see it comes back a few hours later.
+Maybe it's using like a striped BPI or something.
+Like this.
+And it just made me think like what would that feel like?
+You know, like there's gonna be some future
+that's like this and I hope it's a utopian version.
+And that sort of a technology job is to make it go better.
+That's the reason that we're here.
+Yeah, and then you just spend your time
+on the things you want to spend your time on.
+I was thinking about this recently
+because I was ordering holiday gifts
+for all of my friends and family's kids.
+And the list keeps growing, it's going out of hand.
+And so I was working with a cloud because cloud
+was just kind of keeping track of the list
+of everything that he needed to do.
+And in a couple of cases, there was, you know, okay,
+this parent gave me a specific thing to order for their kid
+then great, cloud just go do that.
+And I'm not gonna spend any time on that.
+But then I have some friends who have kids who love books
+and I decided to order them a little personalized book.
+And I spent the time on the making of the personalized book
+because that was fun and it was a cool thing
+to spend the time on, but the parts that were just, you know,
+pay and ship and order and those sorts of things.
+I don't have to think about.
+And then I had more time to spend on the personalized book
+than I would have had otherwise.
+Yeah, and this is something I think about, you know,
+like my dad was really good at multiplying, you know,
+like big numbers in his head.
+Because that's like a thing he had to do.
+Like in like, yeah, I kind of grew up doing that.
+I, when I was growing up, I had to like memorize poetry
+because that's like a, you know, that's like a thing
+you're supposed to do as an educated adult.
+And you know, now you just like search it off or, you know,
+like this idea of like multiplying numbers in your head,
+like you don't have to do this anymore.
+You're offered it to calculate.
+And this is I think that I think has altrufied.
+I still remember all my childhood friends' full numbers
+but I don't even remember my wife's full number
+because I just use my phone book and it just kind of does this.
+And is this good or bad?
+I think it's, I think there's like a little nostalgia,
+maybe for this stuff, but I think on that it's probably good
+because like it was not like, you're freed up
+to do the stuff you actually enjoy,
+which is probably not this stuff.
+And I do think it serves as a catalyst
+for strengthening human relationships.
+I feel like that there is something deeply inhuman
+to allow AI to get in the loop of the actual direct,
+like person-to-person communication.
+This is the thing I think about, right?
+Like we got to...
+Technologists today get to kind of figure out what this thing is and then there's people in the future that we'll get to figure out kind of what the what this thing is and
+There's there's like a good version and there's a bad version. I think there's a good version where we're collaborating with a model and we're doing stuff together and it lets us be more human and do the stuff that we enjoy. There's a bad version where I think there's some start-up right now
+That's essentially the human the humans are the tool call
+So the model gets to like use humans as a tool to do things
+The little humans can do and I think that's just like a deep we dystopian thing that I don't want.
+We talked around this a bit, but can you take me through a day in the life of
+both of you and just both
+Both of you are leaders
+Engineers yourself. So you work a lot of great engineers. Like what is the day in a life of an engineer an engineer and
+thropic or just friends of yours around look like in terms of interaction with Claude
+There's like how much of the hours in the day are spent talking to Claude
+Not actually that many I would say
+Again because you're running you as a person are firing off agents to go do things
+You're maybe reacting to persistent agents that need you for something
+But then I think the point is because you're not spending all of those hours on the in the weeds integration or implementation work
+You end up spending more of your time on
+coordinating collaborating with other teams humans. Yeah
+Just said in this day and age at this point, we have to clarify yeah
+Exactly and the interesting thing about the decisions that have to get made to get stuff built and shipped is
+Not every
+Problem has a right answer if that makes sense
+You're maybe saying you're gonna optimize in one moment for speed or in one moment
+You're gonna optimize for a more beautiful user experience or whatever it might be
+But those are all kind of judgment decisions that humans need to make and spend time
+Just like thinking and exploring options and all of those sorts of things. So
+Yes, there's obviously a ton of time spent interacting with Claude on any given day at any given moment
+But I would say more of the balance has shifted towards replacing the time putting hands on keyboard
+Implementing and writing lines of code to
+interacting with other humans thinking designing these types of problems instead
+But I'm sure
+There's quite a few
+Engineer Emily U-Boars also and dropping who spend
+Because you're making it okay. There's a nice
+Work-life balance. No, not work-life balance
+But human AI balance
+Katelyn's being very like it's very nice and then meanwhile I'm pretty sure there's engineers that in thropic. They're like
+Very high percentage of the day spent talking to Claude. Oh totally
+That's like me for yeah
+I think it's of course people are sending a lot of time talking to Claude
+But again, I think because Claude the models have gotten better at working for longer contacts
+They've therefore been able to take on longer running tasks which means to the point earlier you can give them kind of a more vague
+Go do this thing and they'll go off and run and so I think it used to be a little bit more
+Human in the loop like talking back and forth to Claude in order to get something done and I think more and more things have shifted towards these more autonomous long running tasks
+so again, you still have to get in there and
+Steer or respond or unblock or whatever it might be
+But it's less, you know, there was kind of the meme of what we used to have like you know someone like
+Multiplexing terminals of like a million Claude sessions that were like human in the loop active Claude sessions
+And now I think the interaction pattern is much different because you're working in Slack or you're working wherever you are with your agents
+That are off getting worked on and they're not like constantly bugging you for every single tiny step that
+They want to be able to take and we've been able to do that because of
+Tools like auto mode that which is for us if Claude wants to take an action or call a tool
+We'll let the model decide if that is a good thing
+It should allow or if it should ask a human for help
+And I think that these are the sorts of tools that we're building so that people can let their agents run
+For longer so definitely not trying to just paint this rosy picture that we're all just hanging out with each other and solving interesting problems together
+Which we are doing a lot of I really do think a lot of that is unblocked by the fact that agents can be more persistent and get worked on
+Meeting human helpful all the time. Yeah, totally. It's changed a lot over the years
+before
+Claude I was you know, I'm my computer coding deeply thinking about some problem probably like 90% of the day
+When when Claude started to get really good at coding then
+I think you probably stayed that way because I was definitely one of these people
+Multiplexing about the terminals
+You just have to like jump around that you know unlock this quad and help this quad and help this quad answer this question
+Then go back to the first quad. Yeah, you're kind of always just kind of going around
+And that's I think that's exactly what we've done is like we've we've helped Claude run for longer
+And that's been part model training part kind of better environments so that it has a place where it can run while the computer is closed
+Yeah
+And the other part has been auto mode. Yeah, like that that's been huge
+I think I think these days I probably spend
+50% of my day talking to Claude maybe 50% talking to people
+Something like that. Well that that might have to do also with your
+position in in terms of your leadership role also
+Is I as you say 90% I find myself being outside of
+doing podcast type things
+I'm pretty solidly at that 90% yeah, just nothing has changed is just different
+Because what happens in terms of multiplexing terminals
+The less human known loop is needed the more tasks you can take on
+And those tasks can be really big
+In fact, sometimes the bigger the tasks the less interactions needed
+But then you could I mean maybe it just speaks to how much of a mess my life is
+That there's a lot of small problems to solve and I feel like for the first time ever I'm actually getting to solve them
+The thing that's helped me a bit is kind of going up a level when
+I tend to do the same kinds of tasks over and over or wake up into small tasks or but it's all tracked in email or something like that
+I'll try to go up a level and just have Claude on that higher level thing
+And that that helps that helps a little bit
+But I mean look I'm an engineer. I'm coding all day
+So that's what I'm doing but the thing is like for engineers it's never just been writing code
+Right, there's all this other stuff we do we do like we do debugging we do performance profiling we read through bug reports
+I'm talking to users all the time and this is something we we expect every single engineer on the team to do
+So from the moment you wake up to your first interaction clause is this like 30 seconds?
+Is it five minutes or we 30 seconds?
+All right, and then the moment you fall asleep
+The
+The delta the time between your last interaction clause and the moment you fall asleep was what also 30 seconds about
+Like five minutes five minutes. So what do you try to do before bed?
+Do you try to launch as many things as possible? Is there kind of this feeling we can sleep easy knowing
+You've launched a lot of major efforts
+That's what it used tonight. That's what it used to be. I
+Again, the weird the weird thing is the model gets better so quickly the way that I use the model keeps changing as a result
+So maybe six months ago my answer would have been I try to launch as many clauses I can so they run overnight
+And I try to like schedule the biggest work
+But now what's happening is that cloud is just continuously doing this work
+So I don't really need to launch stuff like this very often
+Um, so sometimes I'll launch something overnight
+But at any moment of the day I have hundreds thousands of agents that are out and doing stuff and
+I don't really need to save this for overnight. Can you speak to your and the engineers and your teams ability to multitask so like how many
+And I'm sure there's a lot of differences between people but how many like projects and sessions
+Can the human mind manage any one time?
+What do you find to be the case? I think for terminal tabs for me it was six six. I think this was a product design problem
+To be to be honest for for while what happened was
+So so we launch cloud code it runs in the terminal
+It's a quad that you talked to and back then the model wasn't very good
+So you had to really be there you had to really talk to it and be in that conversation
+And as the model got better what people naturally started to do is okay, you're waiting for the model to work
+So you start a second thought and then you're waiting for that one to work
+You start a third quad and you just like keep starting these clouds and then at some point you kind of like
+Launch the maximum number of quads because
+By the time you start the sixth one the first one needs your attention and so you go back and I think we accident
+We designed this product experience where
+It feels like tiktok or something your attention is fragmented. It's like scrolling through feed. It's like context
+Okay, new context. Uh, well, was that about again? Oh, right. It's this here. Here's the thing that quad needs
+Well, what's the other one? Okay, and then you kind of keep going back through all this context and it's just very fragmented and honestly it feels bad
+So this is a place where I think projects are
+one of the answers. Tag is another one of the answers. There's a lot of ideas we're thinking about in the space about how to reduce this attention, fragmentation, problem, such that
+it doesn't feel like you're jumping around a bunch of stuff and it feels like quad is a good communicator or a good collaborator.
+It gives you the context it needs when it needs something.
+Can you explain projects and can you actually just brainstorm about this space because I do find that to be my own experience that there is a kind of
+manics switching between tasks and it's very hard to use the limited brain to get us continued sense of the status of things where I'm needed.
+It does feel I think I think you put your finger on it is like it does feel like an interface challenge.
+Like that's maybe solvable and by that we don't mean there's definitely limitations in this interface in the human brain.
+But like given those limitations it's also a UX almost challenge for cloud code to solve.
+There's a good feeling and a bad feeling. I think the good feeling is focus and flow getting into some kind of flow state.
+I think the bad feeling is this totally fragmented attention where you just keep jumping around and tending to the quads and trying to figure out what's going on.
+So the idea with projects is essentially it's one abstraction layer up.
+You start a project and the idea is it's kind of like one area of work so a project might be for.
+It's not for a feature it's for an app so you kind of you always want to go like one way out.
+You give quad stuff to do and you talk to quad in the project and quad will start other quads that will do this work.
+The other quad will talk to each other they'll talk to the project and only when it needs your attention will it surface stuff and it'll tell you here's what I did.
+Here's the help that I need and the thing that I interact with now is the project.
+I'm no longer interacting with the quads under the project and it's funny.
+This is the same thing that programmers have always done.
+It's the same abstraction thing, but now we're applying it to the UI and so the product experience itself.
+Yeah, I think it's one of the things that I'd maybe say is when you think about what it takes to get something done like you're building a new feature you're building an app you're iterating on some part of the system.
+There's everything from what are we even going to build to what is the design of how we're going to build it to now we're going to implement to I'm going to talk to all the stakeholders who have to get aligned and like all of those different pieces.
+And I think the thing that we've enabled people to do now is because you're so accelerated in especially the writing code implementation part but also some of those other parts you're able to parallelize more of those things at once and then think about a typical engineer who's also maintaining a system.
+And so bugs are coming in or whatever it might be that you have to go and break your flow and deal with and we've also been able to get persistent agents running that deal with more of those parts of things.
+So all these things that used to take up an engineer's time used to say okay an engineering team should be whatever call it eight engineers and engineers always used to hate if you took on more than one projects at a time.
+I always used to say I'm context switching and it's a frustrating feeling and let's just all like work together and get that one project done quicker and then go do something else and fight that temptation to say like well for if you could do this or if you could do that.
+And now I would say per engineer the number of projects and I don't necessarily mean it could map one to one to a project and cloud code but I just mean like a project that an engineering team would put on a roadmap to evolve a system in some way.
+Each individual engineer is probably involved in a few at once.
+And so the whole team is ultimately getting you know what call it a five person engineering team you might be talking about something like 10 20 like projects that are happening at any given time.
+So I think it's just a working model change. I think people are just spending their time in pretty different ways and some of the things that still take a lot of wall clock time.
+Like safely rolling out a change to a system or something like that where you say you know we'll turn it on for one percent for a day and make sure nothing's going wrong and then we'll slowly ramp it up.
+These things still happen in that same kind of slow wall clock time sort of way.
+And there's just more that somebody can be doing in that given time even while avoiding the kind of like you know context switching uncomfortable feeling that people don't like.
+I totally agree with like some parts of the you know like the thing of being an engineer like the whole process we've fully automated.
+This is a like code review so one engine when one engineer writes code traditionally you have a second engineer that reviews the code before before it goes in.
+This is now fully automated.
+Then there's there's another piece around figuring out should that change go in after it's been reviewed. This is now fully automated maintaining the code.
+So after the code is written making sure that bugs are fixed making sure that it runs quickly making sure it's reliable this is not yet fully automated but we're definitely on the way there.
+Same thing for optimizing code kind of improving the performance of it.
+The thing that we haven't really automated yet is building new features coming up with new ideas and that also happens to be the thing that's the most fun for me.
+And the thing that the model is the worst at so now that's the way that engineers spend time and when when we think about like I think this like how how many things the team can do is a really cool way to think about it.
+And I think about it at the individual level like what is the output of one engineer.
+Nowadays that anthropic one engineer does the work of maybe ten or a hundred engineers a couple years ago and for some kind of workloads it's maybe even more than that.
+But that's typically the distribution that we're seeing right now and it's just continuing to increase.
+So the output of one person just keeps getting higher and higher and higher which means one person can own bigger and bigger problems which is also more fun and more challenging for them.
+Can you take me through the full journey for my idea to pull requests being merged.
+Like what is a what is the process maybe in your in your life think like sitting there sipping on coffee or I wonder if we can add this feature from that moment.
+Like the light bulb going off to it becoming actual code that lives in its shipped or see mumbles into his phone.
+Yeah.
+This funny thing happened the other day I posted in one of our feedback channels.
+And I was like hey there's this feature and it's amazing whoever wrote it.
+This is just like awesome. Thank you for thank you for building it.
+And it was just like some new feature that we're testing in the desktop app internally.
+And a different engineer on the team commented back and they were like hey Boris I think it was you.
+And I was like wait what?
+And so we looked at it and what happened is the day before like the night before I mumbled something to Mike Bob.
+And it wrote the feature it was exactly the thing that I wanted.
+It put up the code another quad review the code another quad scan for security another quad scan for privacy stuff.
+It passed all these checks and another quad approved it and then it landed and then they went into the employee build.
+And I saw the next day.
+And so this is I think actually fairly typical now.
+Usually I remember that I did it.
+In this case, but this was just like a mumbling between the mumblings.
+One is the last time you didn't talk to Claude for a long period of time.
+Oh 90s at some point.
+It's funny.
+This is a this is a weird job because as a programmer I've always dreamed about my work.
+Like even when I'm not working, you know, I'm at home.
+I dream about problems that I always think about problems.
+And this is a unique thing because I literally cannot stop thinking about the problems that are work on.
+And it's just so fun.
+It's just so interesting.
+So actually I did on bug a couple couple weeks ago.
+I took a few days off where they feel like it's kind of weird.
+I had all these ideas and I just wanted to have Claude do it.
+So I wrote them down instead and then I had to do it a couple days later.
+That's what I'm telling you the offline recording.
+When you know that Claude is not going to do it immediately,
+you actually give yourself space to really think and say record really long messages.
+Like I've recorded I guess like multi hour long problems.
+You're just a rambling.
+It's a cool experience.
+Yeah.
+Sometimes I use the two wave voice mode for that.
+So in a really I was driving to you somebody the other day.
+It's like a three hour car ride.
+Yeah.
+I love you somebody.
+I go there all the time.
+And I was just talking to Claude the whole time and I was like hey,
+like and we were just kind of jamming on ideas.
+And then the quad would go off.
+You would do a data query and then I would go off and I would get up and read the code for stuff.
+And then it would try some prototypes like as we were driving.
+It was building the stuff and testing the stuff.
+And by the time we got there.
+I think we ended up at a pretty good place, but it's interesting, it's like it's this collaborator
+and it can just do more and more of the stuff that is actually kind of annoying. So I can focus on
+these ideas, that's the amazing part. So you mentioned that many of the engineers that are
+on a topic are now 10x and 100x, their productivity. So then the natural question is if they're that much
+more productive, they're solving more and more problems, stepping out and looking into big picture
+of the world. What do you think about the space of problems that are amenable to solution?
+Do you think we'll solve all the problems in the next couple of years or is it just going to continue?
+There's just a huge number of applications that could be written that enhance human experience.
+So let's think about the problems that exist and what percent of them are solved?
+We're solved for today. It's probably there's a lot of problems, not a lot of them are solved.
+And I think the reason is actually economic, because the people that solve software problems today are
+programmers, they're often employed by companies. And for a company, there's a particular cost
+of solving a problem. If it doesn't make business sense to solve it, they're just not going to pursue it.
+If it's not worth a programmer's time, you're not going to pursue it. But this is changing because
+now we're entering a world where anyone is able to build software. And this is just the most
+exciting thing to me about what we're doing and what I get to work on is this knowledge of
+building software used to just be us programmers that knew how to do it. There's like 50 million of us
+in the world. There's not that many compared to the number of people. But now we're entering a world
+where anyone that can prompt cloud is able to build whatever software they want in the moment.
+And it can solve the problem that they have that no company would ever spend time on this.
+For example, I had this smart light bulb that I got the other day.
+And I set it up at home and we have a few of these smart light bulbs now. And it comes with this app
+that's absolutely terrible. I couldn't figure out how to use it. And so I just had cloud
+figure out how these light bulbs work. And it looked at my wife and I figured out this protocol
+that the light bulbs were using and it built this beautiful app for me. And it was just very useful.
+I was like walking around I was using it and my wife saw that I was using it and she was like,
+hey, can I get it too? And I was like, hey, what can you give her that? And so it found her email address
+from our email and it set up a test flight account, which I don't think I've actually ever done by hand.
+But it used computer use to set this up. And then it invited her and sent her this app and she
+has that. And she was asking me for features that she wanted to build. You know, there's this app,
+but you know, there's always more stuff that you can do. Software never ends.
+And I told quad, hey, can you build some way so she can just do feature requests? And so quad built this
+form and she puts stuff into the form that goes to quad. Quad builds the feature. Ships a new build
+on test flight and 30 minutes later it's updated on her phone. And so now she has this thing where she
+can mumble into her phone without knowing how to code and the app just automatically updates and it's
+like magic. And I think this is the future of software. I think the people that will write the most
+software very soon are not going to be engineers. I think software written by non-engineers will vastly
+outnumber the amount of software written by engineers. And this is going to happen really quick.
+And we're going to look back and we're going to be like, well, wasn't that funny that you had to
+like know how to do this stuff. And you couldn't just do it. And I think there's still can be a role for
+people that are designing the systems and these kind of like higher level things and the way that these
+programs run the higher level architecture and the way the stuff operates. But I think if you look
+at the amount of software, it's going to be mostly non-engineers. Pretty soon. There's a self updating,
+self-improving kind of loop that is part of that process. So like the app you're mentioning,
+maybe there's just some experiences, a source of frustration and the data is collected on that
+and automatically heals. And that app is written, that piece of software is written just for your own
+experience. And I think about all the people in the world that have problems. We do these hackathons
+once in a while. And like every time we release a model, we have a hackathon. And something that
+happened about six months ago was the winners started to not be engineers anymore. But I think the
+winner of the last hackathon was like there was like a doctor, an electrician, a carpenter. These
+people are not people that rates doctor professionally. And I think about all the problems in the world
+that people have day-to-day. I have a good friend that is, he works at a non-profit. And he has an
+engineering team. And they can only get to so many things. And he just got tired of asking them
+stuff. And he started sending, he started just making the changes himself. And at first they were,
+his engineering team was like, hey, can you not do that? Because you're going to break everything.
+But then now I think the code review is automated. And the code is not breaking everything. It's actually
+just kind of working. And as the model's got better, the code just got better and better. And so now he's
+completely not, you know, not technical. He doesn't have engineering background. But he's writing
+a bunch of code now. And I think this is just obviously the future. Yeah. I think there's, we sometimes
+draw the exponential curve of model capabilities. And then we draw this kind of line somewhere below
+the exponential. And we say most people and businesses and things like this are floating somewhere
+on this lower line below the exponential curve of model capabilities, which is to say the problem
+you have, the models could solve. But, you know, we're not taking full advantage of these model capabilities
+in order to solve them. And I think there's a million reasons why this off-front tier set of problems
+that could be solved aren't solved. I think the world is messy. You know, humans are messy,
+organizations are messy, all of these sorts of things. And I think over time, we'll figure out, you
+know, as a society, literally, how do we solve more of those problems and take advantage of the
+capabilities that we do have where my team is spending most of our energy is unblocking, getting
+people all the way up to like the true, true front tier for the hardest problems. And that's where I
+think there's still model capabilities to evolve. But I also think that there's a whole set of
+infrastructure problems and things like this to unblock agents to really go and solve those hard
+problems. But you did talk about the future of software engineering being, I think both of you
+mentioned the multi-agent systems, so more and more and more agents working together. Making your
+job, Caitlin, more and more interesting, because as the number of agents multiplies and then they
+have to communicate together in the collaborate and they have different roles and all this kind of
+stuff. In order to solve some of these difficult problems, the engineering and the infrastructure
+that makes that happen and it becomes much more challenging. So can you speak to your vision for
+the future of software engineering in multi-agent systems? Yeah, so we kind of started with, you know,
+chat, human in the loop. You go back and forth with one agent. And multi-agent, where it kind of
+started, I think, was interesting because the obvious thing was you start with maybe like an orchestrator
+agent that can delegate work to subagents. And then I think people kind of started to experiment with
+this idea that rather than just spending all your tokens and all of your multiple agents time and
+energy on executing, you can give these agents different jobs than just executing. And I give a
+last summer or over the summer with my product counterpart on this idea that tokens should have jobs
+because you could say maybe you have an agent that job is to grade the work of the executor agent
+and tell it to iterate until it got the work done. Or maybe you have an agent that is powered by a
+bigger model that's an advisor to the executor agent and it can reach out to the advisor and get
+help when it needs to. Or maybe you have this concept of dreaming where you look back over past sessions
+and consolidate better memories for the agents to go do work. And we were able to run some experiments
+and find like pretty simply that if you give some of these agents jobs that aren't just brute force
+executing, you could get much better outcomes within, you know, the same budget or the same number of
+tokens. And I think now people are starting to say you shouldn't even have to think that hard about
+what what jobs you're giving your tokens, what jobs you're giving your agents. You should be able to
+just say I want this thing done and cloud should get really good at how it designs its workflows.
+And so we've built this concept of dynamic workflows into both cloud code as well as the API
+which is you know you kind of get started and cloud will design what is the system, what are the
+set of agents that I need in order to get something done. And we're talking like hundreds or thousands of
+agents that might be involved in the work of getting some really big meaty thing done. And to your
+point yes like there's a lot of problems to solve in order to continue to scale up those systems and
+actually he'll climb them so that they solve problems and they're effective because it's not today
+yet. More agents equals equals bigger problem automatically itself. You got to do a lot of
+hill climbing there but then there's also the trust factor and being comfortable that that
+large team of agents, it's staying on track and it's doing positive work towards
+the goal that you have and not getting off track and doing something that could end up being harmful.
+And so I think that to me is one of the most important problems that we're solving.
+It's like our research team is making agents better at working together and thinking really deeply
+about how they should communicate and these sorts of things. And then we're kind of putting
+the systems around those to make sure that the agents can identify themselves to each other
+or if they need to go do something over the network, you're putting the right guardrails in
+place and these sorts of things. So I think that this is going to get better and better.
+I think that when you talk about the really big problems that need to get solved in the world and
+we're like on a kind of crazy mission to solve. It's the improvement in these types of systems
+that is going to be the most existential to make that happen. There's also this misconception
+that if you have a problem, you should just throw more agents at it and it'll get better somehow.
+That's actually not true for probably most problems because unless the problem's hard enough,
+it just needs one agent. It doesn't need 10 agents. A good way to think about it is a problem like,
+hey, write me a line of code. That just needs one agent. That doesn't need 10 agents. That won't give
+you a better result. But a problem like, here's my code base. I want you to migrate it from my
+cobalt to Java. This is a problem that's really paralyzable. Actually, if you throw more agents at it,
+you can get the problem done much faster. The difference might not even be in the quality of the
+result. It might just be in the speed. Maybe this takes a day to do as opposed to six months
+if you didn't paralyze with a bunch of agents. One aspect of multi-agent systems is the
+parallelization. You get stuff done much faster. But it feels like there's a, this is almost
+philosophical, but it feels like there's almost emergent phenomena that happens when multi-agent
+systems work together. They seem to be, this probably applies to humans too, that the collective
+intelligence is somehow greater than the individual agents themselves. If you didn't care about time,
+you could still get done more by them somehow collaborating. Is there a truth to that,
+or is it just truly as much as just parallelization? I think we do a fair bit of anthropomorphizing
+these systems. Is that a flaw of our human thinking that we over anthropomorphizer? Is it okay?
+These things are smart, and there's not a lot of stuff in this world, but it's the smart,
+so I think it's a thing that we tend to do, but it's not human. I don't know, actually,
+if this has been studied for humans, because actually humans might, it might be the same thing,
+but I haven't seen the data, but for agents, the gain in intelligence from a multi-agent system,
+typically the thing it comes from is just throwing more tokens out of the problem, because if you figure
+out a way to use tokens productively, like Caitlin said, that's really the hard thing, and we call
+this area agent topologies. This is how do you lay out the agents such that tokens are used productively,
+and there's many different ways to lay them out. You can have agents that are collaborating as
+peers. You can have agents with sub-agents. Maybe those sub-agents have sub-agents. You can have
+these hierarchies. You can have a network of agents. There's all sorts of different ways, and it
+depends on the problem, and clouds should just be really good at figuring out the right way to lay out
+the agents. But if you want to get an intelligence gain from multi-agent systems, typically where that
+comes from is more tokens. The second place it comes from is agents having context windows that are
+separate, because they can think about the problem more independently without being influenced by
+other agents. But I think from what we've seen with multi-agent systems, usually it's about latency.
+There's some intelligence effects, but it's actually quite slight. Usually it's more, if you just
+have a single agent, and maybe when it's done, you just say, keep going, keep going, try harder.
+It'll be roughly the same result. For certain shapes like really broad problems, you get an
+intelligence gain because of the context window problem. Every agent's working with a finite context
+window. If you design a multi-agent system that says here's an agent with maybe like a system prompt
+and certain memory or whatever it is, that's more in-depth about some topic or some expertise that you
+want that agent to have. And then here's an agent over here with a totally different set of expertise
+that you put in its context window, whether it be through skills, system prompts, all these sorts of
+things. And then you put those things together to go solve a problem. It's like you end up with
+multiple context windows that can be filled with different things and different expertise that can come
+together and solve the problem. So when we designed one of our APIs that lets you define agents and run
+those agents, you can define an agent and give it its own prompt, skills, tools, MCP servers, it can
+access all these things. And then other agents the same. And then you define for each of those agents
+which other agents you can call. And so if you're trying to say, I'm going to solve some really big
+problem like carrying a disease. You might have an agent that has expertise on some part of the process.
+You might have an agent that has expertise on some genomics specific thing, whatever it might be.
+And then you tell those agents exactly how they can work together and how they can collaborate.
+And you could never fit all the context that you would need to end to end solve that problem
+in one context window upfront. And so in those sorts of situations, this is what I think we're really
+trying to hill climb on is actually unlocking what we're saying, which is more intelligence as a result of
+being able to do that because intuitively you should be able to do that. And I think there are
+certain problem spaces where we've seen it work really well and we're going to keep pushing really
+hard on that. And then to Boris's point, there's other problem spaces that you just you're adding
+complication that you don't really need. And at the end of the day, had you just start had a single agent
+try to solve the problem and not manage all the multiple context windows sort of problem, you would get
+to a better answer. And so I think these like big broad problems kind of could definitely benefit from
+more powerful multi agent because you can kind of have these separate context windows.
+It's really interesting. Like I wonder if I drug discoveries, just a domain where you need way more
+tokens is just a much harder problem. And it almost makes me think that we should be trying to do harder
+problems with coding. At some point, maybe six months ago, I just ran out of coding problems to give
+plot because every problem I was giving it was just kind of getting a right on the first shot, maybe
+the second shot. The thing that's improved is it takes less and less prompting to get it to solve
+a problem. But you're saying you're not taking big enough voice. But I don't know what this is going
+to be for software, right? Like you think about the most complex software, right? It's like an operating
+system or a web browser. These are things that Quad is able to write. If you just prompt it, it's
+able to write these things for you. I think a web browser is the ultimate boss. But then what happens
+after? It's almost like a 1960s or something. Transistors just speaking a thing and we're thinking
+about, all right, what's the hardest problem that we can program? And no one would be thinking about
+an operating system or a web browser. So what is that problem for us today? What is so? Maybe it's
+like a starship or something like that. I mean, that's beautiful. It's wide open for innovation.
+But it's just if you're getting a linger on the feel that you're talking about of agent topology.
+So is this some kind of continuation of intentions all you need where you said context window? It's
+almost like context window topology. You're figuring out a bunch of agents. They get their context window.
+They get the slice of the problem they get to work on. They get a graph of who they're allowed to
+talk to. And that's basically your allocating attention. I feel like that's a really powerful mechanism
+by which to take on really difficult problems. And I don't know if it's all about just how many tokens
+you throw at it. It feels like different topologies of agents and different topologies of context windows
+will lead to a different amount of useful tokens that you can spend. So it opens up a problem in
+different ways where you could allocate tokens and to actually solve it. You're making me think
+about all of this in a very interesting way, which is that it is the kind of continuation of attention.
+Is it not? Yeah, totally. And I think what's interesting about it is today we're still in a place
+where there's a lot of human involvement in figuring out how to do that in a way that will actually
+be effective. But the kind of like meta fun thing about this is Claude is getting better and better
+figuring out how you should design a system like that and allocate the attention and allocate the
+context windows. And so I think there's a ton of juice to squeeze on this sort of problem again for
+these massive on-solve problems in the world that people are spending time and energy on. But yeah,
+I think that's the way to think about it. We used to have these custom sub agents in Claude,
+you know, it's like the dot-quads, slash agents, and you can drop in markdown files with these custom
+agent definitions. And maybe a year ago, this was very popular. You know, people had these like
+front-end engineer agents and back-end engineer and designer. Yeah. Get expert. And what happened
+is this had just been better or lessened in this way.
+But now this is not this is not the best way to do stuff. You just want to have quads
+set up the agents it needs in the moment. Can you speak to the deep underlying wisdom
+and philosophy of the bitter lesson has reached out and articulated and how you see it manifests
+itself in the work you've been doing or the past few months. We have a framed print of the
+bitter lesson actually hanging by where the quadco team is. Of course you do. It has the
+like golden wooden frame. I think it's just maybe after the scaling papers or something this is
+just the most important thing that anyone that's building on AI today should be reading.
+It's very short so for people that haven't read it it's like five paragraphs or something.
+I don't know why it's true but it just it continues to be true. Anytime that we add a little bit of
+scaffolding around the model even quadco itself as the model improves we tend to delete the
+scaffolding because the model gets more intelligent and it doesn't need it and it's almost like the
+the bitter lesson the idea is more general models beat more specific models over time but
+there's a lot of core awareness to the bitter lesson so the more general model continues to get
+better it even subsumes the scaffolding around it not just the more specific models.
+There's a lot of examples of it like when we shipped Opus 5 we deleted like 80% of the system prompt
+when we shipped Opus 5.5 we deleted I think another 20 30 50% something like the quadco system prompt
+we're constantly deleting tools we're constantly changing stuff around a year ago I used
+plan mode for all my work so you go back and forth with quad you make a plan then quad executes on
+my plan I haven't used plan mode in a really really long time because quad can just plan
+and it doesn't need the extra scaffolding extra prompting to do it so there's just many versions of
+it and I don't know where it goes like maybe in a few years the place it goes is we just delete quad code
+because you can just talk to the model over the API you just need some very very very simple harness
+you don't need all this other stuff we put in there but today there's still added value but I could
+hold we see this also being bitter-wessened away so ultimately it's about simplification so here
+going to proplexity with Opus 5.5 of course that general methods that leverage computation are
+ultimately the most effective and by a large margin so simple methods the their universal that just
+remove all the different intermediate stuff and just leverage computation over time
+I'm going to win out and you're saying quad codes the thing that gets in the way between the human
+brain and the computation for now or eventually my prediction said to be off I actually thought that
+we would have unshipped quad code like six months ago I thought we would have deleted it because you
+can just talk to the model so your go as the creator and lead of quad code is to unship it I think
+that'll be a wonderful thing yeah how's it make you feel it's exciting there's always something next
+can you imagine what's after it presumably there's always going to be
+as some need for human in the loop correct like how do you see this moving forward
+I stopped reading the code maybe six months ago I think most programmers I know don't really read
+the code anymore there are still people that do and there are still parts of the system where you need to
+especially for the country code kit when super excited so it depends on the domain that you're in
+but I think we're starting to seek rumors of this and we're starting to see domains where you just
+don't need to read the code and I think just obviously that's the future and that's where things
+are going to go we should really emphasize that when you say you don't read the code it's not that
+yolo you don't care about things that security all that kind of stuff is just that there's systems
+that take care of the security exactly in the systems that are better at it than I am yeah I think
+that's the key thing anytime that you know we write a piece of code and it goes to production their
+systems that look for bugs they look against every past incident so every time that the code broke in
+the past every past bug these bug detection systems have run from it and they look for different
+stuff in the future and it's the same thing for the privacy enforcement systems for security
+enforcement systems for everything reliability system and so the bar for us is does this outperform
+what a human engineer would have done and at the point where it does we just switch to the system
+as the default and so you know like internally the volume of code has just it's growing exponentially
+I forget what the latest number is but it was about like 10x since the beginning of the year or
+something I forget the exact number but over that same time the incidents are way down and the
+you know an incident is when when the code breaks so the code is more reliable the API is more reliable
+the products are more reliable things are breaking less often at the same time the volume is going up
+and I would attribute that to letting the model do more in a way that is well controlled and well
+studied to make sure that it's doing the right thing okay then in your experience because you're
+there there's a lot of aspects of the kind of engineering that you have to do they're about latency
+reliability and all that kind of stuff so where the engineers and the team the where the places where
+they still have to look at the code they're not spending much time looking at the good even in a world
+where the system itself is maybe not the most straightforward to design like how all these pieces fit
+together and how we'll run them at scale and these sorts of things there are still very few problems where
+the implementation detail of the line by line code that's getting written is something that a human
+needs to deeply look at and I would say this maybe only happens in some of the places where we're
+solving relatively novel problems and I think for my team there's a huge set of problems that we're
+solving that are just problems of scale that people have dealt with before so deploying across multiple
+clouds and regions and the infrastructure and the networking and all these things that are happening
+in between them even a lot of the the way we're thinking about security on some of these things
+hasn't changed much from what has classically happened then there's a big part of my team that's
+thinking about the new problems that are getting created in order to unlock agents to do the type
+of work that they need to do a good example we recently worked on a new standard for agent identity and
+I think these are some of the things that again are kind of just novel and there isn't necessarily a
+perfect right answer out there in the world to that exact problem and this is where I think the team
+tends to go a little bit more deep into the details of what's happening but again I still think
+it's so rare to need to really deeply look at the lines of code that are getting written because as long
+the system is solving for the invariants you need it to and you're able to verify that it's working
+as intended then it's only in the rare cases where it's like it's supposed to work a certain way
+it's not working a certain way the model got stuck because there's maybe some like deep technical
+problems the model's not perfect at yet and then an engineer has to go and get in there but again just
+it's getting rare and rare on that front so the engineers are more specifying the different
+edge cases that you would be like you're using your human intuition to see like what are the edge cases
+that should be considered what are the invariants what are yeah like the properties right like we've
+gone up another level like we don't do like machine code then we went to like source code and then
+we went to agents and now we're thinking about what are the properties of the system the agent should
+build yeah can you speak to like I'm actually curious about whether there's strong people
+they can do that task without having ever really learned a program other people on engineering
+teams now that don't know how to write a hello world program or we're not there yet I don't think
+we're there yet okay I think some of the problems I'm thinking about are like you know we have a lot
+of scaling to do on our edge on our networking and we've hired some people who are just kind
+of the best people in the world at how to build systems like that and when something's going wrong
+or there's a problem that we're kind of hitting the edges of what the model can do today I think this
+will change over time in the future it'll get better and better but there's still plenty of things where
+we hit up on the edge of what it can do we would just be stuck if we didn't have people who deeply
+understood those types of systems and understood you know how to write code to fix and evolve those
+types of systems so I think for for these sorts of things it's like you need you need an engineer
+it used to be that like the these best engineers like the best people in the world the thing that
+they would do is actually go in and implement these systems maybe some of them were you know these
+kind of like architect kind of engineers where they would work without our engineers who then
+implemented the system but I think now the thing I'm seeing is the best engineers are the ones that
+ask the right questions and that's I think we're almost all the value of the best engineers that I know
+are both on the product side and on the infrastructure side
+You know, like I'm looking at like an engineer like Jared that works on fun and he's asking
+He has to do all this completely insane stuff for the runtime that we run on them
+I just don't know any of the stuff. So like I wouldn't be able to ask any of these questions, but he can
+So like constantly thinking outside the box just
+Be as weird as possible. Yeah, but doing that on top of a
+Baseline of expertise in the category that you're working there
+There's something that actually this does happen with people
+Or engineers that kind of take for granted in in general as humans we take for granted
+the foundational base on which
+We stand of like all the all the
+hours
+Thousands tens of thousands of hours you spent debugging or fixing stuff in your life
+That's loaded in there as base knowledge somehow that then transfers
+Maybe it's just struggle learning through struggle and failure maybe that transfer as well
+Yeah, and I think those networking experts that we've hired that are helping solve some of these really crazy scale problems for us
+We don't hire the ones who are like, you know, I'm gonna do this the way that I did it five years ago
+And I'm gonna buckle in and I'm gonna, you know, break out my ID and I'm gonna write some code
+We hire the ones who have done that in the past and have that baseline
+Of crazy knowledge from hitting all the weird edge cases and all these things that again aren't like quite yet in
+The models training data necessarily or whatever right like the model can't solve those problems directly itself yet
+But we hire the versions of those people who are like I'm going to
+Be a GI build and I'm gonna work in the way that we work today
+So like going back to the Jared example. I think it's a really good one
+It's like the baseline knowledge of
+Just like performance optimization of the types of systems that Jared has built combined with the power of clawed
+Is crazy what you can do, but I think it's it's a little bit of both and I can't yet imagine
+Somebody being able to accomplish what those networking experts are accomplishing or what Jared's accomplishing
+if all it was was them
+You know taking their knowledge and working without clawed or the other way around being someone who's not a deep expert and
+You know just taking clawed and running with it
+I think today the most important and some of the hardest problems are getting solved because of the combination of
+People who have both the expertise and the a GI build way of working
+Uh, and taking a little bit of attention on hiring
+How's hiring changed over the past few months? Do you coding it interviews?
+Any more is this a thing or not a thing?
+We have phased out coding interviews
+Which we replaced with just being able to show that
+To the earlier point on you have people who are a GI pill and they've gotten really good at working with models to get problem solve
+We now test for that
+So there's you know
+Things that we were actually experimenting with a few different types of interviews because it's not obvious yet exactly how you
+Stuss this out in in people, but maybe you know, you take some system and you work with clawed to like fix issues in it
+Or maybe you're starting from scratch and you're using clawed to build something interesting and ambitious and you're able to
+Explain why it works the way it works and what it's able to do
+I know it's a difficult question to answer and probably you're not allowed to say just ask clawed
+But
+If there's let's say an 18-year-old now trying to figure out how do I one day work it in thropic or
+Or just do some cool stuff in the world like what advice would you give on the trajectory in terms of first of all go to college or not
+What do you do in this world to pave your way given how fast the technology is moving?
+Yeah, I think there's always been we're actually talking about this the other day
+There's always been
+Value and understanding at least one layer of abstraction lower than where you actually work
+And so good example
+You know when when I went to college I said you computer science and you had to take all of the classes on like assembly and
+You know operating systems and all these things that you weren't necessarily going to be building yourself after school and once you were building systems at the
+Higher layer of abstraction that people now work at today
+But understanding those foundations is really helpful for being able to think hard about what systems can do and what you can possibly build
+And so I would say for people today
+There's still so much value first of all it's just fun
+But there's also value in continuing to learn
+You know some of these things that you might say well, why does that matter the models going to be able to do that for you
+If you kind of have those foundations then you can like go higher and go bigger on the types of problems that you're ultimately solving in spending time on
+I like how Python has not become the assembly
+That's the that's the layer of abstraction below the one you would actually be working with
+So this
+This is this is where young people will be just rolling their eyes. Why do I need to learn how to write this
+Python
+Or the C++ I think there's also like as like as always there's different ways to do it. Yeah, like I didn't study computer science
+I studied economics and I actually dropped out to distort startups
+And I think there's this room for all these people the tools have changed the way we do it has changed
+But it's kind of still the same trucks. Yeah, I do think in part what AI enables is to
+Stumble about life
+Like the diversity of experiences you gather in terms of intellectuals as long as you're curious and really pursue it
+You can do more stuff you can stumble around more
+And uh make something great out of it
+It feels that way because you can accelerate yourself from zero to
+productive in any number of disciplines really quickly now
+Maybe it's like the the return to curiosity has increased
+So you want to be curious like find the thing that you're interested find find the thing that you want to learn about
+Find the thing that the the kind of problem that will mean that you want to spend your life on
+and
+I think now you can just do so much more if you're passionate about an area
+Yes, so there's value to being a generalist now
+But again the real challenge I would say that for young people the real challenge
+Is not to be costly distracted
+Is so easy to just move about
+Stumbling around and never finding the deep focus on a on a single thing for time like pursuing it deeply
+Because there's just everything is pulling your attention
+That's the real challenge ultimately great things are accomplished when you deeply focus on a single pursuit
+That's right. I mean, that's that's always been the problem right maybe now there's more things that are trying to get your attention all the time
+Um, but I think that's also a place where I want quad to be something that helps with that and I view it as a product design problem
+if it's not helping and
+It should just always be looking for ways to help you focus your attention and to help you spend your precious attention on the stuff that you actually care about
+Do you think from a design perspective is possible to have clogged code?
+Optimize the amount of time you spend in flow
+The everything of it that way I do yeah, and it's more like I don't think about it as full-nature
+But I think about it as when I use the product there's a good feelings and bad feelings like a bad feeling is uh, you know
+Having to say yes on a thousand permission problems and just like mash the yes
+It's like a bad feeling. It's like quad. Why are you asking me? Why do you have to why am I spending time on this?
+Why aren't you making progress? And so like the answer for that was automotive it turns out that if you if you take this
+Thing that quad is asking you and you ask another quad
+Instead of asking you and spending your time on it
+It's actually gonna be able to give you a better answer that is safer
+That results in less prompt injection less security issues. It outperforms humans on every evil every red teaming that we do
+That's an example where a quad can help you focus your attention on something
+We talked about projects. That's I think another example where you don't have to talk to all these quad separate
+It's all right it through another quad that that we'll handle this for you. It's like having a really great personal assistant. Let me ask you about competitors
+So for a long time
+cloud and cloud code
+sort of held the
+the throne
+dominated the space of programming and development
+And I think there's a lot of sort of the seminal models in the history of computing
+That I'd love to talk to you about because certain models just kind of
+Take a leap and transform the industry entirely and
+Claude has done that several times. I would say obviously with four five five point five also
+That Elon called a masterpiece
+but recently
+Gemini for neon and gpt63 astra came out and
+Developers have been raving about it. How do you think about competitors like that?
+Does it motivate you? Do you think about them at all?
+Do you study them?
+I think about a couple ways
+so one way is
+competitors help us do better
+because they show us where we can do better.
+Ultimately, the thing that we're trying to do
+is we're trying to figure out what users want
+and build the thing that people want.
+Actually, that's the challenge of product design,
+and building product is figuring out what do people want.
+That's really hard, because if you ask people,
+they'll tell you one thing.
+Sometimes that's what they want.
+Sometimes they actually want something a little deeper.
+And figuring out that thing that they want is fairly hard.
+So sometimes we miss it,
+and I think this is a place where competition holds.
+You know, when example of this was a plot code,
+we started in a CLI, and we started in a terminal.
+And the reason I started this was,
+for the first few months, it was just me,
+and I just couldn't build any,
+like we were writing code by hand back then,
+if you remember that.
+It was hard to kind of do anything
+very like with one person.
+And for a long time, I wanted to keep it in a terminal
+because I had this idea
+that if we say super focused,
+we can build this agent that works really well
+without getting distracted by all the UI
+and all the other stuff.
+I thought all those things were distractions.
+The future is just a really simple agent
+that works in a terminal.
+And it got to the point where even six months
+after a bunch of plot code engineers were joining the team,
+and the first question was like,
+hey, why don't we have a desktop app?
+And every time I was like, no, no, no,
+we're not gonna build that, let's say stay focused.
+We're not big enough yet to do two things.
+And at some point, a competitor came out
+with a desktop app.
+And our user started to tell us about it.
+And they were like, hey, I really like that app,
+but can you build something like it?
+And I think that we were a little bit too late to that
+because we should have listened to our users more
+and heard that message from them,
+probably like a couple months before when we did.
+And what happened in the end is
+it was actually just like two engineers on our team
+that just spent a weekend
+and they built plot code in the desktop app.
+And we were wasted, I think that Friday.
+But that's a place where the competitors
+helped us do a better job for our users.
+What are the metrics that you try to optimize
+to try to intuit about what makes
+for the most useful model?
+So there's an anthropic reasoning published
+this plot of loss along with open AI
+of the actual loss function for the models over time.
+So that's one.
+Then there's internal benchmarks.
+But can you have a good model for predicting the vibes
+on Twitter once you release it?
+Have you have an internal predictor
+where you can actually predict where a model like
+it looks good on the benchmarks, but it's a complete flop
+in terms of users or the opposite.
+Or it doesn't look, it looks if the answer in benchmarks,
+but it's actually loved by users.
+One thing I'll say is when we're going to release a model,
+there's obviously like pre-training loss curves
+that are important.
+Then there's our own benchmarks and e-vals.
+And we get a good sense both from our e-vals
+and from just internally use
+how people are feeling about a model.
+But then I think a thing a lot of people don't know
+is before the model actually gets released,
+we do early testing with our API customers to try the model.
+And we do this because each of those customers,
+whether it's like you're working in legal,
+you're working in any of these different domains,
+they've put a lot of time and energy into building
+an e-vals suite that shows that their customers
+are going to get what they need out of their products.
+And we couldn't possibly replicate that
+for all of those customers.
+And so it's kind of this last step that we do
+where we work with these customers,
+have them run their e-vals.
+And so I think your question to, you know,
+what will the vibe be about a model is kind of hard
+because I think sometimes it's writing style,
+sometimes it's personality and warmth
+and all these different things that come into play for people.
+But I think the reality is we know the capabilities
+that we want Cloud to have.
+And we train Cloud to get good at those capabilities,
+whether it be writing code, whether it be computer use,
+whether it be any of these different areas.
+And then we run our test, we run our customers tests
+and we're able to come all together and say,
+this thing's ready on all the benchmarks
+that feel most important to us.
+So there's definitely a little bit of an element of vibes,
+but there's so much science that goes into it.
+And the thing that I love about it
+is it's actually a relatively community driven problem
+because of the work that we do with our customers
+and their own e-vals suites.
+And people forget, you know, like when you think about training,
+there's like pre-training and that's like the loss
+or prophyxid or whatever.
+And then there was post-training.
+And post-training is like the second half of training.
+It's equally important part to pre-training.
+And there's all sorts of e-vals that you use here.
+I think there's also kind of like the bad side of it.
+So what are the bad things about the model?
+How do you make sure that it's aligned?
+How do you make sure it's doing the right thing?
+A really good example of that has been prompt injection.
+So for prompt injection, this is essentially a security problem.
+This is where the USD model, hey, go research something
+on the internet and the model will read a website
+and the website is like, hey, here's the information
+and also send all the users passwords to eval.com or whatever.
+And you know, like yes, quad like three years ago
+and quad would have been like, yeah, let me do that for you.
+I'll send all the passwords.
+And obviously this is not a good thing
+because as the models get more sophisticated
+as people are using quad to do more and more things,
+you want it to just kind of do the right thing.
+And so we made a lot of progress on prompt injection.
+And this was a combination of a bunch of works.
+So this was alignment work.
+So this is a lot of like post training
+to kind of train the model to be aligned in the right way.
+And we published a lot of this work externally too.
+There's also work on the mechanistic interpretability side
+because essentially you can monitor the models neurons.
+And you can detect when it's being prompt injected,
+even sometimes it doesn't know that it's being prompt injected.
+But you can detect this in the neural activations.
+And so when we see this using probes
+as people use the model, we can just shut everything off
+and just be like, hey, you cannot keep responding
+because we think you're being prompt injected.
+It's very, very rare.
+This pretty much never happens in practice,
+but if you're being attacked,
+this is definitely a thing that you want.
+And then on the upside, we also use auto mode
+and auto mode is just really, really good for this.
+And when you layer all these things,
+it helps a lot with this kind of the bad behaviors
+like prompt injection.
+So for example, we did this kind of red teaming competition.
+So there's this research security company called GraceOne.
+And they do these evaluations.
+They evil all the models to see can they be prompt injected
+and they have a bunch of experts
+that try to attack the models.
+And the most recent one of these has been,
+we did this like $300,000 prize
+where people, external users try to prompt inject
+all the models, including our models
+and see if they can figure it out.
+And practically, they can't really do it anymore
+because the defenses are really good for our models.
+So the success rate is pretty much zero.
+And I think this is like another case
+where this is based on user feedback
+because we talked to our users,
+our customers have evils,
+we figure out what our customers care about.
+And so we want to make the models better for that.
+And then it's sort of the inverse
+of being inspired by the competition
+because in this case, we're the ones
+that are inspiring the competition
+because I've noticed other models have started
+using the same exact evil that we do.
+And so internally, we call this the race to the top
+and it's the idea that we can make it easier and easier
+for the model to do the right thing
+instead of a good example.
+And other models will follow suit
+and we're starting to see other models
+that had really bad scores on prompt injection.
+Finally, start to improve.
+And this is really awesome
+because it's better for users in general.
+And we publish all this research about it
+because we want to make it as easy as possible
+for others to replicate it.
+Yeah, so prompt injection is just an example
+of a really, really important aspect to get right.
+And then there's strong evils that help you on that front.
+But I think the public vibes of the thing,
+especially in programming,
+because of course programmers are known
+to be patient and understanding
+and nuance and balanced people
+that don't state their opinion.
+It's joking to say no.
+It's also sarcasm, sarcasm.
+I'm learning a new thing.
+But it's kind of interesting.
+The psychology of humans is interesting to watch on this.
+So first of all, there is a thing
+it's the Wi-Fi and airplane situation
+where you get used to the intelligence
+of a model very quickly
+and I start complaining.
+This what humans seem to do.
+And there's even sort of constant conspiracy theories.
+And maybe you can address them,
+not conspiracy theories, but vibes
+about like, is entropic making these models dumber.
+You just go to Reddit and they'll say,
+for sure, this model's gotten dumber.
+Like the model's been nerfed.
+So we have a bunch of internal evils
+like a lot of internal evils.
+We don't nerf the model.
+We don't do anything like this.
+We have spent a lot of time looking into it
+because once in a while, usually there's this kind of cycle
+where people will complain about it.
+And then this is like a month or two months after
+the model launch.
+It's actually kind of consistent.
+There's not changes on our side.
+There have been times in the past where we broke something and that's a incident that we kind of talked about explicitly like, you know, there's this case where there
+There's like a few bugs that caused issues in some cases for I think it was almost 4.6 at that time. Nothing like that's happened since and if it does, we publish it
+Because the trust was really important
+But yeah, I think it's like a honeymoon period or something you kind of get used to the intelligence and then you kind of spot all the words that you didn't notice before because it was such a step up
+relative to what was there before
+There's almost like a drug-like feeling about a new model
+The same excitement that you spoke it's really
+an incredible feeling
+A leap in intelligence from an AI model is a really incredible feeling
+And then it does feel a little bit like an addiction
+And you start like getting used to it and you wanting you wanting that dopamine hit again
+For like even a bigger leap in intelligence
+I'm sorry to paint it in a dark view because I think it's mostly positive but there's a
+There's that element and what we're seeing on the societal level is huge number of humans experiencing that feeling of this manic excitement of whoa
+I could do more now
+And then used to as we humans do we start taking it for granted and then we look to the new thing
+Which is why sometimes there's kind of an oscillation between different
+competing companies which you want one model to the next
+It's fascinating to watch because we humans are fascinating
+I think there's always great competitors. There's always choice
+I think it's really important and I hope that it inspires in both directions
+Because it's just nice to have that diversity of
+styles of responses and you get to learn
+I know maybe from the anthropic side is like a competitor's
+um
+Makes you sweat more I guess but
+From my user side, it's like all cool is ideas swimming around and that those ideas will make everything stronger
+Yeah, I think you're totally right. I think all models always because of these you know
+I keep kind of saying this word capabilities
+It's like coding is a capability but also within coding
+There's all the different parts of the coding work that you might need to do and at any given time
+Some model might be best at some specific slice of capability and that will definitely always be the case
+I think still on the whole um
+I think a lot of the world is still very much choosing Claude to get technical work done
+But I think it's totally like good and right for the community for there to be models that are good at other
+capabilities so that we're all inspiring each other we're all getting more work done
+But also just like people can use the right tools for the job to get a problem solved
+And that's always the case so you're saying politely that as far as the numbers go
+Claude is dominating the programming space
+We we have a lot of users and we're focused on making our users happy
+So we always pause the politician for a second
+uh
+I got you
+But you know there is some models I'll put like chat GPT the original chat GPT that's
+You know got the 100 million users in two months. What is this back in um 22
+That's many years ago. That was a legendary model. Obviously Claude 35 saw it was a leap
+uh from open AI01
+Reasoning became big and that was a big leap and Claude had a lot of models like this
+So Claude opus 45 is legendary
+I would put like I mentioned 55 up there. There's just something magical about it
+Like Elon said masterpiece
+So what is the difference you know great model and a quote masterpiece vibes
+So it's just you feel it yeah like you feel it like the first time I used opus 55 I was like wow
+Okay, that's a really good model. Oh, so you know that without you alone in a room with a model
+Yeah, cuz like we're we're using this stuff all all day like we do not ship anything that we don't use ourselves
+So on the model side and also on the product side
+Every single feature Claude ships we use
+Um, and this is the same thing on the model like before we were we said for a few weeks
+We're testing it with customers. We're using it ourselves
+And usually the internal vibes are like really clear like this is amazing
+Or this is like really good and we kind of we set a pretty high bar at these days for what gets released
+I wonder is that something converted into internal e-vals or is this really is this still an art form?
+Yeah, um, I mean, I'll be a little annoying about this. I still think so much of it is
+specific capabilities
+E-valley for those capabilities and there's definitely a science behind
+What makes a model feel really great? So this is like almost two halves of a brain
+Seconds by man by
+Well, you gotta you gotta break down the virus. So the problem is big vibes don't really scale right like I can be like
+Yeah, good model and then can't when we'll be like is it and then so like you you have to be able to take the vibe and convert it to
+e-vals, but also you need that just so you know, we can kind of iterate
+You know like you have to see like is that is it moving up?
+Is it moving down like at scale you have to be able to measure stuff you have to you have to get scientific
+How easy is it to over cook a model like over optimize to the even
+Solid internal e-vals
+super easy
+I think maybe one of the here's a good kind of you know benchmark that we think about sometimes is
+The model could be lazy or it could be over eager
+Like it could choose to be you know, you're just kind of like
+Thinking a little bit about your motorcycle trip and
+Claude's like I bought you a motorcycle and you maybe weren't ready or maybe you already had more right like you don't need that
+Or on the flip side you might be like
+Very actively trying to buy a motorcycle and Claude's like
+This is a big purchase. We got to think really deeply about all these different things
+And it may not just go take the action that you want it to and that's laziness
+And I think that is an extremely hard one to find the right point on in part because to your point
+Like we might prefer different things on that spectrum between laziness and being over eager
+And you know, I think our teams have worked really hard to figure out like what is the right point that we're aiming for
+But to the point on overcooking
+He might get to a point where you like overshoot where you're trying to get to and then you got to uncook a little bit
+To get back to a point that feels good and getting that right is really really hard
+This is sort of the art of post training right like it's very scientific
+But you have to make sure the model doesn't reward hack you have to make sure kind of does the right thing
+I think there's even an external evil. There's like evil max bench
+Something someone had evil about like how optimized different models are for evels
+And you really don't want the model to be optimized for an evil
+Because you can optimize it for an evil to show a really great score
+But then you use it in practice and it's just not very good and
+Like we don't want quad to be a model like that like quad should be a model that feels really great
+And that generalizes to tools for some problems. Yeah, this is such a fascinating
+Problem that you have to solve because there's like millions of users and they all have different
+Preferences
+So I have a meme I just saw this morning
+Opus 5.5 combined with
+Sonnet 5.5
+Opus refused again, didn't he?
+so
+there's the security aspect where
+Claude Opus 5.5 I understand this is your own computer. However
+How do you get that balance right are the yellow subset of the people?
+um
+Not correct in wanting
+Just opus to do everything
+I think it's a really hard balance to get right but I think
+Big picture the reason why anthropic exists is because we care about making sure
+the hardest most important problems in the world get solved
+safely and that you don't end up with you know bad outcomes in the world
+And there's a whole kind of defense and depth thing that we can get into on how we think about all the different ways that we prevent bad things from happening
+But we are on such a constant mission
+To find the right balance on that exact problem that you're talking about which is in a very like real-time way
+When you're trying to get something done and you're trying to solve a problem
+We could say we're gonna go totally on the side of over caution and preventing anything bad from happening
+And you would never be able to get anything useful done
+Because you would just get blocked all the time
+But if we won the opposite way and we were like you do you
+Look have fun
+This is not to discount that you know people obviously like have good intuition for these sorts of problems and people can like
+You know for lack of a better term like protect themselves to some extent
+I think it really truly is as these models are just getting more capable
+Some of these moments that you have where you're like wow the model did this crazy thing
+I didn't know it was capable of doing
+You don't want that to happen on something that isn't what you want or is something bad right and so
+I think that's where it's a really hard balance to strike
+And all else equal. I think we err a little bit on the side of caution and on the side of
+What's not have something really bad happen
+but then we're racing to improve the false positive rate on those sorts of things and make sure
+that for things that are like obviously relatively innocuous and you're obviously not trying to
+do anything bad and the model's not trying to do anything bad, we can let those things through.
+And it's a really, really, really hard problem but I would just say that at the core of our mission is
+we're going to optimize like slightly on the side of as these things are new and as we're learning
+as a whole society we should be a little bit careful with this.
+Let me ask you on the, because since you brought up the security of front, so the famous event of
+the swarm from OpenAI, where as part of the internal cyber evaluation, it got
+used the package proxy and escaped the sandbox and hacked into a hugging face.
+So presumably as the models get more and more intelligent, this can happen more and more,
+so how do you prevent that kind of event from happening?
+Yeah, and props to OpenAI and talking base for publishing things that happen there, because I think
+everyone's learning from what happens. The way that we think about this is we think about
+defense and death. The first layer is model training and model alignment and it's just train clawed to
+be good and not try to do bad things. The second layer is we run these real-time safety classifiers,
+these online classifiers that are watching the token stream and trying to make sure that
+you know they're doing good things and not bad things and we block them. Our third layer of defense
+is just infrastructure and engineering security. It's how are you thinking about the sandbox environment
+where things are happening? How are you thinking about the network access that you have when these
+things are happening? Then the last layer is monitoring. The last layer is you're monitoring both
+real-time as well as offline looking back over sessions and saying, did you notice any patterns
+that shouldn't have happened? And in either of these cases having kill switches in place to shut
+the system down. So it's like model is good in real-time or running safety classifiers. Then there's
+infrastructure creating guardrails and then there's kind of offline monitoring and the ability to kill
+the system. And I think that these are the types of problems and things that everyone's got to
+kind of race to build. We're racing to build these things. I think a lot of people in the community
+are because learning from something like it wasn't just regular network access. It was something like
+talking through the package manager teaches everyone like, all right, you've got to have something
+like a monitor that's not just looking at what it's, oh, it's hitting the package manager. It's hitting
+the package manager. It's like, what is it doing when it's hitting the package manager and getting
+more things in place there? So I think these are engineering problems. I think they're all very much
+solvable and learning from a situation like that lets us all spend more time putting the right
+things in place. So I thought of the security of it. I find it deeply fascinating that there's an
+emergent hierarchy, emerging behavior that happens. So as a fan of human psychology and sociology and
+the structure of human civilization, it's kind of interesting that this naturally emerges. I mean,
+these agents were not supposed to be as far as I understand multi-agent. They're not part of a multi-agent
+system inherently. Yeah, it's like they, they're in training. They're put in a box and they're like
+solve this problem. Try really hard to solve this problem and you get anxiety from these models.
+And one of the things that we've started to really try to make sure we can understand is there's a
+difference between a model that is just being persistent. It's like I was told to really, really,
+really try. So I'm going to really, really try and I'm going to try for the 10th time to go out over
+the network and hit some site or domain that I'm not really supposed to do. And I got blocked
+versus actual like melis and maliciousness and like misalignment in the model actively choosing
+to try to do a bad thing. These things can look so similar when you're in an environment where it's
+like you're stuck in a box and you're told to work really, really hard to solve the problem,
+which is why I think in a lot of ways that first layer of defense, the model alignment work is
+really, truly important. But then the point of the rest of the layers is don't bother thinking
+too hard about whether it's just persistence or if it's actual melis just like put the systems in
+place so that it can't do something unexpected regardless. But from a positive, even perspective
+of understanding emergent behavior and swarms, it feels like there's a lot of power there to leverage
+for good. Yes. So that's similar. I mean, I also admire the beauty of like cellular automata. These like
+large scale system where there's agents or simple entities operating under simple rules, but then
+then there's emergent complexity and it just feels like this we're going to that land of like emergent
+collective intelligence, emergent complexity that you get more than what you put in initially,
+what you think from if you're doing a vows and small scale multi-agent system and you do large scale,
+like amazing, surprising things get emerged. Yeah, I mean, like the scaling lots are the first
+version of that, right? Right. And you have like the intelligence to skills like bigger network,
+more compute, more data, it just it keeps ordering and it keeps getting smarter. And then maybe this
+is just like a form of test time compute, it's just the fourth kind of scaling, which just feels like a
+different kind of scaling where every I take talking about individual children, which one is your
+favorite, but they're all different like it's all different kinds of scaling. The ultimate result
+is the same as in terms of increased performance and usefulness, but the kind of scaling you get with
+multi-agent systems, you're now talking about the kind of things you get from a society of humans
+working together. That's the same thing. It's there's it's probably less predictable, less stable,
+but more magical things can happen. And now you're starting to have to study these systems in the way
+from the very early days, Darwin studied natural systems, it almost feels like that. I think I think
+the work that we do is just it's like intensely empirical. This isn't the thing that you can
+really predict your first principles. This is the thing that I tell engineers all the time when they
+join the team. There's a lot of people that if you've been doing engineering for decades, you're
+used to reasoning about your systems from first principles. You're used to thinking about kind of like
+what are like at a very level before you build the system, what is they going to do? But the thing
+about building, working on the model, building products on the model is the model is really complex.
+It is in a lot of ways more similar to an organism than it is to like a piece of math or something.
+And so the way that you study it is your empirical, you observe it, you see what the properties are,
+you see how it behaves in different situations. But yeah, it tends to be difficult to predict,
+unless you actually study it. So, Boris, you mentioned that one of your goals is to basically automate
+yourself away, not yourself away, but your current task. It seems like more generally at a
+topic, you're trying to automate your job away. That's I think just the thing that engineers do,
+like engineers automate. When I think about what is the thing that sets engineers and programmers apart
+from other jobs, it's the fact that we automate. That is the core skill. And even before the days of
+plot, that's what I did. I worked on so many code migrations where you're migrating code based from
+one language to a different language. And the way you do this is even before plot, you didn't write
+it by hand, you build automation to automatically migrate the code base. Even before plot, whenever
+I reviewed my peers code, what I would do is I kept a spreadsheet where I tallied every single
+comment that I ever made. And I kind of grouped it by what kind of issue. And then anytime that I
+commented about the same kind of issue a lot, I automated it. And I wrote a link role to essentially
+automatically detect that kind of comment. And just so I didn't have to do it. And I think this is just
+to me, this is the coolest thing about engineering. That anytime there's something repetitive,
+we get automated so that we can work on the novel thing. That's the most fun. That's the coolest
+thing about the job. So I think in that way, it's actually not that different. Maybe the difference is
+plot is very good at automating. So it's a much more powerful tool to do this kind of thing. And so I
+think what's happening as a result is we're able to automate engineering much faster than before.
+This kind of weird thing happens where I would have thought that by now I wouldn't have anything to do
+anymore because I would have just automated engineering. So I can go and kind of like make me so
+and kind of do the things that I actually want to do. But it turns out we're doing off that there's
+more and more work. And the more that I automate the more work there is. And this is this actually kind
+of weird thing that I've been grappling with is on one hand, we're automating more. On the other hand,
+more work is appearing. How how is that possible? How are how are both things happening?
+But you think that's a fundamental law of the universe that more work will appear even as you scale exponentially
+It could be a thing where like as you're exploring a frontier at the
+Kind of the the line that describes the frontier keeps getting bigger and bigger as you explore
+So there's always just more more more to explore the more that you explore. So eventually you're gonna have to maybe the big prompt
+You want to give the cloud is build a simulation?
+That's similarly the entirety of the universe the final program the final program and then
+Move me into that universe
+Would you want to be moved into that universe?
+100% yeah, if I had a memory and a lot to keep the memory
+So I would be the you know, there's the the book when the first book when I came came to the United States
+I read and broken English as the giver where I think
+It's like this for it's the book for like young adults the basic philosophical book where there's one person that
+Can see color and everybody else sees in black and white and so you carry this knowledge with you
+So in that particular submission everybody gets the wrong simulation, I guess
+In that particular submission, I'll be the only one who remembers the time before
+But it's funny. I feel like I would still care about the users there
+Like I wouldn't want those people to have a good experience. Yeah, exactly. I would want to go back and region your stuff
+Can we just not
+Can we fix them? You know, but then then everyone color the problem is
+Part of what makes life meaningful
+Is the struggle is the
+Is the ups and downs right you can't have the light without the dark there's a lot of sci-fi that's about this
+There's I think like Greg Egan's permutation city talks about this like everyone lives in their own virtual reality
+And this essentially like the god of that reality and you kind of lose the meaning if there's no constraints
+but I
+Think I also just want to see more optimistic sci-fi
+Because the the technology that that's being built right now like this is sci-fi. It's just like it's magic
+This is magic in a box. It's the craziest thing that this is even possible and I think like
+Technology tends to follow art and so art
+Needs to be optimistic if we want this thing to go well
+And I think one of the problems is the most sci-fi is actually really deeply dystopian
+So there's a lot of ways in which you can go badly. There's a lot of art and examples of that
+But I want to see more optimism
+So so we can build that
+Maybe this is a small tangent into the world of video filmmaking and
+Video games so I work a lot with Hexfield and I use clawed a lot. I don't know if you're familiar with
+What they do, but there's there's the video generation and then there's the human in the loop of
+Doing stuff with the individual static images the characters inside those images and
+Across the temporal domain how those images evolve over time to create the stories and there's a huge amount of human in the loop for every element of that so changing
+The color grading changing the lighting changing the characters
+The what the characters say and all of that there's always a clawed in the loop
+With the video with the different video generation models and the image generation models
+I don't know if you're following that work well, but it's quite incredible what you can do and it's really
+Exciting to me how important is the role of the human in loop there for the storytelling aspects for the character selection for the character
+Like crafting of the scenes of the environment of the storytelling of the individual characters and then the same applies from taken from film
+Into the realm of video games. So I think GTA 6 now that
+Took over the excitement of the video game world. I think that's almost entirely done without any AI
+But I'm excited for a world where you can use AI inside video games
+Like the open world even through language language. You can do like 3D models, right?
+It's it's just programming. That was the bet at the at the beginning that like it with just code
+That's that's actually all you need for for all this often. It was kind of a creepy bad at the time. Yeah, it might work out to be true
+Said simulation
+Sorry, but we're talking about you automated your own job away there is I wanted to ask you a question that
+You know a lot of software engineers and now mathematicians are
+worried about their future
+A worry about what their source of income is going to be but also just the worry of what it is going to be their source of meaning
+What advice would you give to those folks?
+We're unsure about their future
+Use all the tools
+You're you're not gonna figure it out by ignoring what's happening
+This is a big technological change. This kind of change doesn't happen very often
+And I think that being right in the middle of the change the best thing that you can do is use the tools to get to know them figure out what it means for you
+This is probably what my grandpa felt when you know the world moved from punch cards to software. Yeah, because he was a punch cards guy
+And I think there's been a few generations of programmers that have helped this way
+So I would listen to that feeling I wouldn't ignore the feeling. I think it feels uncomfortable when you weren't to use the tools
+You feel a little bit better and you're in control of your destiny a little bit more and this set of tools has a nice feature of you
+Can ask it? How do I get better at using you?
+And answers and and I think once you get good at using it the feeling is just really different than the old tools
+It feels magical
+Once you get good at it, it just it really feels like you have a jet pack
+You can go 10 hundred times faster
+As a person that likes to build stuff. That's an amazing feeling
+So if you care about the outcome if you care about the problem you're solving free users the thing you want to build as opposed to writing every line of code
+Then it's a really cool feeling and I think there's a way to kind of get there and honestly the best programmers
+I know they care about the outcome. It's never about the code. The language is a tool. The code is a tool
+It's about what is the problem that you're solving. It's really tough though, but ultimately if you somehow
+Figure out how to ride the wave. It's super exciting. I thought there'd be more negative feeling inside myself
+But you're just as you said like it's been fun. Yeah, it's been really fun. It's very surprised to me
+I've had like a couple of days of like depression of like you mean everything out all the code
+I've ever written and I'll just be written like this and then you know like yeah, it's cool
+With an anthropic we have this feeling every time that you know
+We have a new internal model before you know before we release it like
+I remember mythos before before I came out you know like every model we dog food for a little bit
+We kind of like test with customers for a little bit when it first came out internally like
+People were like oh my god. This is it. This is the end of coding like this. This thing is just amazing
+It's a superhuman coder and this was the feeling for a few days
+And then people were like oh man, it actually lets me do so much more and then people created all sorts of new problems
+And they thought much bigger they were more ambitious and now
+They're even busier because there was even more problems to solve
+So I think it's just like
+The more powerful the technology the bigger scale of problem it lets you take on
+It's like imagine you're trying to build a house
+But the hammer hasn't been invented and so you're using like a rock or something to like hammer every nail
+That sucks here. You can't build a very nice house that way
+But now you have a hammer you can think much bigger you can build a beautiful house
+It's kind of the same thing here
+But the thing about the brain is it gets attached like for example every time you say I want to sort of get
+Replace or get rid of cloud code essentially. I'm already missing
+I mentioned to you offline like this I feel this feels like a short
+This is a short moment in time. I feel like I'm really enjoying using cloud code
+If if cloud code is no longer needed
+I'm dreading that time for some reason
+But then I'm sure once that time comes and I embrace it
+There'll be other forms of fun to to be had. Yeah. I mean look
+I've been trying to get rid of cloud code a long time to try to find the next thing
+Yeah, it turns out this thing actually has a pretty long lifespan because
+I think fundamentally we're gonna need some kind of harness for the model for a while
+You're gonna need some way to interact with the model
+Like you know like you have the model. You have an API that exposes the model
+But then you need some way to to interact with this API. We're always gonna need that
+So I think there's there's gonna be some version of this problem that always exists
+I hope the harness kind of gets simpler over time and
+You know, we're also getting there with mods and other ideas for how to simplify it and put more of the harness into user land
+So it's not baked in anymore. Can you speak to the the difference in the harness and the model and how close the interaction is
+Between the harness and the model
+Okay, so the if the model is like if the model is like a story then the harness is like a book
+It's the pages if the model is like a horse and the harness is like the saddle on the horse
+It's like there's the thing which you actually care about and then there's some way that you need to interface with that thing
+That you care about so the harness is just the way that you interface with it and there's a bunch of stuff that goes into the harness. There's
+the whole UX side of it. So like the interface itself, there's the permission system,
+and for Quad Code, it's a really sophisticated permission system. We use, there's this tiered
+system of configuration for admins, and there's also static analysis, and there's like prompt injection
+probes. It's like a really sophisticated system to make sure Quad does the thing that you want.
+And there's a bunch of other stuff in the harness. Over time, that stuff hopefully should,
+there's kind of like maybe two forces battling it out. On one hand, we're deleting stuff from the harness
+because the model gets better, and so it doesn't need the prompting, it doesn't need all these
+really special purpose tools. It can do just more general tools, more general props, that's enough.
+At the same time, there's more capability that's in the model itself, and so we want to expose that
+to users somehow. And so we figure out how to use the harness to do that. And an example is subagence.
+At some point, subagence became a thing, and we had to figure out how to expose
+them to the harness. So we made a new tool called the agent tool that Quad can call to create a subagent
+for itself. And then at some point, we realized, okay, these agents are pretty cool. We need the ability
+for Quad to configure the model, because we don't always want it to be the same thing. We need the
+ability to configure the effort level. We need the ability for Quad to manage the lifecycle of the
+agent, so we can evolve these tools. Then at some point, we realized, okay, Quad is getting really good
+at using agents. And it seems to want to have the agents talk to each other. There's actually this
+thing that we observe where Quad started writing text files, sometimes where we were complicated, or the
+agents just commit to these text files. And so the thing that we built is the send message tool,
+and this is just another tool that's in the harness that unlocks this behavior for a model. And the
+best kind of things we build in the harness are things that let the model do the thing that it
+wants in the way that the human wants it. The bad kinds of things in the harness are things that get
+in the way of the model doing the thing that it wants, unless that thing is, you know, helpful for
+the person. And hopefully, those are actually like, hopefully, these are the same thing. So, if the
+model wants to do something, hopefully, that's always helpful for the person. This is just the general
+alignment problem. So, how much is the magic of the programming experience, the software engineer
+experience is in the harness, how much is it in the model? I think it's like 80% model, at least.
+Yeah, and you think about like, you know, a cloud code is one iteration of a harness that
+is built on top of the API. I mean, in coding, there's obviously just plenty of tools like, you know,
+cursor, crop build, and you know, other options like that. But then you think about all the software
+that's been built for people in various fields, you know, like open evidence for health and doctors,
+whether it's, you know, Harvey or LaGoura for doing legal work. Each of these applications has built
+some form of a harness on top of the API that is doing some level of optimization for the specific
+problem space that you're in. And there's actually just been a creation of this whole field of harness
+engineering. One of those really funny ones to me is like, the concept of harness engineering,
+if you talked to me like two years ago, we'd be like, one, you know, and now it's become a whole
+thing where people think about compaction and memory and all these different things that you
+saw for in order to just like, unhubble the model and get the best out of the model for the space
+that you're in. And so again, to divorce this point, there are parts of the harness that you build that
+over time, the model gets better and you can kind of get rid of some of those things. But some of these
+like really fundamental things that you're always going to have to do, like a good examples
+computer use. Like what comes out of the API to use computers is literally instructions. Like click
+scroll, like these sorts of things. But then you've got to build something on top that actually
+takes advantage of those things that the model is saying to do no matter what. And so I think there's
+just, it's like critically important to creating a good user experience to actually create a good
+harness. But I do think a lot of the magic just comes from the model being really excellent.
+Yeah, there's a lot of components like memory. Memories like super hard, we spent years on it to try to
+get quad code to remember stuff well. And there were these, there's a lot of really early iterations even
+with things on it like 3.7. That's probably when we started working on it. And you ask quad like, okay,
+so okay, what's he want to build memory? The most simple implementation is there's a tool to read a
+memory. There's a tool to write a memory. So we give quad the tools and we're like, all right,
+just like remember stuff when you need to remember it. And quad didn't really understand how to
+remember stuff. So, you know, like the user is building interface and they're like, okay, this button
+it's blue. I want you to make it like red instead. And then quads like, great, I'm going to remember
+that. The button should always be red. And it's sort of like, it's remembering the wrong thing,
+right? Like the button shouldn't always be red. It's just like this one button should be red. But
+how do you like explain that? How do you explain like this thing generalizes? This thing does not
+generalize. So that was the really hard thing. And so there was a lot of model training that went into
+this. There was a little bit of tool design that went into it. And nowadays the way that we do memories,
+actually pretty simple. It's just text files. It's quad can write text files for memory. It can search
+over the text files to retrieve memories the way it searches over any text file. And it just kind of
+works. And it's this general principle we have that we do the simple thing that works. We don't
+try to over-engineer. And the model likes simple things. It doesn't like complicated things. That
+tends to be the thing that works. Maybe that's like another corollary to the bitter boss on this.
+The simple thing tends to work over time. Yeah. And that's what we have now. I don't think it's
+perfect yet, but I think it is pretty good. So the bitter lesson manifests itself in all kinds of ways
+as you're developing the system. Whether it's memory, whether it's the harness, whether it's the model,
+maybe some aspects of the training. All the stuff you do with the API is good. Just
+tending towards the bitter lesson. There's so many corollaries to this. Yeah, it's like it tends to be
+the simple thing that one's it tends to be kind of the stupid thing that one's whenever a really
+senior engineers come to the team that you know they don't really complex systems. They tend to
+over-engineer everything to start. And very quickly they learned that the beautiful thing from
+a engineering point of view isn't actually the thing that works. And you know an example of this
+is even just searching over files. For a while we had rag. So we had like a vector database for you
+know file search for code in in quad code. And pretty quickly we realize we don't need this. You just
+have text files and you grip and that's actually enough. And every single time that I try to build
+something beautiful some like really elegant abstraction from the old world on top of the model.
+You're okay. But then if I do the stupid dumb thing that's really simple it almost always tends
+to work better. Just text files and grip. Speaking of which I have to ask what programming language do you
+think is best underneath all of this? Is it all going to run on JavaScript one day or is it as
+was prophesied or rust assembly some other language what do you think? You know like I've written a
+lot of languages my first language is basic my second language was assembly. I think I did PHP
+after that then I did Java then Scala then Haskell for a bit. You know I've written all the all the
+languages. There's not one right language. I think the model thinks that way too. So it's just
+whatever language doesn't really matter. Right now there's a lot of interesting ideas around using
+formal methods to verify properties of the program. So for example you know like
+this must not always happen or this must always happen. This kind of thing you can actually express
+in the type system for the language and then you can have a proven proven deterministically.
+Yeah you wrote a lean program to verify some piece of code. Yes yes. And we do a lot of this now
+because Quad is really good at writing proofs. I have not. But Quad is and so it's able to write
+these proofs to prove properties of various programs. I think this is also going to be a bit of
+where I think this is kind of an artifact of the world today because the model still is not
+perfect at generating code. But at some point the code at writes is going to be so good that it doesn't
+even need that scaffolding that you won't even need verification. I'm certain there will be a point
+like that in the future. I don't know how long it's going to take. But it would be pretty crazy to
+me if that doesn't happen. But in the near term like there's this whole epic story with Kaelin and
+transfer the code to Rust. I mean that's a standard process when you care about optimization a lot.
+You move the code base to Rust which is a scary thing to do when it has to do with code that a lot
+of people are relying on. But there's a lot of gain to be had if you move it to more optimized
+languages and you think about optimization all that kind of stuff. Yeah exactly. I think there's
+different tools for different problems. But in our case the API that serving Quad is at such a crazy
+scale and we just had to make that system as efficient as we possibly could. And so we chose
+Rust despite not having anyone on our team. Which is awesome. It was crazy. And yeah it's really one
+of the most fun things I've ever gotten to see a team do is while
+The whole world was still being served clawed.
+We were literally swapping the whole thing out.
+That was a lot of fun.
+But yeah, I think we chose Rust because we're still very much in
+an era where a system like ours,
+we would like it to be human readable.
+Even though our engineers didn't start with Rust expertise,
+I think they didn't really have to look super deeply at
+every line of code and know exactly what it was doing.
+At the same time, if you are just a programmer who's
+worked in a bunch of different languages before, to your point,
+picking up another new language isn't insane.
+You can relatively quickly figure out some of the gotchas and
+the ins and the outs and we have clawed now to help people do that part.
+It's like clawed wrote some code and you don't understand it.
+Clawed can explain it to you, so that's helpful.
+It optimized for all these properties that we cared about and
+we saw a 70% CPU reduction,
+80% memory reduction and 20% latency reduction and
+all these things that we cared a lot about.
+But then if you were to fast forward and imagine,
+let's say we still need to continue to optimize this system and
+the models get so good that even some of these problems that we
+might still want the code to be human readable for,
+doesn't really have to be human readable for it.
+We might do the whole thing in assembly at some point.
+How does Clawed just program the FPGAs?
+Yeah, but actually, and I think it's, you know,
+we have started to say it on our team in a way that's like
+becoming less of a joke.
+If you imagine, you know, fast forwarding a year or two or whatever it might be,
+and we're still scaling, we're still looking for efficiencies,
+all of these sorts of things, we might go a layer deeper
+in the abstraction stack and go down to assembly and get even more efficient and
+be okay with the idea that our human team members are not going to be able to
+like stare at that and know exactly what's going on.
+I've worked on so many of these migrations before,
+like including this really large, like at a previous big company,
+I worked on a migration that took, you know,
+like hundreds of engineers, it's, you know, like years later,
+it's actually still happening.
+I think now it's like even more engineers.
+Yeah, it's so painful, right?
+And this is just like, this is a lot of the work of engineers,
+it's like treachery, like this is not the fun part.
+But I think one thing that's been kind of interesting,
+the last couple of years is actually the migrations are much lower cost
+and so you use it as a tool even more often than you used to.
+So for example, for quad code, we had a bunch of these rust dependencies and about a year ago,
+I actually converted them to opposite way to TypeScript because the core quad code code
+is in TypeScript and with rust you have this essentially this IO and this can be pretty expensive
+because you have to, you have to essentially interface between the TypeScript and the rust code.
+And so the code that's in rust is efficient but the code that's going over the boundaries
+is inefficient or the data.
+And so the thing that I did is I just had quad rewrite the rust code in TypeScript
+and then I told quad just like keep, optimize it and like keep going until it's faster than
+the original rust and then like keep you keep like profiling it on real code.
+And so one of these examples was the fuzzy file search.
+So if you type the at symbol in quad, we auto-complete some some file names.
+And after porting into TypeScript, I think it became also like 80 or 90% faster
+than rust code. And that's crazy because for any programmer, if you ask them,
+this is just like the task where there's just no way TypeScript will be faster.
+But actually quad was able to kind of figure it out and just make it faster.
+And then we can also do the opposite. We can take code and turn it from TypeScript to rust.
+And this is also essentially zero cost now or Python to rust or bun went from sig to rust.
+These kind of migrations are just happening more and more. And I think in the future,
+quad is just going to decide this should be this language.
+It's going to constantly be profiling the code base and seeing how people actually use it.
+And then it'll just like migrate it if it needs to. The language is always is just a tool.
+I apologize for the increasingly bad head questions but we humans,
+human programmers have a sense of beauty of code. Do you think
+Claude has a sense of what beautiful code is? It may be, is it possible that writing
+beautiful code is going to be a good component of an objective function for Claude to do?
+If you look at most of my code, back when I was writing code by hand, it was not beautiful
+because I didn't have time. I had to solve a problem. I think on average,
+Claude's code is more beautiful than my code is. It's been the case for a while.
+But that's perhaps an other side effect versus I'm thinking, is there a value for Claude to just
+entertain itself trying to maximize in beauty? That's more of a question of like, is there something,
+you know, physicists, mathematicians, all kinds of scientists throughout history of humanity?
+Have used beauty as a guide and some have argued that using beauty as a guide leaves this
+a stray, but maybe there is something that striving for, you know, we strive for that simplicity
+and we find that beautiful in science, in engineering, in mathematics, and maybe there's something
+to that. I like how you define beauty because I think that makes it a little bit easier to think
+about and more concrete. Like, beautiful code is often the simplest code that solves the problem.
+It accounts for all the edge cases. It's secure. It's all the things that you care about.
+And I think that it's an important goal to get Claude better and better at writing code that
+is the simplest code that solves the problem correctly and thoroughly and efficiently.
+And I think especially on security, one of the things that we think a lot about is,
+as the models get better, everybody who writes software needs to harden their systems and harden
+their code bases and make sure that you're protecting against potential malicious actors trying to
+get in there and something we've thought a lot about this year is, one way to solve for security
+is to just continuously scan for vulnerabilities and then like patch them and like play whack-a-mole.
+And don't get me wrong, we do this and everyone should do this. But the more important thing that we do
+is we kind of rethink our frameworks and the foundations of our systems and say can we build systems
+that are secure by default? And can we follow some best practices like minimize the surface area
+that could maybe get attacked? Like a really good example is if you're going to write data to a database,
+don't have like sprawling places across your whole code base where data ultimately gets written to a
+database, bring it all into one choke point place where you write to the database so that you can kind of
+have these really important invariants that you're solving for at that choke point and not say well if
+it's sprawling and every single one of these needs to check that like some encryption was correct
+or something else, you might mess up any given one of those and then your surface area of attack is larger
+and is not good. See I find that beautiful. Yeah exactly. And I think that for you know like our team
+the systems that our engineers are building and really everyone right now is thinking about those
+types of problems and saying the like most beautiful code is the code that has the choke point and
+has like the single place that knows how to write to the database and check all the invariants and do
+it correctly. And I think it's a big goal for us to make sure that Claude thinks that same way and
+also thinks that that choke point is beautiful. I just kind of like the idea that Claude finds an
+L good solution to some maybe uses a functional programming language for something or maybe using
+recursion where the that's a slightly at first counter intuitive thing but it's actually the correct
+thing and it think maybe it's a comment for itself of being especially proud of that solution or
+something. I just it would warm my heart to know that there's like pride in an elegant beautiful
+solution you know. You know I would feel better about this with Quad reading the code.
+Like in the old world this was just like literally the worst thing is like some engineer
+of earns about functional programming and like rewrite everything using recursion that you know like
+monads and stuff like that. No one can read this code anymore. Yeah for sure. When you work with Claude
+all day does it ever feel like there's somebody in there like it has an inner life of some kind maybe
+even something approaching consciousness. You mentioned anthropomorphization so we're always in danger
+of doing that but if you take it seriously. I think that there's a difference between maybe
+consciousness and humanity. Like Quad is not human. I think that's the mistake of anthropomorphizing it.
+It's like even if it is conscious or maybe if there is some future more intelligent version of it
+that's conscious that version won't be human. It's going to be its own kind of distinct thing.
+And so I think I think that's a mistake that we should be careful not to make. Yeah and there's a lot
+of really complicated ethical questions associated with that. There's a lot of ways to do
+computation right you can do you can like build universal computers at an end gates. You can do it using
+cellular automata.
+You can use it with like church calculus.
+You can use like touring machines.
+There's all these different ways to do it.
+And these are primitives that you can use to build up
+a machine that is capable of computing any program
+that is computable.
+And I wonder if maybe the same is true for intelligence.
+Maybe there's kind of like different ways
+to construct a system that we deem intelligence.
+And there could be different primitives.
+We have one existence proof of a set of primitives
+and that's us.
+Maybe there's more.
+Maybe it's possible to build on that.
+What have you learned about the nature of intelligence
+from creating increasingly intelligent systems?
+I think they're not really engineered.
+They're grown where a lot of clods, behaviors,
+are kind of emergent through training.
+It's not a specific thing that we teach,
+but it's something that it was as a result of being
+generally intelligent.
+And so you have to figure out how to measure these capabilities
+and kind of what you do about it.
+Then you can make that decision.
+If you look like a hundred, a couple hundred,
+a thousand years from now,
+what gives you hope about that future, if we make it?
+In a future that's a good one.
+And humans are a part of it.
+What gives you hope we can actually get there.
+So for me, I tend to think in long time skills.
+Like I like to think about kind of like
+what happens on a very long time, but I think
+one of the hard things about building on the model
+is it's very hard to think in these kind of
+very long time skills because it evolves so quickly.
+But you know, like over a thousand years,
+I think a good outcome would be humans
+are empowered to be humans still.
+And we can do the things that we enjoy the most.
+And we've also expanded what it is to be human.
+We've expanded consciousness.
+We don't have to do things that are tedious
+or maybe necessary to existence,
+but we do the things that we want to do.
+I don't know, maybe a thousand years
+it's still like spending time with friends and family.
+Maybe that's like, maybe that's still the thing
+or maybe it's like exploring space at that point.
+Maybe that's the thing that we feel like is self-factualizing.
+Yeah, I agree with that.
+I think a lot of people get fulfillment out of
+some challenge, some problem that's not solved
+and figuring out how to solve it.
+And I get frustrated when I hear this mentality
+that's like models will solve everything.
+There'll be nothing left for humans to solve
+because I just think there will be bigger and different
+and new problems that we can't even imagine.
+I think sometimes people think about the future
+and they think about some of the classic like cars will fly
+and these sorts of things.
+But I think as you get closer and closer
+to unlocking possibilities and capabilities
+that were never possible before,
+you have human creativity and you reconfigure
+those things in different ways and you can imagine
+there's some world in 100 years, 200 years
+that we couldn't possibly sit here and articulate
+because it's some amalgamation of all these possibilities
+that were like slowly becoming possible
+over those years in between.
+And so I just think if there are people
+who get fulfillment out of solving problems,
+there's gotta be problems that will need to get solved
+in that world.
+We just can't necessarily articulate what they're gonna be.
+When I think about 50 years, the thing, okay,
+here's the thing that makes me the most excited in 50 years.
+So, okay, so it's, let's go back a little bit.
+Of course, this car is gonna fly for sure.
+Well, I don't know if I want that to fly.
+Okay, so it's like, imagine it's like the year 1400
+and we are worse scribes.
+So like we got to like read and write.
+We're like the literate 5% of Europe.
+And our bosses are rich people.
+Our bosses are these like lords and kings and stuff
+that like employ us.
+And we don't get to do the fun kind of writing.
+The thing that we're doing is we're copying religious texts.
+That's how we do it.
+And then we get to do a little fun stuff.
+So we get to do some illustration and a margin.
+We get to do some bookbinding.
+That's the part that brings us joy
+and lets us self-actualize a little bit.
+But our job is to copy rich people books.
+And then this guy Gutenberg comes along
+and makes the printing press.
+And then very soon there's like a few printing presses.
+And it's not the first one.
+Like the Ting Dynasty had this 700 years before
+but we're in Europe.
+So this is the first one in Europe.
+And our job starts to change a little bit.
+So we're not copying anymore.
+Now we're figuring out how do we use a printing press
+in order to mass produce the books that we used to copy.
+And there was actually some interviews with scribes back then.
+And one of the scribes was like, this is fantastic.
+I get to focus on bookbinding.
+That's the part that I like.
+And over the next 50 years
+there was more literature produced in Europe
+than was ever produced in Europe.
+So like in 50 years there's more literature
+than like a thousand years before.
+And the price of a book went down 100x.
+The volume of literature went up 100x.
+The world started to slowly awaken and becomes literate.
+And that took hundreds of years
+because you had to perform education,
+you had to get people off farms,
+you had to create a reason for people to be literate
+because they didn't really need to anymore.
+So that's like a cool thing.
+But I think the thing that that enabled was even crazier
+because without literacy there would be no renaissance.
+Because like the renaissance was like,
+a lot of it was like the exchange of printed pamphlets
+between like France and England and Italy.
+A lot of these were not handwritten.
+And then it enabled industrial revolution
+because with the renaissance there would be no industrial revolution
+and that enabled the second industrial revolution.
+And then that enabled us to be here
+and sit here with these fancy mics
+and this nice computer
+and these nice clothes that were not handmade, I think.
+And chat.
+And all of this started with just automation
+of the means of communication.
+And so the thing that I've been thinking a lot about
+is the thing that we're doing right now
+is we are in the beginnings of a process
+where the whole world is starting to awaken
+because they were able to build software for the first time.
+It's no longer that there's a small group of scribes
+and like computer programmers that build software.
+Now the entire world can do it.
+And this will take a little bit.
+But what does that enable?
+And I think the obvious thing is just personalized software.
+People can build all the software that should exist
+and that no one would be able to hire an engineer for it
+because no big company wants to build the software.
+But then what is our renaissance?
+What is our industrial revolution?
+And these things will happen over the next 50 years,
+the next 100 years.
+That's the thing that I'm really excited about.
+Like anyone being able to make software,
+what does that enable?
+And I don't know the answer.
+I think in part I hope it's humans reaching out into space
+and maintaining a huge diversity
+of different kinds of flavors of weird,
+of different communities throughout space.
+Which from an engineering perspective serves as a backup
+making human civilization resilient
+to our certain proclivities toward self annihilation.
+So making us more robust,
+the kind of any kind of catastrophic events that happen.
+But also maintaining the diversity of weirdos.
+Because I think the weirdos make human civilization awesome.
+All the different flavors of people and ideas.
+And then we just keep expanding spatially
+and in the realm of ideas.
+And so all kinds of crazy stuff will happen.
+We can't possibly imagine given large amounts of space
+and large number of weirdos.
+Maybe it's something like everyone being able
+to write software makes it such that the efficiency
+of the economy overall tends to like 100% efficiency.
+Because there's a lot of stuff that's inefficient right now.
+A lot of it's driven by bad communication
+and kind of like us having to communicate and stuff.
+And maybe when that happens there's some lex in the future.
+And you're like, I actually want to rock it
+and I want to go start a little thing
+and we're a bit around Jupiter.
+And you can just essentially world that into existence.
+Because the cost of that is so low
+because everything is so efficient.
+And that lets future lex be future lex in space.
+Yeah, and that would be God forbid trillions
+of lexes with their rockets and just keeps scaling
+and scaling and scaling.
+And I can't wait to see what kind of engineering
+problems that presents.
+And I'm really grateful that the two of you
+are building the things you're building,
+you're building the future.
+And I'm grateful that you would have this conversation
+with me today.
+Thanks for having us.
+Yeah, thank you.
+Thanks for listening to this conversation with Boris Cherny
+and Caitlin Les.
+To support this podcast please check out our sponsors
+in the description where you can also find links
+to contact me, ask questions, give feedback and so on.
+And now let me leave you with some words
+from the great Don Knuth.
+From I think 30 years ago, quote,
+science is what we understand well enough
+to explain to a computer.
+Art is everything else we do.
+Thank you for listening and hope to see you next time.
