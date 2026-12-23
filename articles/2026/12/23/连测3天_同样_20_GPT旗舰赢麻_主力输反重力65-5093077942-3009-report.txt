@@ -1,0 +1,318 @@
+Timestamp: 2026-12-23T20:56:26+08:00
+Title: 连测3天！同样$20，GPT旗舰赢麻，主力输反重力65%？
+Status: success
+
+**PART 1. Author's Map**
+
+1. **Core Thesis**
+在同为每月20美元的订阅价格下，GPT-Plus与Gemini Pro（反重力平台）各具优势：GPT-Plus在“高阶旗舰模型”（多出约40%用量）和“超轻量模型”（多出约4倍用量）上给出的可用Token总量显著占优；而在“日常处理主力模型”档位上，Gemini Pro给出的用量则大幅领先GPT-Plus 60%以上。
+
+2. **Evidentiary Base**
+*   **硬核实测数据（Hard Data）**：历时3天、跑完44轮实测，通过CodeX后台1%精度追踪输入/输出Token及消耗掉量，并经过日历复盘与盲测校准。
+*   **时间窗口与单价测算（Hard Data）**：实测GPT-Plus每周可提供约6.4个5小时窗口（比Gemini Pro的4个窗口多约60%），并给出了7个主力模型在不同场景下的三段单价与月度可用Token量表格。
+*   **第三方言论验证（Precedent/Data Verification）**：验证了X上Type-O关于最新GPT-6.3S-TRA模型用量为老款6.2S-TRA 3倍的说法属实。
+*   **API官方定价折算（Hard Data/Analogy）**：将两家订阅的月可用量按官方API价格折算为美元数（GPT旗舰款约锁死在500美元API价值，Gemini工整地折合为516美元与172美元）。
+
+3. **Logical Warrant**
+*   **定量归纳与推演（Induction & Deduction）**：通过测定“高思考模式掉量快是因为思考输出了更多Token而非单价惩罚”这一物理事实，建立以“5小时窗口数 × 窗口内最高Token限额 × 场景缓存命中率”为核心的用量计算模型。
+*   **分级对比逻辑（Categorical Comparison）**：将模型划分为旗舰档、日常主力档、超轻量档三级，在相同假设条件（如95%缓存强对话、每月4.3周）下进行同生态横向比对，从而得出不同工况下的最佳性价比解。
+
+4. **Stated Scope**
+*   **使用假设界定**：限定于每月20美元档位个人订阅套餐；假定对话场景为“95%缓存强对话”；每月份换算按4.3周标准推算。
+*   **数据精度免责**：明确指出GPT后台仅提供1%整数精度，数据属于估算级（个体单价可能存在两成左右微小误差），强调“差几个点别当真，差几成才算数”。
+
+5. **Implicit Opponent**
+认为“某一家的20美元订阅在所有场景下都绝对碾压另一家”的单一视角持持有者，或直觉性认为“GPT高思考模式在偷偷扣减后台单价/画大饼”的怀疑论用户。
+
+6. **Intended Takeaway**
+引导AI开发者与重度用户进行按需精准消费：80%时间写代码、跑Agent等日常主力工作优先选Gemini Pro（用量多60%以上）；若需要极限旗舰推理或处理超大文件/海量杂活，选GPT-Plus（旗舰认准6.3 Astra，简单活认准6.Luna）。
+
+---
+
+**PART 2. Hostile-But-Very-Fair REVIEW**
+
+1. **Steelman**
+作者通过长达3天、44轮的严谨实测，克服了平台后台数据精度不足（仅1%）的限制，建立了一套基于时间窗口、Token单价及API价值折算的量化评估模型。不仅揭示了高思考模式的真实消耗机制，还精细化地按旗舰、主力、轻量三档拆解了两大平台的实际性价比差异，为用户提供了极具操作价值的动态选型指南。
+
+2. **Weakest Link**
+整个性价比评估的核心基石建立在“95%缓存强对话”这一极其理想化的使用场景假设上，且依赖于精度较粗的倒推计算。
+> 引用原文：“CodeX后台只给1%整数精度，没法向反重力那样直接读到小数点后需几位……GPT这边是估算级……换算难免有误差。”
+**失效推演**：如果真实用户的实际工作流并非高重复性的长上下文对话（例如缓存命中率仅为20%-30%的随机短问答），或者CodeX的1%截断误差在多轮累加后产生系统性偏移，那么基于95%缓存算出的“GPT轻量档给百亿Token”或“旗舰档多4成”的结论将彻底解体，其估算出的API美元价值也会大幅缩水。
+
+3. **Evidence Audit**
+*   **忽略实际作息约束**：推算GPT-Plus每周能用“6.4个5小时窗口”，这是基于理论极限不间断触发的算法。现实中人类用户存在睡眠与工作间歇，根本无法完整利用6.4个窗口，实际可用窗口数远低于理论值。
+*   **剔除 Gemini 赠送额度**：作者在对比中直接将“Gemini反重力平台赠送的独立额度”排除在外（“不算进来”），这人为降低了Gemini Pro生态的实际附赠价值。
+*   **API定价溢价错位**：将订阅套餐用量按官方API定价折算为美元价值（如500美元），忽略了API定价本身包含厂商的商业策略溢价，API定价高并不等同于用户获得的实际计算效用高。
+
+4. **Hidden Premises**
+*   **假设一：Token数量等同于工作产出**。作者假设“给的Token多”就等于“更划算”，隐含了各家模型的单位Token质量与解决问题效率完全相同的假设。
+*   **假设二：用户能够且愿意频繁切换模型**。选型建议要求用户在6.3 Astra、6.Luna、Gemini Pro之间根据任务难度精确分流，假设了用户具备极高的工作流调度能力且无切换成本。
+*   **假设三：平台限额规则具有长期稳定性**。假设测试期间测得的6.4个窗口和三倍用量是长期的固化规则，忽视了AI厂商随时可能进行的后台动态调速（Throttling）。
+
+5. **The Blind Side**
+*   **模型输出质量与“废Token”率**：盲目追求轻量模型（如6.Luna）近百亿Token的体量，忽视了轻量模型在复杂任务中可能产生的高幻觉率与代码错误率。如果一个简单任务因为模型智商不足需要反复重试3-4次，其消耗的“有效Token”性价比将呈断崖式下跌。
+*   **上下文上限与延迟（Latency）**：只统计了Token总量，未引入吞吐速度（Tokens/second）和最大上下文维持能力对实际Agent或编程体验的影响。
+
+6. **One Hit Kill**
+如果将测试条件还原为真实人类作息（每日仅能有效利用1-2个5小时窗口）且缓存命中率降至现实的30%以下，GPT-Plus在旗舰档和轻量档上建立的“用量优势”，是否会被Gemini Pro更稳定的日常主力档直接抹平甚至逆转？
+
+7. **What Would Settle It**
+设计一个标准化的自动化Agent工程测试（如完成100个真实GitHub Issue修复），在固定作息时间模拟下连续运行一个月，不人为挂载95%缓存假设，直接统计两家20美元账户在达到相同任务完成率（Pass@1）时所耗费的真实天数与额度耗尽频率。
+
+---
+
+<Mermaid_Diagram>
+graph TD
+    %% Base Styles
+    classDef mainNode fill:#FFF9C4,stroke:#FBC02D,stroke-width:2.5px,color:#333333;
+    classDef dataNode fill:#E3F2FD,stroke:#1E88E5,stroke-width:1.5px,color:#0D47A1;
+    classDef gptNode fill:#E8F5E9,stroke:#43A047,stroke-width:1.5px,color:#1B5E20;
+    classDef geminiNode fill:#EDE7F6,stroke:#7E57C2,stroke-width:1.5px,color:#311B92;
+    classDef recNode fill:#FFF3E0,stroke:#FB8C00,stroke-width:2px,color:#E65100;
+    classDef reviewNode fill:#FFEBEE,stroke:#E53935,stroke-width:2px,color:#B71C1C;
+
+    Root["💡 20美元/月 AI订阅性价比实测: GPT-Plus vs Gemini Pro"] ::: mainNode
+
+    subgraph SG1["🔬 实测方法与基准数据 Methodology & Benchmarks"]
+        direction TB
+        M1["44轮跑测 + CodeX 1%精度监控"] ::: dataNode
+        M2["GPT-Plus每周约6.4个5小时窗口<br/>(Gemini固定4个，多约60%)"] ::: dataNode
+        M3["高思考模式掉量快是因为<br/>思考输出了更多Token(非单价惩罚)"] ::: dataNode
+        M1 --> M2 & M3
+    end
+
+    subgraph SG2["📊 三大档位Token用量对比 Tier Comparisons"]
+        direction TB
+        T1["旗舰档 (Flagship)<br/>GPT 6.3S-TRA (4.43亿)<br/>vs Gemini (3.13亿)<br/>👉 GPT多出40%+"] ::: gptNode
+        T2["日常主力档 (Mainstay)<br/>Gemini Pro (7.58亿)<br/>vs GPT 6.2/6.1 (2.52-3.87亿)<br/>👉 Gemini多出60%+"] ::: geminiNode
+        T3["超轻量档 (Lightweight)<br/>GPT 6.Luna (99.44亿)<br/>vs Gemini (25.02亿)<br/>👉 GPT多出约4倍"] ::: gptNode
+    end
+
+    subgraph SG3["🎯 场景化选型指南 Actionable Recommendations"]
+        direction TB
+        R1["80%时间写代码 / 跑Agent<br/><b>首选 Gemini Pro</b><br/>(主力档用量多60%+附赠额度)"] ::: recNode
+        R2["重度旗舰推理 / 海量杂活<br/><b>首选 GPT-Plus</b><br/>(旗舰认准6.3 Astra，轻量选6.Luna)"] ::: recNode
+    end
+
+    subgraph SG4["🚩 批判性审视 Hostile-But-Very-Fair Review"]
+        direction TB
+        CR1["最薄弱环节:<br/>依赖 CodeX 1%粗精度 + 95%高缓存假设"] ::: reviewNode
+        CR2["盲区与隐性假设:<br/>忽略作息极限(无法用满6.4窗口)<br/>且预设Token量等同于输出质量"] ::: reviewNode
+        CR3["一击致命质疑:<br/>若降至真实作息与低缓存率，<br/>GPT旗舰/轻量优势是否瞬间荡然无存？"] ::: reviewNode
+        CR1 --> CR2 --> CR3
+    end
+
+    %% Linkages
+    Root --> SG1
+    SG1 --> SG2
+    SG2 --> SG3
+    Root -. "漏洞与盲区审查" .-> SG4
+
+    T1 & T3 -. "优势支撑" .-> R2
+    T2 -. "优势支撑" .-> R1
+
+    %% Subgraph Styling
+    style SG1 fill:#F5F5F5,stroke:#BDBDBD,stroke-width:1.5px;
+    style SG2 fill:#FAFAFA,stroke:#9E9E9E,stroke-width:1.5px;
+    style SG3 fill:#FFF8E1,stroke:#FFE082,stroke-width:1.5px;
+    style SG4 fill:#FFEBEE,stroke:#EF9A9A,stroke-width:2px;
+</Mermaid_Diagram>
+
+<Diagram_JSON>
+{
+  "groups": [
+    {"id": "g1", "label": "实测结论 (Benchmarking)"},
+    {"id": "g2", "label": "选型指南 (Recommendations)"},
+    {"id": "g3", "label": "批判审查 (Critical Review)"}
+  ],
+  "nodes": [
+    {"id": "n1", "label": "20美元/月 GPT-Plus vs Gemini Pro", "group_id": "g1"},
+    {"id": "n2", "label": "旗舰/超轻量档: GPT-Plus领先40%-4倍", "group_id": "g1"},
+    {"id": "n3", "label": "日常主力档: Gemini Pro领先60%+", "group_id": "g1"},
+    {"id": "n4", "label": "写代码/跑Agent首选 Gemini Pro", "group_id": "g2"},
+    {"id": "n5", "label": "重推理/海量杂活首选 GPT-Plus", "group_id": "g2"},
+    {"id": "n6", "label": "依赖1%粗精度与95%高缓存假设", "group_id": "g3"},
+    {"id": "n7", "label": "忽略人类作息极限与Token质量差异", "group_id": "g3"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n2", "label": "旗舰/轻量对比"},
+    {"from": "n1", "to": "n3", "label": "日常主力对比"},
+    {"from": "n3", "to": "n4", "label": "指导选型"},
+    {"from": "n2", "to": "n5", "label": "指导选型"},
+    {"from": "n1", "to": "n6", "label": "前提质疑"},
+    {"from": "n1", "to": "n7", "label": "盲区质疑"}
+  ]
+}
+</Diagram_JSON>
+
+Content:
+魔箭箭帶你想錢用AI
+今天是大家吹攻的GPT-PULAS用量實測
+外加和加密奈Pro的同口禁應和對比
+好時三天
+終於把CodeX測完太晚了
+連這三天跑了44輪
+還過了日據附省和盲測教業
+數據穩得很
+先數結論
+同樣花20美元一個月
+其價和輕量GPT給得多
+日常處理黨反重力精密耐給得多
+先看GPT-PULAS這邊
+CodeX後台值給1%整數精度
+沒法向反重力那樣直接讀到
+小數點後需幾位
+所以我分別盟關輸入
+還則核輸出
+反對三種單價
+GPT這邊是孤算級
+個別單價物差異兩成
+反重力是精確值
+差幾個點別當真
+差幾成才算數
+我還拿敲高思考
+當符合了四輪重推理題
+思考佔7到8成
+一測掉百分之12.04
+實測剛好掉百分之12
+結論很明確
+開高思考完全不給單價
+掉的快純粹是因為思考多圖了偷懇
+測完7個主力模型
+先看兩個關鍵規律
+第一
+全息幾個模型定價結構很接近
+換存讀約0.5到1折
+輸出含4考約4.3到5.4倍
+第二
+也是最影響總量的核心差距
+反重力依舊精確4個5小時窗口
+IGPT-PULAS
+實測依舊能給到約6.4個5小時窗口
+合設區數據一對比完全穩和
+Ready的6.45
+Get up6.40
+大家錯出來都穩在6.4個左右
+一週能用的5小時窗口數
+比反重力多約6成
+7個模型的具體3段單價
+直接看屏幕表格
+這裡順便幫大家驗了個真
+Type-O在X上說
+新款GPT-6.3S-TRA
+在付費套餐裡
+給了之前S-TRA型號3倍用量
+測完一看
+老款6.2S-TRA單價還真是6.3
+S-TRA的約3倍
+就回算驗證了Type-O的3倍用量
+正沒化大餅
+用旗艦無腦選最新6.3S-TRA就完事了
+又強又多給3倍量
+旗艦換算成5小時
+每週每月可用偷肯量
+每週按6.44個窗口
+每月與反重力對其按4.3就推散
+先看場景
+輕量款GPT-6露娜
+一個月99.44億
+幾乎幹到百億
+GPT-6.1TRA一個月10.44億
+收耳三兄弟幾乎完全其平
+都在7.52到7.58億
+最新旗艦6.3S-TRA
+一個月4.43億
+老款6.2S-TRA只有1.52億
+再看場景幣
+輕量款6露娜一個月高達38.38億
+主力6.2收耳一個月
+2.74億
+6.1收耳2.75億
+幾乎打平
+6收耳和6.1TRA稍省
+在3.46到3.87億
+最新旗艦6.3S-TRA一個月1.62億
+老旗艦6.2S-TRA只有0.55億
+終點來了
+同樣花20美元一個月
+GPT-Plus和加盟內pro到底誰
+給的更多
+第一
+這裡GP繁重力的GMNIC
+它領送的獨立科樂核度很少
+月20美元左右
+不算進來
+第二
+按旗艦
+主力
+輕量定位大距對應
+同一案百分之九十五幻存強對話
+每月4.3週直接看總表
+先看旗艦的
+6.3S-TRA 4.43億
+對比開本3.13億
+GPT-Plus直接多出4成多
+到了日常主力檔
+花封瞬間繁轉
+2.52億對比6.2
+3.7.58億
+那樣多出6成多
+就算GPT換成6.1TRA
+依然低於那樣
+單看得了
+主力檔加盟內pro明顯更划算
+最後看輕量檔
+6.99.44
+一對比開這件25.02億
+拉開月4倍差距
+像不要錢一樣
+錢體是活夠簡單
+順手把兩家的月可用量
+都按官方API價
+就算成美元看一眼
+先看GPT-Plus
+不同模型
+場景換算出來不太一樣
+最新旗艦6.3
+Astra幾乎所死在500美元上下
+主力6.2
+3.2穩在210美元左右
+輕量6Luna高緩存6划算
+整體在160-184美元
+反觀繁重力加盟內這邊
+不管怎麼用
+都是機器公整的516美元
+和172美元
+這麼一對比
+其實我對GPT的數據
+有點沒自信
+畢竟後台只有100分之一進度
+換算難免有誤差
+但大盤不會差太多
+如果新旗艦沒有3倍用量
+GPT-Plus所有模型的價值
+大概都在180美元左右
+最後總結
+同樣花20美元怎麼選最省錢
+第一
+百分之八十時間用
+主力模型寫代碼
+跑 agent
+優先選加盟內泡主用量
+整月多6成多
+海陵送Collode
+第二
+繼充旗艦右沙海量雜活
+GPT-Plus量更有優勢
+旗艦多4成多
+輕量4倍
+第三
+GPT-Plus實用建議
+旗艦認准6.3
+Astra
+簡單活和獨大文件
+7.6
+Luna
+今天的分享就到這裡了
+關注魔陣陣
+一起省錢用AI
