@@ -1,0 +1,1066 @@
+Timestamp: 2026-12-23T13:46:45+08:00
+Title: https://video.twimg.com/amplify_video/2135309292534382592/vid/avc1/1280x720/ntnLeWJFk9OrWONM.mp4
+Status: success
+
+---
+
+### PART 1. Author's Map (作者主张图谱)
+
+#### 1. Core Thesis (核心主张)
+现有的生成式大语言模型（LLM）并非通往通用人工智能（AGI）的正确路径；真正具备常识与泛化能力的人工智能，必须通过**联合嵌入预测架构（JEPA）**构建能够理解真实物理世界、并通过能量最小化（连续空间优化）而非纯前馈自回归进行“系统二”（System 2）决策与规划的**目标驱动型世界模型（World Model）**。
+
+#### 2. Evidentiary Base (证据基础)
+*   **数据效率对比（硬数据）**：4岁儿童在醒着约16,000小时中，通过视神经接收的视觉数据约为 $10^{14}$ 字节（相当于30分钟YouTube上传量），与当前最大LLM消耗的20万亿词文本字节数相当；但儿童/动物具备人类水平的物理常识与极快的新任务适应力，而LLM仍无法掌握基本物理常识。
+*   **莫拉维克悖论 Moravec's Paradox（学术共识/历史先例）**：AI可以轻松完成下棋、写代码、通过律考等高难度符号推演任务，却难以重现猫狗或幼儿对物理世界的直觉理解与操作能力。
+*   **计算效率与物理约束（理论推理与数学归纳）**：在像素/高维符号空间预测未来视频或复杂真实世界（Generative Models）在数学上不可行（高维熵无法有效表达且会导致模糊）；纯强化学习（RL）试错效率极其低下。
+*   **实验原型（实验数据）**：iJEPA、V-JEPA 2.1 与 H-JEPA 在未经过三维标注的情况下自发涌现出深度感知、物体分割能力，并在模拟器（如蚂蚁迷宫）中实现了分层多级动作规划。
+*   **定义引用（权威名言）**：引用皮亚杰（Piaget）的理论：“智能不是你已知什么，而是你在面对未知时所采取的行动。”
+
+#### 3. Logical Warrant (逻辑授权/推理链条)
+*   **前提 1**：真实物理世界的绝大部分信息包含不可预测的随机细节（即高维熵）。
+*   **前提 2**：传统生成模型（Generative AI/LLM）试图预测每一个Token或像素，必定因试图拟合这些不可预测的细节而导致模糊或过度依赖庞大文本数据。
+*   **推理过程**：必须将预测过程从“高维观察空间”转移到“抽象表征空间”（Representation Space），通过 Encoder 丢弃不可预测的信息，仅对可预测的因果特征建模；同时利用隐式能量最小化（Optimization）替代简单前馈传播（Feedforward），才能实现真正的推理与规划（System 2）。
+*   **结论**：JEPA（联合嵌入预测架构）结合分层规划（H-JEPA）是实现通用物理智能的唯一可行路径。
+
+#### 4. Stated Scope (申明的适用范围)
+*   **适用领域**：物理世界感知、自主机器人控制、具备常识与长程规划能力的AI系统、复杂跨尺度物理/生物系统建模（如干细胞分化干预、工业发动机模拟）。
+*   **明确排除/限制**：自回归LLM仅适用于文本处理、代码生成、数学证明等可自动化验证的符号领域；LLM无法扩展为具备物理常识的通用人工智能（"LLMs are irrelevant for human-level AI"）。
+
+#### 5. Implicit Opponent (隐性对手)
+*   **硅谷 Scaling Law 信仰者**：认为只要无限堆叠计算量与文本数据量（LLM）就能在近期涌现出AGI的观点（如Sam Altman、Altman/Modi等人的预测）。
+*   **生成式AI/扩散模型范式**：在像素级/原始数据级做预测的视频生成或自回归模型（如Sora、各类Video Generation Models）。
+*   **无模型强化学习（Model-free RL）研究者**：过度依赖端到端试错的传统机器人强化学习范式。
+*   **AI末日论/威胁论者**：如Geoffrey Hinton与Yoshua Bengio等宣称智能等同于统治力、AI短期内将毁灭人类的观点（作者认为其混淆了智能与霸权）。
+
+#### 6. Intended Takeaway (预期目标)
+促使人工智能与神经科学界放弃生成式模型（Generative Models）、放弃纯自回归LLM及无模型强化学习，全面转向基于信息最大化（Information Maximization）与能量最小化优化（Energy Minimization）的联合嵌入预测架构（JEPA），构建真正具备物理常识的离线/在线分层世界模型。
+
+---
+
+### PART 2. Hostile-But-Very-Fair REVIEW (同行评审)
+
+#### 1. Steelman (最强表征)
+作者深刻洞察到了当前大语言模型（LLM）的本质缺陷：它们只是海量声明性知识的记忆与符号匹配机器（System 1），缺乏对真实物理世界因果律的深刻理解。作者提出的JEPA架构通过在“表征空间”而非“观察空间”进行预测，巧妙避开了高维连续空间中“不可预测细节”带来的计算不可行性与生成模糊问题；结合基于能量最小化的系统二（System 2）模型预测控制（MPC），为解决莫拉维克悖论、实现低数据消耗下的物理常识学习提供了高度自洽且极具前瞻性的理论蓝图。
+
+#### 2. Weakest Link (最薄弱环节)
+*   **核心依存命题**：
+    > *"Abandon generative models in favor of JEPA... Information content of a video is completely unpredictable... So the whole idea of using a generative model is actually a wrong idea."*
+*   **崩溃机制解释**：
+    整个论证完全建立在“生成模型必将失败，表征预测（JEPA）可以完全替代生成预测”这一假设上。然而，JEPA的核心难题在于**表征塌陷（Collapse）**与**信息过度丢弃**。如果在表征空间中丢弃了所谓的“不可预测细节”，系统如何保证这些被丢弃的细节在下游特定任务中不是关键信息（例如：微风吹动叶片的微小变化对风向判断至关重要）？一旦编码器错误地将“任务关键细节”归类为“无关熵”并予以滤除，JEPA的内部模型就会陷入过度抽象的空壳，导致其预测与规划在复杂的真实物理操作中全面失效。
+
+#### 3. Evidence Audit (证据审查与缺失)
+*   **选择性数据**：作者强调4岁儿童仅接收 $10^{14}$ 字节视觉数据即可学会物理常识，但完全忽略了数亿年生物进化在基因组中强行编码的先验神经网络结构（如内置的视皮层几何柱、本体系运动反射弧等）。将人类学习归结为纯粹的“离线无监督观察学习”，严重夸大了纯无监督学习的效率。
+*   **忽略反例**：近年基于自回归与生成式大模型在机器人控制（如RT-2、VLA模型）及复杂对弈（如AlphaZero/MuZero系统，其本身结合了树搜索/离散规划）中展现的强悍泛化能力被作者一笔带过并打上“Anti-planning”或“Hack”的标签，未提供严谨的量化对比数据证明JEPA在长程开放任务中的实际性能超越了端到端生成/强化学习范式。
+*   **实验局限**：文中展示的 H-JEPA 分层规划实验目前仅停留在极其简化的二维模拟器（如二维蚂蚁迷宫），完全未能证明其在真实世界高维非线性非连续接触物理（如液体倾倒、软体捏塑）中的扩展性。
+
+#### 4. Hidden Premises (隐藏的前提假设)
+*   **假设一**：系统二（System 2）的推理与规划必须在连续表征空间通过能量最小化（optimization）实现，离散Token空间的搜索（如Chain of Thought、MCTS）不是真正的规划。
+    *   *质问*：如果离散符号空间的推理/搜索在功能上等价于高维约束优化，凭什么断定LLM的链式思考只是“骗人的Hack”？
+*   **假设二**：信息最大化算法（如Siegreg、DINO）无需下游任务监督，就能自发学习到对所有未来物理任务都最佳的抽象层次。
+    *   *质问*：在缺乏具体任务目标引导时，编码器根据什么标准决定保留哪些维度、抛弃哪些维度？
+
+#### 5. The Blind Side (盲区与替代解释)
+*   **忽视语言作为高阶抽象载体的不可替代性**：人类之所以能开展跨越数年、极其复杂的社会与科学规划，高度依赖离散语言符号的强抽象能力。单纯依靠物理视觉世界模型，AI可能永远停留在“猫狗水平”的物理直觉，而无法跨越到真正的“人类水平通用智能”。
+*   **人为割裂生成与表征预测**：当今主流研究正趋向于将生成模型与表征模型融合（例如 Latent Diffusion / Latent World Models），作者将二者摆在非此即彼的绝对对立面，忽略了结合自回归Token表征与连续预测的混合范式。
+
+#### 6. One Hit Kill (致命一击)
+在没有下游具体任务指导的预训练阶段，JEPA通过信息最大化强行丢弃了所有“不可预测的随机细节”。那么，**当一个全新的下游任务依赖于被丢弃的微小物理细节时，一个无法解码还原回原始观察空间的JEPA世界模型，如何在不重新训练整个特征提取器的前提下提供正确的决策表征？**
+
+#### 7. What Would Settle It (如何最终裁决)
+设计一个**开放物理世界复杂机械臂零样本操作挑战赛**：在完全相同的物理数据集（如1,000小时机器人多模态操作视频）与计算预算下，对比端到端生成式VLA模型与基于H-JEPA的模型预测控制系统。如果在面临未见过的异形工具操作、复杂摩擦力及液体/软体混合规划时，H-JEPA在成功率、数据效率和计算消耗上展现出数量级的优势，则作者的理论获胜；反之，若H-JEPA因过度抽象导致操作失误，则证明其范式存在根本缺陷。
+
+---
+
+### PART 3. Mermaid Diagram
+
+<Mermaid_Diagram>
+graph TD
+    subgraph SG1["🔴 传统AI范式缺陷 (Current LLM Limitations)"]
+        direction TB
+        LLM_Feedforward["LLM / 自回归范式: 纯前馈 propagation (System 1)"]
+        LLM_Data["依赖海量文本 (20T Tokens), 无法理解真实物理世界"]
+        LLM_Generative["生成式模型 (Generative Models): 试图在像素/观察空间预测一切"]
+        LLM_Failure["致命缺陷: 高维随机熵不可预测 => 结果模糊/计算不可行/极度缺乏常识"]
+        LLM_Feedforward & LLM_Data & LLM_Generative --> LLM_Failure
+    end
+
+    subgraph SG2["🟢 核心理论解决方案 (JEPA & Energy Minimization)"]
+        direction TB
+        JEPA_Core["JEPA 架构: 联合嵌入预测架构 (Joint Embedding Predictive Architecture)"]
+        JEPA_Rep["表征空间预测: 在抽象层预测，丢弃不可预测的随机熵"]
+        System2["系统二推理 (System 2): 通过能量最小化/优化 (Optimization) 进行决策"]
+        InfoMax["训练机制: 信息最大化 (VICReg / Siegreg / Distillation) 消除表征塌陷"]
+        JEPA_Core --> JEPA_Rep
+        JEPA_Rep --> System2
+        InfoMax -- "防止 Collapse" --> JEPA_Core
+    end
+
+    subgraph SG3["🟣 分层世界模型与规划 (H-JEPA & Model Predictive Control)"]
+        direction TB
+        WorldModel["世界模型 (World Model): Predicts S(t+1) from S(t) and Action A"]
+        H_JEPA["分层 JEPA (H-JEPA): 多时间/空间尺度抽象预测"]
+        MPC["模型预测控制 (MPC): 在表征空间搜索最佳 Action 序列"]
+        Robotics["实现能力: 零样本三维感知 / 物体分割 / 长程路径规划 (如蚂蚁迷宫)"]
+        WorldModel --> H_JEPA --> MPC --> Robotics
+    end
+
+    subgraph SG4["⚔️ 批判性审视 (Hostile-But-Very-Fair Review)"]
+        direction TB
+        HR_WeakLink["最薄弱环节: 放弃生成模型导致关键细节丢失"]
+        HR_WeakLink_Detail["若编码器错误滤除'微小但关键'的物理细节，JEPA 规划将在真实世界失效"]
+        HR_EvidenceAudit["证据审查: 忽略基因组先验知识；实验局限于低维模拟器"]
+        HR_HiddenPremise["隐藏前提: 认为离散符号空间的 Search/CoT 不是真正的规划"]
+        HR_OneHitKill["致命一击: 面对依赖微观细节的新任务时，无解码能力的 JEPA 如何自适应？"]
+        HR_WeakLink --> HR_WeakLink_Detail
+    end
+
+    %% Wiring Core Thesis Flow
+    LLM_Failure -- "必须抛弃生成范式" --> JEPA_Core
+    System2 -- "驱动" --> WorldModel
+    Robotics -- "对比反衬" --> LLM_Failure
+
+    %% Wiring Review Connections
+    JEPA_Rep -. "批判指向" .- HR_WeakLink
+    Robotics -. "批判指向" .- HR_EvidenceAudit
+    System2 -. "批判指向" .- HR_HiddenPremise
+    JEPA_Core -. "批判指向" .- HR_OneHitKill
+
+    %% --- Node Styles ---
+    classDef llmNode fill:#FFCDD2,stroke:#E53935,stroke-width:2px,color:#B71C1C
+    classDef jepaNode fill:#C8E6C9,stroke:#43A047,stroke-width:2px,color:#1B5E20
+    classDef hjepaNode fill:#E3F2FD,stroke:#1E88E5,stroke-width:2px,color:#0D47A1
+    classDef reviewNode fill:#FFF59D,stroke:#FBC02D,stroke-width:2px,color:#F57F17
+    classDef reviewDetail fill:#FFFDE7,stroke:#FBC02D,stroke-width:1.5px,color:#333333
+
+    class LLM_Feedforward,LLM_Data,LLM_Generative,LLM_Failure llmNode
+    class JEPA_Core,JEPA_Rep,System2,InfoMax jepaNode
+    class WorldModel,H_JEPA,MPC,Robotics hjepaNode
+    class HR_WeakLink,HR_EvidenceAudit,HR_HiddenPremise,HR_OneHitKill reviewNode
+    class HR_WeakLink_Detail reviewDetail
+
+    %% --- Subgraph Background Styles ---
+    style SG1 fill:#FFEBEE,stroke:#EF5350,stroke-width:2px,color:#C62828
+    style SG2 fill:#E8F5E9,stroke:#66BB6A,stroke-width:2px,color:#1B5E20
+    style SG3 fill:#E3F2FD,stroke:#42A5F5,stroke-width:2px,color:#1976D2
+    style SG4 fill:#FFFDE7,stroke:#FBC02D,stroke-width:2.5px,color:#F57F17
+</Mermaid_Diagram>
+
+---
+
+### PART 4. Compact Conceptual Map
+
+<Diagram_JSON>
+{
+  "groups": [
+    {"id": "g1", "label": "LLM局限"},
+    {"id": "g2", "label": "JEPA世界模型"},
+    {"id": "g3", "label": "批判审视"}
+  ],
+  "nodes": [
+    {"id": "n1", "label": "LLM/生成式AI: 前馈自回归, 缺乏物理常识", "group_id": "g1"},
+    {"id": "n2", "label": "JEPA架构: 表征空间预测, 抛弃随机熵", "group_id": "g2"},
+    {"id": "n3", "label": "System 2: 能量最小化与约束优化", "group_id": "g2"},
+    {"id": "n4", "label": "H-JEPA: 分层规划与模型预测控制", "group_id": "g2"},
+    {"id": "n5", "label": "细节丢失风险: 抽象表征可能忽略关键细节", "group_id": "g3"},
+    {"id": "n6", "label": "致命质疑: 无解码能力的JEPA如何应对微观细节任务？", "group_id": "g3"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n2", "label": "范式转换"},
+    {"from": "n2", "to": "n3", "label": "支撑"},
+    {"from": "n3", "to": "n4", "label": "实现"},
+    {"from": "n2", "to": "n5", "label": "衍生缺陷"},
+    {"from": "n5", "to": "n6", "label": "推导出"}
+  ]
+}
+</Diagram_JSON>
+
+Content:
+I thought you were going to keep it short, OK?
+Well, the golden paper word that you mentioned,
+this was basically a big dinner party in New York.
+And the big part there is that I got to meet Peter Gabriel,
+who is also an honorary of that thing.
+He's a kind of teenage hero of mine.
+I was a big fan of progressive rock.
+OK.
+Enough about me.
+Let's talk about world models.
+OK, AI sucks.
+And you all know this because many of you are neuroscientists
+and you observe how fast animals and humans can learn
+and how slowly machines learn or how many trials or samples
+they need to learn anything useful.
+And also the fact that current AI systems can do amazing things
+like write code, pass the bar exam, proof theorems, et cetera.
+But they can't do what a ten-year-old can do the first time
+he was.
+He was them.
+They can't learn to drive a car in 20 hours of practice
+like most teenagers.
+They basically don't understand the real world.
+And people have a hard time really understanding the fact
+that manipulating language and discrete symbol sequences
+is actually way simpler than understanding the real world.
+And so that creates this huge gap where
+when you talk to some of the more starry-eyed people
+in Silicon Valley, they say, well, we're
+going to reach superintelligence next year.
+We're going to have a country of geniuses in the data center.
+It should have happened by now, by the way,
+because that was claimed by Darwin Modi two years ago.
+And if you talk to people in computer vision, robotics,
+and authoritarian neuroscience, they tell you, like,
+absolutely no way hell this is going to happen,
+because we're so far from having AI systems
+that understand the real world.
+So I think this is really where the problem is.
+And we can take a lot of inspiration from both neuroscience
+and cognitive science.
+It's been sort of a constant inspiration for me
+going back to commercial nets, which obviously
+are inspired by who went with all 1962.
+So how do we get machines to acquire common sense
+and learn mostly in sort of a self-supervised manner,
+like humans?
+And never mind humans, just cats and dogs.
+We don't have robots that are nearly as good as a house cat
+to understand its own physics and interaction
+with the physical world.
+And it's a well-known issue in robotics.
+It's called the Moravec paradox, right?
+The fact that there are all those seemingly complex tasks,
+intellectual tasks that computers can do quite well.
+And then every day tasks that most animals can accomplish,
+we can reproduce with AI.
+And we're still bumping into that paradox.
+Bumping into that paradox.
+So what kind of research can we get, particularly
+from cognitive science?
+We're under the impression, because of the success of AI,
+that AI, current LLMs, are super intelligent.
+But they really know that smart.
+They can accumulate a huge amount of declarative knowledge
+and regurgitate it at the right time.
+For some nowadays, like code writing and mathematics,
+they can basically refine themselves by generating
+a piece of code, testing if it does the right thing,
+and then refining it, et cetera.
+You can do this with math as well.
+So that's two domains where you can have
+what people have called recursive self-improvement.
+But it doesn't really work for anything else,
+unless you can simulate it accurately.
+So endosystems are not really intelligent.
+They appear very useful, but they're not intelligent
+in a sense that they don't come up with new ideas.
+They just regurgitate existing ones,
+and they combine existing ones.
+So I think this quote, which is apocryphal,
+you never actually said this explicitly,
+but he was people who wrote about his work, basically,
+said this is what he said.
+So I love this quote.
+Intelligence is not what you know.
+It's what you do when you don't know.
+So you're facing a new situation.
+You've never been trained to handle that situation,
+but you can use the power of your mind
+to figure out what to do.
+And humans do this, animals do this too.
+AI systems, not really.
+At least not yet.
+So really, the way we should measure intelligence
+is not by measuring how many skills the AI system is acquired,
+or what questions, how many questions he can answer,
+because that's just a community knowledge, existing knowledge.
+But it's more like how fast can a system learn a new task?
+And can it actually accomplish new task zero shot
+without being trained?
+So perhaps it's useful to get some inspiration
+from human learning at a very high level.
+This is not like no, no, a science level,
+but more the sort of cognitive science level.
+Figure out how do babies learn basic
+ideas about the world, about how the world works.
+In the first three months, it's probably mostly
+by observation, because babies can gesticulate,
+but they can't really sort of affect the world themselves.
+But they still acquire a lot of basic concepts
+about the world, like object permanence,
+and the difference between animate and inanimate objects.
+And the fact that objects have natural categories
+like tables and chairs are different.
+They don't know the names of it,
+but they really know those are different categories.
+And then it takes a while, like nine months roughly,
+for babies to learn about intuitive physics, like gravity.
+So if you show the scenario here at the bottom
+of a little card that is pushed off a platform
+and appears to float in the air,
+six months old baby will just look at it like everything else.
+A ten month old will be extremely surprised
+and look like the little girl on the right.
+Because by that time, the baby has learned
+that objects are supposed to fall,
+and this one doesn't fall.
+So, I co-authored where really this was written very manually
+mostly, but this paper,
+it manually is called into sciences.
+They put together that chart, I show at the top.
+Jitterna Malik is a very prominent computer vision researcher
+who is working on robotics and former colleague from META,
+both of them, about really what AI should be about.
+And what is intelligence?
+So it's the ability to accomplish new tasks,
+solve new problems with no prior training,
+go minimal training.
+And the phrase artificial general intelligence
+makes no sense because human intelligence
+is very highly specialized.
+We get the impression that human intelligence is general,
+but really, it's not.
+You can go to a local toy store and buy a cheap toy
+for $30 that would be to a chest.
+Is it smarter than you?
+No, but it's better than you at chess.
+And so the idea that intelligence is a linear scale
+on which you can rank every entity is nonsense.
+Also, the idea that, necessarily, if you are smarter
+by whatever definition you have,
+you're going to dominate or destroy or extinguish
+other smart entities, which some very prominent Canadian scientists
+that our friends or mine have been claiming,
+that's also nonsense, okay?
+Let's see our friends with them, okay?
+But we disagree on this question.
+I'm talking about Jeff in Benjo, obviously.
+So it's nonsense because a virus is way
+stupider than you and can still kill you, right?
+So intelligence is not like the be-all and all criterion
+of superiority or dominance or anything like that.
+Okay, there's no question that machines will eventually
+surpass humans, it's not going to be next year.
+It's not going to be five years.
+It's probably going to take a while.
+There's a few conceptual breakthroughs that we need
+to get to, perhaps with the help of neuroscientists.
+But it's not what Silicon Valley is claiming
+because they need to claim that because they have trained
+dollar IPOs and so they need to promise the mood.
+But one piece of evidence that we're not going to get
+to human level AI by scanning our petalems
+is that petalems are pre-trained
+on publicly available text.
+And that's roughly 20 trillion words.
+20,000 trillion words, sorry, 2 times 10 to the 13 words.
+You turn this into tokens, that's roughly 3, 10 to the 13 tokens.
+Each token is about 3 bytes, so that's roughly 10 to the 14 bytes.
+It would take half a million years, probably, for any of us to read through this.
+A human child, a four-year-old, has been awake for about 16,000 hours.
+Which, by the way, the very small amount of video is about 30 minutes of YouTube uploads.
+We have 2 million optical nerve fibers carrying roughly about 1 byte per second to the brain, when our eyes are open.
+And so, do the arithmetic and the data value, a four-year-old has seen roughly 10 to the 14 bytes,
+feeding to the visual cortex.
+It's about the same amount, and so that tells you, of course, visual data is
+highly redundant, although it's already highly compressed, on the woman-inetic nerve fibers,
+from the 60 million photosensors, but it's highly redundant.
+But in fact, that's what you want.
+If you want a learning system to learn anything about a piece of data, that data has to have redundancy.
+If it doesn't have redundancy, it's nothing you can learn.
+So, anyway, for your oldest scene, as much data as the biggest LLMs of today,
+and that tells you where you're never going to get to human level AI by just carrying up LLMs,
+there's other reasons we're never going to get to that level.
+And those are maybe more interesting, be more interesting.
+It's the type of inference that is produced, or that current neural net models are based on.
+So, the classical way to perform inference in the neural net is forward propagation.
+I've been a huge advocate of this, you know, claiming in the days where people were telling me that was stupid,
+that vision was mostly feed forward, which turns out it is, at least for fast perception.
+So, one process of inference is you run through a perception encoder,
+and then some prediction head, and you produce an output.
+That's forward propagation.
+That's computationally very limited.
+There's a lot of things that you just see cannot compute efficiently by just propagating forward
+to a bunch of layers of neurons.
+What is way more efficient, way more powerful computationally,
+is one in which the answer is not produced by forward propagation, but by optimization, by relaxation.
+And this idea is not new in neuroscience.
+You know, it's actually very old, but this example would be, you know, a hook-feel network, right?
+A hook-feel network, Nobel Prize-winning work from 1982.
+The way the neural net performs inference is by minimizing some energy function.
+And that's basically when I'm advocating, I think the blueprint of an intelligence system
+should perform inference by energy minimization.
+So, you observe the world that goes through some perception system that produces an idea of the state of the world,
+and then you imagine an action, and you feed this to a complicated neural net,
+that figures out if this action is a good action for the percept.
+And the inference process consists in figuring out, like, searching for a good action by optimization,
+that has by energy minimization, that minimizes this objective.
+Okay?
+So, the run boxes are variables.
+The boxes that are kind of have angles on one side and rounded on the other side are deterministic functions, neural nets.
+And then the square boxes are cost functions.
+They have an implicit scalar output that measures the compatibility between their inputs.
+They output zero if the inputs are compatible with each other, or some positive number, is they're not, okay?
+And that type of model is called energy-based model.
+Okay, so, observe the world, figure out, imagine an action, and then by optimization,
+figure out an optimal action that minimizes the objective.
+Inside the objective box, there can be some very complex neural net.
+And then once you have an optimal one, I'd put it to the environment.
+So, the first process is akin to what psychologists have called system one.
+You have an observation, or state, you produce an action without thinking really.
+The other one is more like system two.
+It's sort of deliberate thinking using the power of your mind to decide on an action to accomplish.
+So, LLMs are a system one.
+You can sort of chorus them if you squint to kind of do system two like thing,
+by basically forcing them to produce lots and lots and lots of tokens to produce an answer.
+That's called change of thought, change of thoughts.
+But it's a hack, really.
+And it implies that the thinking process takes place in symbol space,
+in things that you can write down that discrete symbols, or in language.
+And it's just not true.
+Most of thinking that humans and certainly all animals do has nothing to do with language.
+It's, you know, mental imagery, manipulating mental models, et cetera.
+You can think even if you can't speak.
+So, the joke, I would say, to an audience of neuroscientists,
+is that we do have an LLM in our head,
+and it's basically two or three modules, the Vernique area.
+It's about this big behind the ears that allows us to understand language.
+The block area, which is also about this big, that is just in front of it,
+that allows us to turn thoughts into language,
+and perhaps a little piece of the hippocampus,
+that's our associative factual memory.
+That's our LLM.
+But what about the pre-photo context?
+That's what makes us smart, and I don't think LLM is really addressed this.
+So, really the purpose is smart, and I don't think LLM is really addressed this.
+So, really the purpose here is to build AI systems that kind of can think.
+So, I've sort of had a whole bunch of ideas leading to this for the last couple of decades,
+and they kind of jelled into a more concrete idea around 2022.
+So, I wrote this paper, a past-awards autonomous intelligence,
+where I explained all of these concepts and said,
+like, here is where I think AI research will go over the next decade,
+where for years in, and we made all our progress in that past,
+if you want to look at those papers or other versions of this talk,
+you can scan this.
+It's a long paper.
+It would be mostly the same if I were you today, just with results.
+So, okay, so we're going to build systems that are called objective driven.
+In other words, systems where you give them an objective,
+and they accomplish this objective.
+They figure out a sequence of actions to accomplish the task.
+You give them in the form of a cost function they have to minimize.
+And for this, they need a world model.
+So, what is a world model?
+A world model is a module that, given the state of the world at time T,
+ST, and given an imagined action, A of AT, which could be a sequence,
+predicts the outcome of this action or sequence of actions,
+SP of T plus 1, okay, P for predicted.
+You feed that to the objective, and you see if the outcome accomplishes the task.
+You see the objective function value is low, meaning the task has been accomplished.
+Okay, and the system operates, as I said before, by searching for an action
+that minimizes the objective, according to the prediction of the world model.
+So, again, it's influenced by optimization, which is intrinsically more powerful than by forward propagation.
+And if you have a world model that can predict the next state from an action,
+you can apply it notoriously multiple time steps and predict the outcome of a sequence of actions.
+Okay, so you don't need to have like some gigantic world model that can predict.
+And now, in the future, you can sort of reuse the same hardware, if you want,
+and apply it multiple times.
+And so, this diagram, where you proceed the world, get some idea of the state,
+run your world model multiple times, so to aggressively propose a sequence of actions,
+and then try to figure out the sequence of actions that minimizes the task objective,
+but also satisfy a bunch of guardrail constraints to make sure that whatever the robot
+or the agent is doing is...
+I'm not going to hurt anyone.
+This is very classical in optimal control.
+People in engineers, control engineers,
+have been using this kind of idea for longer than a billion
+hours since the late 50s, at least in the USSR and early 60s
+in the West.
+This is called model predictive control.
+And some form of this is called model predictive control.
+So the basic architecture for this is not new at all.
+In fact, these guys invented backprop to backprop through time.
+But that's another story.
+And it's really the way we should build intelligent systems.
+That requires having world models.
+And really, the way we should build those systems
+is to make them power vehicles, so they
+can do our vehicle planning.
+All of the tasks that humans that we accomplish
+and it's true for many animals, we
+don't plan at one level.
+We plan at many levels of abstraction.
+If I want to plan, let's say I'm sitting in my office at NYU
+and I want to be in Paris tomorrow morning,
+I cannot possibly plan my entire trip
+in terms of elementary actions, which
+for a human would be muscle control every 10 milliseconds or so.
+There's no way I can do this, because it's too long.
+First of all, and second of all, I just
+don't have the information.
+I don't know if I'm working out the door of my building,
+if I'm going to encounter another pedestrian,
+which I'm going to have to avoid.
+Or I'm going to have to wait for a taxi.
+So I'll have to plan hierarchically, which
+means at a very high abstract level,
+I know I need to get to the airport and catch a plane.
+That's a two-action plan with an intermediate goal,
+which is being at the airport.
+So now I can tell the level below, how do I get to the airport?
+I mean, New York, so I go on the street and have a taxi.
+OK, now I have a set of rules being on the street.
+How do I get on the street?
+I walk to the elevator, push the button,
+and then work out the door.
+How do I get to the elevator?
+To start off from my chair, I open the door,
+walk to the elevator, avoid all the students,
+and push the button, et cetera, right?
+And then there is a point down below where standing up
+from my chair is OK, it's system 1.
+I don't have to think about it.
+I can't just, it's just a policy I kind of apply, probably.
+But for everything else, I need planning.
+And essentially, none of the AI systems
+that everybody is talking about today does planning.
+None.
+Including the people working on robotics, which is kind of crazy.
+So like you hear about those VLA visual language action
+models, and VLMs and VA world action models,
+they don't do planning.
+We are first one planning.
+They don't do planning.
+We are first one planning is the anti-planning.
+Or planning is the anti-arrale, which
+is why I've been saying 10 people for 15 years.
+Don't use the route.
+It just makes no sense.
+It's the cherry on the cake.
+It's so inefficient.
+OK.
+So how are we going to train those world models?
+So a very natural idea, which I've been working on for the last 20
+years and failing for the first 15 or those 20,
+is a train of generative model.
+It's very much the same model.
+It's a train of generative model.
+It's very much the same idea as LLMs.
+That LLMs have exploited.
+But it's based on, it's very similar to the concept
+in neuroscience of predictive coding, basically.
+So if a system is capable of predicting what's
+going to happen in a video, for example,
+it's going to have to understand a lot about the underlying
+nature of the world.
+That there are objects that can move independently,
+that the world is really emotional, things like that.
+You can learn this by just watching videos.
+And by predicting missing parts in a video,
+perhaps the future of that video.
+So the natural tendency is to use a generative model.
+Show a piece of a video to a system running to an encoder
+and then train a decoder to predict the reminder of that video,
+perhaps a condition by an action or something that you know.
+And that basically doesn't work.
+We've tried working on this many years ago.
+You get those blurry predictions.
+We tried all kinds of tricks to prevent this from happening
+gans and stuff like that.
+Doesn't really work.
+You can mitigate the issue by using very heavy latent variable
+models, like diffusion models and stuff like that, which
+is what all the video synthesis systems use.
+But essentially, it doesn't work.
+Why?
+Because most of the information content of a video
+is completely unpredictable.
+So if I take a video of this room,
+I put the camera to the left.
+I rotate the camera.
+I stop here in the middle.
+And I have the system continue the video.
+It will predict that we are in a conference room,
+and there are people sitting in chairs.
+There's no way it will predict what all of you look like.
+So if we train the system to make that kind of prediction
+at a pixel level, it cannot possibly make that prediction.
+So you say, OK, that's easy.
+We just predict a probability distribution.
+Have you tried representing a probability distribution
+in a high dimensional space of videos of several seconds?
+That's intractable, mathematically intractable.
+So the whole idea of using a generative model
+is actually a better idea.
+So one big lesson of this talk or take home message
+is abundant generative models.
+That makes me super popular and so you can really tell you,
+OK, so what are we going to replace this by?
+OK, so what are we going to do?
+We're going to replace this by JEPA.
+What does that mean?
+Joint embedding predictive architecture.
+I'm sure some of you have heard the term before.
+This is the term that I coined in that 2022 paper I told you about.
+So what you have here is two representations of two architectures.
+On the left generative architecture,
+you predict, you observe X, you observe A,
+and you predict Y from X and A. Think of A as an action.
+And so this would be kind of a generative one model.
+Most of the one models that you hear about,
+from Google, from NVIDIA, from physical detection,
+all of them from Wave, their own generative.
+JEPA is on the right, so the difference with JEPA
+is that you run both X and Y through encoders
+and you make the prediction at the representation level.
+OK, so what you hope is that the encoder of Y
+is going to eliminate some information from the input,
+which is not predictable.
+So what you get is a representation,
+which does not contain all the information about the input,
+but it contains the part that is predictable.
+And I would argue that this is the only part of the state of the world
+that you care about.
+If you can't predict it, you can't use it for anything.
+Sure, physicists, you call this entropy.
+So that's the basic idea of JEPA.
+Learn and abstract representation and train the system
+to make predictions inside that abstract representation space.
+And so it's not a generative model anymore.
+And training, JEPA, is where things become complicated,
+because training a generative model is super easy.
+We sell superventioning, either as an autoencoder
+or as a denoising autoencoder, another Montreal invention.
+You take an input, you corrupt it,
+and then you train some encoder decoder architecture
+to denoise to recover the original image.
+It's basically supervised learning, except you
+don't have a separate label to train from.
+It's just everything is from the input.
+Now, training a joint embedding architecture
+is much more difficult because it can collapse.
+For example, if I wanted to train a neural net
+to produce representations of images that are invariant
+to viewpoint, we take two images of, let's say, the same bird,
+and run both images through the encoder,
+and then force the output of the encoder
+to be identical.
+I want a semantic representation of objects
+that will objects are mathematically similar
+to have similar representation.
+If you just do this, the system is very happy to just completely
+ignore the input and produce a constant output,
+which minimises the loss.
+But of course, it doesn't do anything useful for you.
+In the context of a JAPA, with a predictor,
+it's kind of the same thing.
+If you take an image, corrupt it, or video,
+and mask a piece of it, and then train the system
+to just minimise the prediction error,
+you will get a collapse.
+So you need a way to prevent collapse prevention.
+Before I talk about how you do this.
+Let me justify a little bit more this idea of JEPA, in a sense that every way that we understand
+the world as humans or animals do that too, or as scientists, is that we find abstractions
+that allow us to make predictions, this is what we call a model.
+And those models do not capture the entire state of the system.
+Let me take a concrete example.
+If I give you a box, a close box with air, and I tell you I'm going to heat this box by 10 degrees Celsius Kelvin,
+you can predict exactly how the pressure will increase, right?
+This PV equals NRT, right? The ideal gas law.
+But the underlying mechanism is much more complex than that.
+It's molecules of air bumping into each other and bumping on the walls of the box.
+But we never simulate a macroscopic system in that way by simulating molecules of air bumping into each other.
+It's just impractical, it's too expensive, and it would be inaccurate anyway because we don't know like how the walls,
+the individual atoms or the walls of the box are vibrating.
+So that simulation would be pointless.
+So what do we do?
+We capture the relevant variables, things like pressure, volume, temperature, blah, blah, blah.
+And that's a representation of the state.
+And then we only keep the variables in that state that we can predict.
+And the rest, we call it entropy.
+And in fact, we do this all the time.
+So I could, in principle, model what happens in this room right now in terms of quantum field theory
+and run some gigantic quantum simulation and predict whether 30 seconds from now Guillaume was scratched his nose.
+OK.
+That's a self-fulfilling prophecy.
+But of course, that's completely impractical, right?
+So we never go to the bottom level with a full state description of an object to kind of make predictions.
+We invent abstractions from quantum fields to particles to atoms to molecules to
+in the living world proteins, organelles, cells, organisms,
+individuals, societies, ecosystems, et cetera.
+I forgot, like, organs, which I guess would be important for neuroscientists.
+But even between cells, between the organelles of biochemistry, the cells, and the brain,
+or parts of the brain, brain circuits, you already have three different fields of neuroscience.
+You have people like studying biochemistry of neurons and then people figuring out how neurons work
+and then people who are trying to figure out how does the whole system work when you put them together.
+So every field of science is a different abstraction level that allows us to describe reality
+and every level eliminates a lot of details and information about the level below,
+which is why chemists know a lot of things that physicists don't know.
+Even though, in principle, you can reduce chemistry to physics.
+So that's the idea of JEPA.
+You need to learn abstract representations to be able to make predictions,
+and if possible learn hierarchical representations using hierarchical JEPA,
+I'll tell you a little bit about this later.
+So what one model should be, are not similar, there are two accurate.
+You want to be inaccurate if you can.
+And you shouldn't be generative model, as I mentioned.
+So in principle, if you could do this, you could apply this to all kinds of situations,
+building intelligent machines, but also perhaps model complex systems
+that we cannot reduce to a small number of equations, like they,
+for example, the entire behavior of a turbojet engine or chemical plant,
+or perhaps a patient, or a cell, or a whole system.
+If you could take a human cell, let's say a step cell,
+and then figure out what intervention I need to do on the cell
+to turn it into a pancreas beta cell, for example.
+It could be interesting for treating type 1 diabetes, for example.
+And of course, robots, right?
+And the complication about robots is not to model the robot itself,
+it's to model the interaction of the robot with the reality interaction
+of the robot with the real world.
+So as I said, this is kind of the sort of model-based planning,
+is an old idea going back to the 1960s.
+I'm not going to belive it this.
+But how do we train a JEPA?
+And how do we prevent collapse?
+So we have about half a dozen methods to do this.
+Some of them are based on what's called distillation,
+and they do work quite well, but we don't know why.
+And they are a bit painful for various reasons.
+And so I'm going to give some results on how well they work.
+But I'm going to tell you much more about it,
+because I think there is a much more satisfying set of methods
+that are based on information maximization.
+And the very first work on this idea
+that you can train a pair of neural net
+to be predictive of each other.
+And they will discover something about the underlying signal.
+It's actually from a North paper by Jeffington and Sue Becker in 1989.
+Of course, me, the world will claim you invented it in 1991, but no.
+There is also people by my colleagues and me at Bell Labs 1993
+on the same internet works that uses contrastive methods
+to train those things.
+But anyway, what does it mean?
+So basically, you need to make sure
+that whatever comes out of the encoder
+is maximally informative about the input,
+but yet predictable.
+So whatever information you extract from X and Y,
+whatever information you extract from X
+should help you predict the representation of Y.
+Whatever you extract from Y should be maximally informative about Y.
+And then you should minimize the prediction error.
+So what the system will do is find a trade-off
+between extracting as much information from the inputs as possible,
+but yet only extracting information that you can predict
+because it needs to minimize this prediction error.
+So this is the new form of predictive coding.
+You don't reconstruct the signal.
+You find a representation that you can actually reconstruct or predict.
+OK, this is a slide that's a few months old.
+So on this, I say if you search for a double-quad joint-emitting
+predictive architecture on Google Scholar,
+you don't get 1,700 papers.
+You get 3,700 papers.
+And it's several hundred per month.
+I mean, it's insane.
+This thing is totally taking off.
+A lot of the interest is in China, actually,
+because of the connection with robotics and physical AI.
+So how do you train a JEPA with information maximization?
+So let's say you run a batch of samples through the encoder,
+what you get is a matrix, where each row is the representation
+of a single sample.
+Each column is a variable representing every sample.
+For every sample, this is the value of this variable.
+And to make this matrix informative,
+you want the rows to be different.
+And you probably want the columns to be different, too,
+and to not be constant.
+So if you make the rows different, so let's say
+you have a repelling term that pushes the rows to be different from each other.
+That's called a contrasted method.
+There are methods that are a little more sophisticated,
+where you take those vectors, you run some clustering algorithm,
+and you push the clusters away from each other.
+If you're part of a method called Dino, that's what it does.
+Or a method called MSN, Masked Symes Nets,
+by Mido Ashran, who is a Montreal at the Amilebs.
+It's kind of a similar idea.
+Otherwise, it's contrasting methods.
+You repel every sample, the representation
+of every sample from every other sample.
+This is the way, also, 1993 paper on Symes Net.
+That's what it was doing.
+But there is another set of methods
+that try to just repel the columns from each other,
+and turns out, in some cases, work better.
+So you try to make the variables that come out of the encoder
+to be non-zero variance, like variance 1,
+and to be uncorrelated or if possible, independent.
+Independent is very hard, but you can actually do it to some extent.
+So that's the two sets of methods,
+a simple contrasty method and dimension contrasty methods.
+And then there are variations of this that are neither.
+And my favorite one at the moment, which is not perfect,
+but it's great, is one called Siegreg.
+So that means sketch, isotropic Gaussian regularization.
+And it's based on the idea of expanding
+the dimension of those vectors, which also the clustering methods
+are doing, and also another one called VC regularization,
+variance covariance regularization.
+So you take the representation, you expand them
+to a higher dimensional space using either a linear
+or non-linear transformation.
+And then you do something with the resulting matrix.
+So in the case of Siegrag, the expansion
+uses random directions.
+So basically, you take the points that come out of your encoders
+represented by those red dots here.
+So that's the joint distribution in the output representation
+space of the encoder.
+You project those vectors along many dimensions.
+This is what the expander is doing.
+It's a linear expander.
+And then you take along each of those projections,
+you compute the marginal distribution.
+You take all the samples and see what distribution does
+that produce.
+An empirical distribution, obviously.
+You smooth it up a little bit.
+And you say, I want this to be Gaussian.
+So basically, you force every marginal along every direction,
+random directions, of the distribution to all be Gaussian,
+with the same variance.
+And this is wonderful theorem that says if a joint distribution
+has with all the marginals of a distribution along all
+directions, our Gaussian with the same variance,
+then the joint distribution is a isotropic Gaussian.
+Which means the variables are independent.
+That's great.
+We actually do this with Siegrag.
+We do this with Fourier transforms and cumulative distributions.
+You know, I'm not going to go into the details.
+But it works really well.
+There's an issue with it, which I'll come to in a second.
+And you can train wall models with it.
+And it kind of works on toy problems.
+And so the issue we need to solve is how to scale this up.
+And it works for toy planning problems.
+You can use this wall model to plan.
+But here is the issue.
+So we have this theorem where if the generating process
+that generates your data is one in which the original
+distribution is a joint Gaussian.
+And then what you're observing, the variable you're
+observing, are some sort of complex non-linear transformation
+of those variables.
+You can prove that an encoder train with the Siegrag
+regularizer will recover the underlying Gaussian
+up to a rotation.
+So that's great.
+The problem is most distributions in the world are not Gaussian.
+And they're not even mapable continuously to Gaussian.
+You can have distributions that have the shape of a doughnut
+or that have disconnected many folds.
+And you cannot map all of these to a single Gaussian
+without losing a lot of information that might be useful.
+So Siegrag is not perfect.
+But it's kind of a step in the right direction.
+So I told you the distillation methods work really well
+and they scale.
+So it's one of our best recipes at the moment.
+And we have a series of paper, iJEPA,
+to trend those JEPA architectures on large scale data sets
+of images.
+People have used this for training representations
+of medical images for x-rays and stuff like that.
+So the Siegrag method, by the way,
+is by Randall Balistraero and myself, I forgot to mention.
+So Randall is a system professor at Brown University
+and did most of the work for the Siegrag stuff.
+And both of us are on the paper.
+Only contribution is to convince the lab director
+of this lab in Israel that JEPA idea was a cool idea, perhaps,
+to learn representations of x-ray.
+And they run with it.
+And it works amazingly well.
+Dino V3 is an example of a self-supervised joint embedding
+architecture as well.
+It's very famous.
+A lot of people are using this as a generic feature extractor
+for natural images.
+And again, it works really well for all kinds of images,
+including medical images, astronomical images, all kinds
+of stuff.
+OK.
+But what we're going to do is train a JEPA model on videos.
+And we're going to train it to be a world model so that we
+can use it to control robots.
+And we had some early experiment where
+we used the Dino encoder.
+So we didn't train the encoder.
+We just trained the predictor action condition.
+So state action next state.
+And then we used it to plan actions, to get a robot
+to accomplish a task that would be sort of relatively
+difficult to plan otherwise.
+So what you see here at the bottom is an animation
+of the actions that are planned by that Dino world model.
+And at the top, it's the target configuration
+of the world that you give to the system as a target.
+Can you figure out the sequence of actions to get to that target?
+And we've applied this to a bunch of simulated toy
+planning problems, and works reasonably well.
+It's sort of a resource.
+Since then, at the end of last year, before I left Meta,
+the team that worked on JEPA 2, which
+was sort of a more sophisticated, bigger model that
+capture the structure of video, it doesn't work
+by making temporal prediction, but by making spatial prediction.
+So you take a video, and you block
+a whole chunk of it, like a temporal tube.
+And then you train a JEPA to reconstruct
+the representation of the full video
+from the partially masked version.
+And we discovered that those systems have acquired some level
+of common sense.
+If you show them a video where something impossible happened,
+like someone throws a ball, and the ball disappears,
+it tells you the prediction error internally
+shoots to the roof.
+So the system basically says, like, this cannot happen.
+It's the first time that we can notice this type of behavior.
+This was a while back.
+And since then, you know, with trainer Emor sophisticated,
+this is not a very interesting video.
+JEPA 2.1, this was just at the end of last year,
+just before we left Meta.
+And I'm not going to go into the details of farthest works,
+but that system is able to plan relatively simple actions
+in real world, and independently of the setting of the particular
+and anatomy of the robot, and the conditions,
+and the camera position, and everything.
+But here is what's interesting for neuroscientists.
+It's the fact that when you look at the internal representation
+that the system has learned, purely by being trained
+to fill out missing parts in the video at the representation
+level, you look at the representation,
+and you train a supervised head to predict, for example,
+the depth map.
+It works really well.
+You use the VJEPA 2.1 representation.
+It's never been told that the world is three-dimensional.
+It's purely been trained to fill out missing parts
+in the video, and you train ahead on top of the representation
+to produce a depth map.
+You get really good results.
+So the system implicitly has learned that every point in the world
+has a depth.
+It has a representation for it.
+And that's really interesting.
+So all those debates between the non-nativeist
+in the evolutionary biology, or whatever,
+or psychology are saying, there's a lot of things
+that are hardwired by evolution.
+Like, for example, the world is three-dimensional.
+You might as well hardwired that because we know it's true.
+You don't need to hardwired it.
+You can learn it super easily by just opening your eyes.
+So there's a lot of things that I think Genome doesn't
+need to encode, because you can learn them super efficiently.
+We already knew that was the case for low-level features
+in V1.
+But also the notion of object outlined.
+Same thing.
+BJP 2.1 has learned, basically, enough in the representation
+to be able to isolate an object from its background.
+An object from its background.
+OK, I mentioned that the ultimate prize
+is a one model that is hierarchical.
+And the way we make one model hierarchical
+is that we train the high levels.
+The high-level predictors to make predictions
+are a long range.
+And because they are a long range, a long time in the future,
+and because they represent a big chunk of time,
+they have to eliminate a lot of details about the input
+to be able to make that prediction.
+So you train hierarchical jeoparda.
+The low levels are trained to make short-term predictions.
+The higher levels have a stride that forces them
+to make longer-term predictions.
+And all of that can be action-conditioned.
+And we actually have results on this.
+It's very recent.
+People that just came out a few weeks ago on archive.
+H-japa, hierarchical japa.
+And this is an example of a visualization of the internal state
+produced by the various levels.
+and also of hierarchical planning.
+So here we have three levels.
+The third level is supposed to take this little ant
+for like an ant robot from one place in a maze
+to another place.
+And the goal is the image you see on the top right.
+The location in the maze is encoded
+by the color of the background.
+OK, it's going to be a real thing.
+And so the system has to figure out how do I need to move this
+ant so that it gets to that goal.
+And it gives a plan with a few actions, like five actions.
+Now the first predicted state of that action
+is a subgoal for the level below.
+So you send that as a subgoal and then you ask the level below.
+Now make a plan with more elementary actions
+of how we get to that state.
+OK, and then it makes this plan and it produces a subgoal, which
+it sends to the level below.
+And the level below can move the legs to get to that goal.
+And what you see is, so those are images that are decoded
+from the representations at various levels.
+The representation at the bottom level contains
+the information about location of the legs.
+Very accurate.
+The second level, the legs start to get blurry.
+Because if you try to predict a few steps in the future,
+you don't know where the legs are going to be essentially.
+And then the third level, the legs, basically,
+have disappeared because the prediction is too long term.
+And this actually improves performance.
+It also accelerates the planning procedure.
+And so hierarchy is all you need.
+This is an example with four levels here.
+And you see the representation of the agent at the right
+is blurry because the system doesn't need
+to represent all the details.
+This is another example where what we represent here
+is the cost of getting to a particular point from where we are.
+And what's represented here, colon coded,
+is the distance in representation space
+from any point in the environment to the star.
+How many steps would it take to get there?
+That's kind of the idea of the system
+of how many steps it would take to get there.
+At the first level, it's very locally, it's correct,
+but globally, it's completely false.
+But as you go up the layers, you get kind of a more long-range view.
+And that helps planning a whole lot.
+OK, so that's the last slide.
+And I'm like 10 minutes over.
+OK, so first of all, I've been in generative models
+in favor of CHEPA.
+I've been in probabilistic modeling.
+I didn't talk about this, but there is a whole framework
+to explain everything I've talked about here,
+called energy-based models.
+I met in contracting methods in favor
+of those kind of information maximization methods.
+I've been saying for 15 years, don't use reinforcement learning
+because it's so damn inefficient.
+I mean, sometimes you have to use it, but minimize it's used.
+And as a consequence, if you are really interested
+in making progress towards human level AI
+or to understanding human intelligence or animal learning,
+LLM, sorry, you are relevant.
+You can use them, but don't work on them.
+Thank you.
