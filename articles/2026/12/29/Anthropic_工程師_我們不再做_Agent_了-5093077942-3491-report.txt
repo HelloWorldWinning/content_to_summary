@@ -1,0 +1,573 @@
+Timestamp: 2026-12-29T08:15:06+08:00
+Title: Anthropic 工程師：我們不再做 Agent 了！？
+Status: success
+
+### PART 1. Author's Map
+
+#### 1. Core Thesis
+面对复杂的业务流程，不应盲目组建由多个独立AI角色构成的“多Agent军团”，而应使用一个拥有通用“身体”（Harness）的“单Agent”，通过按需加载以文档形式定义的“程序型知识”（Skill），实现更高质量与更高效率的自动化协同。
+
+#### 2. Evidentiary Base
+*   **专家证言/业界前沿实践**：引用 Anthropic 工程师 Berry 在 AI 开发者大会上的演讲观点（“我们不再做 Agent 了”），以及 Anthropic 开发 Claude Code 的实际经验。
+*   **直觉泵/比喻**：
+    *   “IQ 300 但没报过税的数学天才”与“做了 20 年的资深老会计”的对比（说明行业规矩与流程知识的重要性胜过纯粹的聪慧度）。
+    *   IBM 关于 AI 架构的比喻：“罐子里的大脑”（模型）与包裹在大脑外面的“身体”（Agentic Harness）。
+*   **分类学参照**：IBM 关于 Agent 知识形态的四分法（连接器 MCP、检索 RAG、微调 Fine-tuning、技能 Skill）。
+*   **个人实践案例**：作者将自身 YouTube 视频制作流程从原计划的“4 个独立岗位 Agent”（选题、脚本、剪辑、发布）重构为“1 个 Agent (Tina) + 4 个 Skill 说明书（Markdown 文件）”的真实对比。
+
+#### 3. Logical Warrant
+*   **前提 1**：不同岗位的 Agent 在底层共享完全相同的“通用身体”（模型大脑、工具手、记忆笔记本、自我检查循环），分立多个 Agent 属于重复造轮子。
+*   **前提 2**：任务执行失败的核心痛点不是 AI 缺乏聪慧度或“人手不足”，而是缺乏针对特定任务顺序、判断标准及规范的“程序型知识”（Procedure Knowledge）。
+*   **推论**：将通用“身体”与模块化的“程序型知识（Skill）”解耦，在需要时按需调用轻量化的 Skill（即只读取 Markdown 文件中的规则与范本），比维持多个独立运行的 Agent 更高效、且能实现与人的持续累积协同。
+
+```
+[前提1: Agent身体通用] + [前提2: 核心缺口是程序型知识(Skill)] 
+               ↓ (推理)
+[结论: 单Agent + 模块化Skill库 优于 多Agent协作军团]
+```
+
+#### 4. Stated Scope
+*   **适用场景**：个人创作者、中小业务自动化流（如写报价单、回复客户、周报整理、视频制作）。
+*   **技术门槛**：无需具备编程能力，仅需编写标准的说明书文档（`.md` 文件，包含名称、触发条件、规则、范本）。
+*   **安全警示**：网络下载第三方 Skill 存在嵌入恶意代码的风险，需要先审核后装载。
+
+#### 5. Implicit Opponent
+*   **批判目标**：市场上炒作“AI 团队”、“AI 代理公司”、“多 Agent 军团”（如早期 AutoGPT 模式、多角色虚拟公司架构）的流行趋势与营销话术。
+*   **反驳观点**：这种做法错误地将人类公司的“物理分工”套用在软件架构上，导致系统过度复杂、冗余且难以真正落地。
+
+#### 6. Intended Takeaway
+读者应停止组建多 Agent 军团的无效尝试；选择一个可复用的工作流程，将其标准化为一份 Skill 说明书（Markdown），通过“人机协同-经验沉淀-技能更新”的方式打造专属的单 Agent 自动化打法。
+
+---
+
+### PART 2. Hostile-But-Very-Fair REVIEW
+
+#### 1. Steelman
+该论点极具实用工程价值：它揭穿了早期 Multi-Agent 炒作中将“物理组织架构”盲目套用到“软件解耦架构”上的谬误。通过将大脑能力（LLM）、工程工具套件（Harness）与业务流程（Skill）彻底解耦，并利用轻量级 Markdown 文件进行按需动态加载（Dynamic Context Loading），不仅极大地降低了 Token 消耗和多 Agent 协同中的通信开销，还为普通非技术人员提供了一条零门槛沉淀业务 SOP 的路径。
+
+#### 2. Weakest Link
+*   **致命断言**：*“底下的 AI Agent 的大脑和手，其实都是通用的...你需要的是一个人，但是他需要学会四种本事。”*
+*   **失效分析**：该断言忽略了现代大模型的核心痛点——**上下文污染与注意力衰减（Context Contamination & Attention Breakdown）**。当单 Agent 在单一上下文窗口中顺序执行复杂跨域任务时，前置步骤的输出与不同 Skill 的指令会迅速堆积，导致模型注意力被分散或发生上下文漂移（Context Drift）。多 Agent 架构最核心的价值往往**不是“人手多”，而是“上下文隔离（Context Isolation）”与“职责边界划分”**。如果单个上下文塞入太多 Skill 指令与中间状态，其任务成功率将呈指数级下降。
+
+#### 3. Evidence Audit
+*   **断章取义与过度概括**：引用 Berry 的“我们不再做 Agent 了”，属于对工程语境的断章取义。Anthropic 放弃的是“无约束、自由漫游的高混乱度 Agent”，转而拥抱“硬编码流程+工具调用的确定性 Workflow”，这并不等同于“用单 Agent 加上 Markdown 就能替代复杂的分布式系统”。
+*   **选择性忽略**：作者仅以“YouTube 视频制作”这种线性且容错率高的个人创作者流程作为证据，完全忽略了需要高并发、角色对抗（如 Code Review 机制）、或强安全隔离的复杂商业场景（如金融审计、安全渗透测试）。在这些场景中，单 Agent + Skill 架构存在严重隐患。
+
+#### 4. Hidden Premises
+*   **隐性假设 1**：人类的隐形知识（Tacit Knowledge）可以被 100% 无损地转化为自然语言 Markdown 说明书。
+    *   *质问*：如果自然语言说明书就能完全解决问题，为什么人类公司还需要严格的监督机制与反复的试错训练？大模型的非确定性输出真能被简单的 Markdown 说明书完全约束吗？
+*   **隐性假设 2**：顶级模型可以在数百个 Skill 集中完美实现“零误判”的触发与按需加载。
+    *   *质问*：随着 Skill 数量膨胀，单凭 Skill 的名称与简介进行路由匹配，如何避免识别模糊与调度冲突？
+
+#### 5. The Blind Side
+*   **安全与权限隔离断层**：在单 Agent 架构中，该 Agent 必须拥有从“读取后台数据”到“直接发布视频”的全量权限（MCP 接口）。一旦遭遇提示词注入攻击（Prompt Injection），该单 Agent 将面临全量基础设施失控的风险。而多 Agent 架构可以通过最小权限原则（Principle of Least Privilege）实现安全屏障隔离。
+*   **并发效率缺失**：单 Agent 只能进行串行思考与执行；面对需要并行处理的任务（如同时监控 10 个热点、并行生成 5 个脚本草案），单 Agent 架构在效率上被多 Agent 系统完败。
+
+#### 6. One Hit Kill
+> “当你的业务流程扩展到包含数十个非线性步骤、需要同时处理数百万 Token 的原始素材、且要求严格的权限安全隔离时，单个 Agent 在不发生注意力衰减与上下文溢出的前提下，究竟如何靠几张 Markdown 纸超越具备上下文隔离与权限断路的分布式多 Agent 架构？”
+
+#### 7. What Would Settle It
+在一个公开的复杂基准测试环境（如 SWE-bench 或 GAIA）中，对比以下两种架构在“跨领域多工序复杂任务”中的表现：
+1.  **架构 A（作者方案）**：单 LLM + 统一 Harness + 动态加载 20+ 个 Markdown Skill。
+2.  **架构 B（多 Agent 方案）**：具备独立上下文隔离与专用 Tool 调用的 4-5 个微型 Agent 协作网络。
+比较指标包括：**综合任务完成率、Token 成本、执行延迟、上下文污染导致的幻觉发生率**。
+
+---
+
+### PART 3. Mermaid Diagram
+
+<Mermaid_Diagram>
+graph TD
+    %% Base Nodes
+    Title["💡 论题分析: 单 Agent + Skill 架构 vs 多 Agent 团队"]
+
+    %% Subgraph 1: Author's Premise & Analogy
+    subgraph SG_Analogy["🟢 PART 1.1: 核心比喻与大脑/身体解耦 (IBM & Berry 视角)"]
+        direction TB
+        Genius["IQ300 数学天才<br/>(通用聪慧/模型大脑 LLM)"] 
+        Accountant["20年老会计<br/>(积累的程序型知识/Skill)"]
+        GeniusVsAccountant{"报税选谁?"} --> Accountant
+
+        Harness["Agentic Harness (身体)"]
+        Harness_Tool["1. 工具 (手 / MCP)"]
+        Harness_Mem["2. 记忆 (说明书/笔记本)"]
+        Harness_Loop["3. 循环 (做事习惯/自我检查)"]
+        Harness --- Harness_Tool & Harness_Mem & Harness_Loop
+    end
+
+    %% Subgraph 2: Architecture Evolution
+    subgraph SG_Arch["🔵 PART 1.2: 架构范式转移 (由繁化简)"]
+        direction TB
+        MultiAgentTrap["❌ 旧观念: 多 Agent 军团"]
+        MultiAgent_Detail["选题Agent + 脚本Agent + 剪辑Agent + 发布Agent<br/>(重复构建身体 / 通信开销大)"]
+        MultiAgentTrap --> MultiAgent_Detail
+
+        SingleAgentSolution["✅ 现行最优解: 单 Agent + 模块化 Skill"]
+        SingleAgent_Detail["1 个通用 Agent (Tina)<br/>动态加载 4 个 Skill (.md 说明书)"]
+        SingleAgentSolution --> SingleAgent_Detail
+
+        MultiAgentTrap -- "Berry: '我们不再做Agent了'" --> SingleAgentSolution
+    end
+
+    %% Subgraph 3: 4 Knowledge Types
+    subgraph SG_Knowledge["🟣 PART 1.3: IPM 知识四分法 (Knowledge Taxonomy)"]
+        direction TB
+        K_MCP["1. 连接器 (MCP)<br/>碰得到外部软件"]
+        K_RAG["2. 检索 (RAG)<br/>查得到事实资料"]
+        K_FT["3. 微调 (Fine-Tuning)<br/>改大脑 (贵/不可移植)"]
+        K_Skill["4. 技能 (Skill)<br/>程序型知识 (按需加载/修改方便)"]
+        
+        K_Skill_Format["Skill 实体形态: 文件夹 + `.md` 说明书<br/>(包含: Name, Description, Rules, Examples)"]
+        K_Skill --> K_Skill_Format
+    end
+
+    %% Subgraph 4: Hostile-But-Very-Fair Review
+    subgraph SG_Review["🚩 PART 2: 严苛审查与盲区 (Hostile-But-Very-Fair Review)"]
+        direction TB
+        R_WeakLink["💥 致命弱点: 上下文污染 (Context Contamination)"]
+        R_WeakLink_Detail["单Agent顺序处理多步骤时，上下文堆叠导致注意力衰减与幻觉；<br/>多 Agent 的核心价值恰恰在于‘上下文隔离’。"]
+        R_WeakLink --> R_WeakLink_Detail
+
+        R_Evidence["⚠️ 证据审查与断章取义"]
+        R_Evidence_Detail["Berry 放弃的是高混乱无约束Agent，而非否定所有分布式协作；<br/>个人 YouTube 视频流程容错率高，无法泛化至高严谨度领域。"]
+        R_Evidence --> R_Evidence_Detail
+
+        R_BlindSide["👁️ 盲区: 权限隔离与并发效率"]
+        R_BlindSide_Detail["1. 越权风险: 单 Agent 掌握全量 API 权限，易受 Prompt 注入攻击。<br/>2. 无法并发: 无法像多 Agent 那样并行处理海量数据。"]
+        R_BlindSide --> R_BlindSide_Detail
+
+        R_Kill["🗡️ 一击必杀 (One Hit Kill)"]
+        R_Kill_Detail["在面对 50+ 复杂工序、高并发且要求严格权限隔离的系统时，<br/>单 Agent 如何在不发生注意力崩溃的前提下胜任？"]
+        R_Kill --> R_Kill_Detail
+    end
+
+    %% Connectors between Subgraphs
+    Title --> SG_Analogy
+    SG_Analogy --> SG_Arch
+    SG_Arch --> SG_Knowledge
+    
+    SingleAgentSolution -. "审查质疑" .-> R_WeakLink
+    K_Skill -. "质疑说明书有效性" .-> R_Evidence
+    Harness -. "安全与并发盲区" .-> R_BlindSide
+    SG_Arch -. "挑战核心适用边界" .-> R_Kill
+
+    %% --- Node & Subgraph Styles ---
+    classDef mainTitle fill:#FFFACD,stroke:#FFD700,stroke-width:3px,color:#333
+    classDef analogyNode fill:#E0F7FA,stroke:#00ACC1,stroke-width:1.5px,color:#006064
+    classDef archNode fill:#E8F5E9,stroke:#43A047,stroke-width:2px,color:#1B5E20
+    classDef knowNode fill:#F3E5F5,stroke:#8E24AA,stroke-width:1.5px,color:#4A148C
+    classDef reviewNode fill:#FFCDD2,stroke:#D32F2F,stroke-width:2px,color:#B71C1C
+    classDef reviewDetail fill:#FFEBEE,stroke:#EF9A9A,stroke-width:1px,color:#C62828
+
+    class Title mainTitle
+    class Genius,Accountant,GeniusVsAccountant,Harness,Harness_Tool,Harness_Mem,Harness_Loop analogyNode
+    class MultiAgentTrap,MultiAgent_Detail,SingleAgentSolution,SingleAgent_Detail archNode
+    class K_MCP,K_RAG,K_FT,K_Skill,K_Skill_Format knowNode
+    class R_WeakLink,R_Evidence,R_BlindSide,R_Kill reviewNode
+    class R_WeakLink_Detail,R_Evidence_Detail,R_BlindSide_Detail,R_Kill_Detail reviewDetail
+
+    style SG_Analogy fill:#E0F7FA,stroke:#00ACC1,stroke-width:1.5px,color:#006064
+    style SG_Arch fill:#E8F5E9,stroke:#43A047,stroke-width:2px,color:#1B5E20
+    style SG_Knowledge fill:#F3E5F5,stroke:#8E24AA,stroke-width:2px,color:#4A148C
+    style SG_Review fill:#FFEBEE,stroke:#EF5350,stroke-width:2.5px,color:#C62828
+</Mermaid_Diagram>
+
+---
+
+### PART 4. Compact Conceptual Map
+
+<Diagram_JSON>
+{
+  "groups": [
+    {
+      "id": "g1",
+      "label": "核心主张与范式转移"
+    },
+    {
+      "id": "g2",
+      "label": "Agent 知识与架构支撑"
+    },
+    {
+      "id": "g3",
+      "label": "批判审查与工程局限"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "n1",
+      "label": "多 Agent 军团模式 (旧观念)",
+      "group_id": "g1"
+    },
+    {
+      "id": "n2",
+      "label": "单 Agent + Skill 范式 (新主张)",
+      "group_id": "g1"
+    },
+    {
+      "id": "n3",
+      "label": "Agentic Harness (通用身体/工具/循环)",
+      "group_id": "g2"
+    },
+    {
+      "id": "n4",
+      "label": "程序型知识 Skill (Markdown说明书)",
+      "group_id": "g2"
+    },
+    {
+      "id": "n5",
+      "label": "上下文污染与注意力衰减",
+      "group_id": "g3"
+    },
+    {
+      "id": "n6",
+      "label": "权限隔离缺失与安全隐患",
+      "group_id": "g3"
+    },
+    {
+      "id": "n7",
+      "label": "串行执行导致并发效率低下",
+      "group_id": "g3"
+    }
+  ],
+  "edges": [
+    {
+      "from": "n1",
+      "to": "n2",
+      "label": "演进重构"
+    },
+    {
+      "from": "n2",
+      "to": "n3",
+      "label": "依赖通用"
+    },
+    {
+      "from": "n2",
+      "to": "n4",
+      "label": "按需动态加载"
+    },
+    {
+      "from": "n2",
+      "to": "n5",
+      "label": "可能引发"
+    },
+    {
+      "from": "n2",
+      "to": "n6",
+      "label": "忽视风险"
+    },
+    {
+      "from": "n2",
+      "to": "n7",
+      "label": "受限于"
+    }
+  ]
+}
+</Diagram_JSON>
+
+Content:
+这一年你应该刷到过很多这种影片
+我的AI团队,我的AI议人公司
+我养了十个AI员工等等
+AI团队太火了
+好像每个人都在给自己组一支AI军团
+说实话,我也是
+我当时连名单都排好了
+一个管选题,一个协交本,一个剪辑,一个负责发布
+结果在我组建我的AI团队团前
+我看了一场演讲
+台上的这个人是Anthorpeg的工程师Berry
+他说了一句话,我们不再做Agent了
+所以最后我的AI军团只留了一个Agent
+T呢
+这这影片我就用他来告诉你
+为什么一个比N个要好
+我先问你一个问题,报税,你会找谁
+左边这位是一个IQ300的数学天才
+但他这辈子没有报过税
+右边这位是一个做了20年的老快迹
+报过数千份税单
+我猜你跟我一样会选右边
+因为你不想让天才从零开始研究
+今年的税法
+你要的是一个做过很多遍
+每次都做对的人
+这个比喻就是Berry在演讲里面说的
+他说今天的AI就是左边的那个天才
+天才很聪明,但是他不懂你的行业
+不懂你的规矩
+而且不会越做越好
+今年初我做过一支视频
+专门帮普通人了解到底什么是AIAgent
+这一集是我们的AIAgent20
+咱们聊一聊怎么最高效
+最高质量的使用AIAgent
+我们先看一下我当初的计划
+针对一件工作
+比如做一支YouTube影片
+我把它拆成了四个AIA针对职位
+选题主管出选题
+脚本鞋手鞋脚本
+简直试剪片
+发布专员把它发出去
+每个A针都做好自己的那一段
+最后拼起来任务就完成了
+拼起来很合理
+对吧
+就像一家公司我请了四个员工
+但是Berry说
+这个思路从一开始就错了
+这场演讲是一年前
+Berry和他的同事
+马哈尔士在一个AI开发者大会上说的
+他说以前大家都以为不同的工作
+需要不同的Agent
+写城市一个做财报一个
+做客服又要一个
+每个都要有自己的工具
+自己的一套架子
+但是他们做完Cold Code之后发现
+底下的AI针的大脑和手
+其实都是通用的
+他能写城市能动档案
+所以拉数据整理分析写报告
+每一个AI针的全部都可以做
+那问题来了
+既然一个就能做
+为什么还是做不好呢
+答案还是报税比喻
+确的不是聪明
+也不是人手
+是专业
+要讲清楚这一点
+我们就得先把一个AI针的拆开来看一下
+IPM有一支影片讲得非常清楚
+我来借用他的比喻
+那AI模型本身
+就像是一个罐子里的大脑很聪明
+但是他被困住了
+他自己打不开大案
+跑不了城市
+当然也上不了网
+所以要在大脑外面包一层东西
+这一层有个名字
+就叫做Jantic Harness
+一可以理解城大脑的身体
+大脑加上身体
+他才能是一个完整的AI针
+在这副身体里面主要有三样东西
+第一样是工具
+就是手
+让A针的能够打开当案
+能够上网
+能够弱软件
+就像T能直接打开我的云端硬盘
+帮我减视频
+还能登录我的YouTube频道的后台
+就看播放数据
+那他就是靠这个
+第二就是记忆
+就是笔记本
+大脑本身的辽文旧望
+所以要给他一本
+每次开工都要先读的说明书
+那T能的说明书里
+记着我这年教他的50多条规矩
+第三
+循环就是做事的习惯
+先想好下一步
+然后再动手做
+做完了以后自己去看结果
+如果不对
+就修改重来
+T能减完一段视频
+会自己先检查一遍
+有错误的地方
+他就重新去做
+这就是循环
+那重点来了
+对于我原计划要招的
+四个Agent来说
+他们其实是可以供认这副身体的
+观选题的
+需要上网读答案机规矩
+写较本的也需要上网读答案机规矩
+这四个Agent其实是
+四副一模一样的身体
+所以你不需要招四个人
+你需要的是一个人
+但是他需要学会四种本师
+好
+现在Agent
+他有了大脑
+他也有了身体
+他会想他也能动手
+但是你弄久了就会发现
+他有的时候还是做不好事情
+就像那个IQ300的天才
+脑子够用
+手也能动
+但是因为他们有包裹睡
+每一次都要你在旁边告诉他
+这一步应该怎么做
+下一步要注意什么
+所以Agent的需要的是自己长本师
+而不是每一次都等我告诉他该怎么做
+那这个本师到底是什么呢
+咱们想想那个老筷子
+他最厉害的地方是做
+一件事情的流程
+做一件事情的技能
+还有做了几千遍累积下来的经验
+那这些我们就统成为知识
+knowledge
+那Agent的知识是从哪里来的呢
+IBM把它分成了四种
+第一种连接器
+modal contacts protocol
+其实就是刚刚说的那双手
+让AI碰得到外面的软件和数据
+但是它只管碰得到
+不管什么时候该用
+用了之后应该怎么做
+第二种减锁
+retro augmented generation
+就是让AI去查资料
+想翻参考数一样
+它管的是事实知识
+查得到不代表它会做
+第三种就是微调
+fine tuning
+这个不在身体里面是直接去改大脑
+把知识写进模型里面
+效果是永久的
+但是很贵
+而且模型一换代叫重来一面
+第四种就是skill
+它管的是程序型知识
+procedure knowledge
+一件事要按什么顺序座
+每一步怎么判断
+而且它就是改一份轮件
+随时能改
+能分享
+换一个AI也能用
+所以一句话
+mcp让它碰得到
+rag让它查得到
+微调是改大脑
+skill是教它怎么样去做
+实际用的时候
+他们常常会一起上场
+比如连接器让Tina
+碰得到我的youtube后台
+skill会告诉他
+拿到数据之后
+应该怎么去挑选题
+rbm还有一个比喻我非常喜欢
+人的记忆一共有分三种
+知道的事
+经历过的事
+还有会做的事
+比如启搅他车
+skill就是AI的那种
+会启搅他车的记忆
+那老快级的本事
+放在AI身上就是skill
+但skill到底长什么样子呢
+skill听起来
+很高级其实简单到有点好笑
+它就是一个文件家
+里面有一份说明书
+也就是md文件
+说明书最上面会写两件事
+d1内我叫什么
+d2description什么时候入我
+比如名字叫做
+标题封面
+我那下要发影片
+要写标题的时候就用
+然后下面去写做法
+d不做什么
+d2不做什么
+有什么规矩
+好的例子长什么样子
+需要的话还可以放范本
+放一小段城市
+就是这么简单
+不需要你会写城市
+只要会写书名书就可以了
+一可能还会担心一个AZN的学那么多本事
+脑子不会塞爆吗
+不会
+这是skill最聪明的设计
+平常AI只看每个skill的名字
+和一句简介像一本书的目标
+等到你说帮我写那个标题的时候
+它才翻到那页
+把完整的做法读起来
+所以Berry说
+一个AZN可以同时带几百个skill
+入到哪个才拿到哪个
+现在我把当初的计划和现在的做法
+放在一起看
+左边是我当初的计划
+一个任务
+四个AZN
+右面是我现在真正在用的
+一个任务
+一个tna
+四个skill
+选题写脚本
+剪辑标题封面
+以前是四个人各做一段在拼起来
+现在是一个人从头做到尾
+做到哪一步就拿出哪一步的本事
+老实说
+这四个本事的skill到现在还在不断地去进化
+他们不是写好一次就结束了
+而是跟着我们一起长大
+比如说选题
+这是tna帮我写好的skill
+这下面一条规矩是我特别加的
+每次我们讨论完选题
+学到了新的东西
+tna就自己回来去更新skill
+然后跟我说一声改了什么
+那这就是Berry说的另一件事
+他们的目标就是让AI跟人类去合作
+合作的第30天
+肯定要比第一天好很多
+人会越作业数量靠的是经验
+AI也可以
+但前提是你要先把经验写下来
+所以如果你也正在打算
+组建一支AI团队
+先不要急
+先找一件工作
+一件你每周都要重新给AI交代一遍的事
+比如写报价
+回客户
+作业报
+什么都可以
+然后把你的做法写下来
+什么时候要做
+怎么做
+有什么样的规矩
+然后让AI人的帮你整理成一个skill
+但是 虽然现在网上有很多别人做好的skill
+你可以直接去下载
+但是skill里面也可以放城市
+IBM也提到过
+已经有人在里面藏了恶意的东西
+所以下载别人的skill跟转软件一样
+先要看过然后再装
+所以AI不缺人手
+它缺的是你的做事方法
+你不需要一直AI证的军团
+你需要的是一个 agent
+加上一本只有你写的出来的说明书
+那如果你还不太清楚
+AI证的到底是什么
+上一集的1.0 我放在这里
+OK 感谢你收看今天的视频
+我们下期见 拜拜
